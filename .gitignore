@@ -5,3 +5,5 @@ npm-debug.log*
 .matplotlib/
 __pycache__/
 *.pyc
+artifacts/runs/
+artifacts/comparisons/

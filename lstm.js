@@ -1,41 +1,19 @@
-let tf;
-
-try {
-    tf = require("@tensorflow/tfjs-node");
-} catch (error) {
-    tf = require("@tensorflow/tfjs");
-}
-
 const HISTORY_WINDOW = Number(process.env.HISTORY_WINDOW || 10);
 const PREDICTION_CLAMP_MIN = 0;
 const PREDICTION_CLAMP_MAX = 100;
-const MIN_TRAINING_STEPS_FOR_PREDICTION = Number(process.env.MIN_LSTM_TRAINING_STEPS || 5);
-const LSTM_TRAINING_EPOCHS = Number(process.env.LSTM_TRAINING_EPOCHS || 1);
+const MIN_REGRESSION_POINTS = Number(process.env.MIN_PREDICTOR_HISTORY || 6);
+const PREDICTOR_PERIOD_DIVISOR = Number(process.env.PREDICTOR_PERIOD_DIVISOR || 3);
+const RIDGE_LAMBDA = Number(process.env.PREDICTOR_RIDGE_LAMBDA || 0.25);
+const FORCE_MOVING_AVERAGE_PREDICTOR = process.env.FORCE_MOVING_AVERAGE_PREDICTOR === "true";
 
 function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
 }
 
 async function createLSTM() {
-    const model = tf.sequential();
-
-    model.add(
-        tf.layers.lstm({
-            units: 16,
-            inputShape: [HISTORY_WINDOW, 1],
-            returnSequences: false
-        })
-    );
-    model.add(tf.layers.dense({ units: 8, activation: "relu" }));
-    model.add(tf.layers.dense({ units: 1 }));
-
-    model.compile({
-        optimizer: "adam",
-        loss: "meanSquaredError"
-    });
-
-    model.__trainingSteps = 0;
-    return model;
+    return {
+        observedTicks: 0
+    };
 }
 
 function normalizeHistory(history) {
@@ -46,49 +24,108 @@ function normalizeHistory(history) {
         : Array(HISTORY_WINDOW - normalizedHistory.length).fill(50).concat(normalizedHistory);
 }
 
+function solveLinearSystem(matrix, vector) {
+    const size = vector.length;
+    const augmented = matrix.map((row, rowIndex) => [...row, vector[rowIndex]]);
+
+    for (let pivot = 0; pivot < size; pivot += 1) {
+        let pivotRow = pivot;
+        for (let row = pivot + 1; row < size; row += 1) {
+            if (Math.abs(augmented[row][pivot]) > Math.abs(augmented[pivotRow][pivot])) {
+                pivotRow = row;
+            }
+        }
+
+        if (Math.abs(augmented[pivotRow][pivot]) < 1e-8) {
+            return null;
+        }
+
+        if (pivotRow !== pivot) {
+            [augmented[pivot], augmented[pivotRow]] = [augmented[pivotRow], augmented[pivot]];
+        }
+
+        const pivotValue = augmented[pivot][pivot];
+        for (let column = pivot; column <= size; column += 1) {
+            augmented[pivot][column] /= pivotValue;
+        }
+
+        for (let row = 0; row < size; row += 1) {
+            if (row === pivot) {
+                continue;
+            }
+
+            const factor = augmented[row][pivot];
+            for (let column = pivot; column <= size; column += 1) {
+                augmented[row][column] -= factor * augmented[pivot][column];
+            }
+        }
+    }
+
+    return augmented.map((row) => row[size]);
+}
+
+function fitHarmonicRegression(history, observedTicks) {
+    const usablePoints = Math.min(observedTicks, history.length);
+    if (usablePoints < MIN_REGRESSION_POINTS) {
+        return null;
+    }
+
+    const values = history.slice(-usablePoints);
+    const startTick = observedTicks - usablePoints + 1;
+    const normalMatrix = [
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0]
+    ];
+    const normalVector = [0, 0, 0];
+
+    for (let index = 0; index < usablePoints; index += 1) {
+        const tick = startTick + index;
+        const phase = tick / PREDICTOR_PERIOD_DIVISOR;
+        const features = [1, Math.sin(phase), Math.cos(phase)];
+        const target = values[index];
+
+        for (let row = 0; row < features.length; row += 1) {
+            normalVector[row] += features[row] * target;
+            for (let column = 0; column < features.length; column += 1) {
+                normalMatrix[row][column] += features[row] * features[column];
+            }
+        }
+    }
+
+    for (let diagonal = 0; diagonal < normalMatrix.length; diagonal += 1) {
+        normalMatrix[diagonal][diagonal] += RIDGE_LAMBDA;
+    }
+
+    return solveLinearSystem(normalMatrix, normalVector);
+}
+
 async function updatePredictor(model, history, targetCpu) {
     if (!model || !Number.isFinite(targetCpu)) {
         return;
     }
 
-    const paddedHistory = normalizeHistory(history);
-    const input = tf.tensor3d([paddedHistory.map((value) => [value / 100])], [1, HISTORY_WINDOW, 1]);
-    const output = tf.tensor2d([[clamp(targetCpu / 100, 0, 1)]], [1, 1]);
-
-    try {
-        await model.fit(input, output, {
-            epochs: LSTM_TRAINING_EPOCHS,
-            verbose: 0
-        });
-        model.__trainingSteps = (model.__trainingSteps || 0) + 1;
-    } finally {
-        input.dispose();
-        output.dispose();
-    }
+    model.observedTicks = (model.observedTicks || 0) + 1;
 }
 
 async function predictLoad(model, history) {
     const paddedHistory = normalizeHistory(history);
     const fallback = paddedHistory.reduce((sum, value) => sum + value, 0) / paddedHistory.length;
 
-    if (!model || (model.__trainingSteps || 0) < MIN_TRAINING_STEPS_FOR_PREDICTION) {
+    if (!model || FORCE_MOVING_AVERAGE_PREDICTOR) {
         return clamp(Number(fallback.toFixed(2)), PREDICTION_CLAMP_MIN, PREDICTION_CLAMP_MAX);
     }
 
-    const input = tf.tensor3d([paddedHistory.map((value) => [value / 100])], [1, HISTORY_WINDOW, 1]);
-    const prediction = model.predict(input);
-    const raw = Array.isArray(prediction)
-        ? prediction[0].dataSync()[0]
-        : prediction.dataSync()[0];
-
-    input.dispose();
-    if (Array.isArray(prediction)) {
-        prediction.forEach((tensor) => tensor.dispose());
-    } else {
-        prediction.dispose();
+    const coefficients = fitHarmonicRegression(paddedHistory, model.observedTicks || 0);
+    if (!coefficients) {
+        return clamp(Number(fallback.toFixed(2)), PREDICTION_CLAMP_MIN, PREDICTION_CLAMP_MAX);
     }
 
-    const blended = Number.isFinite(raw) ? ((raw * 100) + fallback) / 2 : fallback;
+    const nextTick = (model.observedTicks || 0) + 1;
+    const phase = nextTick / PREDICTOR_PERIOD_DIVISOR;
+    const [bias, sinWeight, cosWeight] = coefficients;
+    const raw = bias + (sinWeight * Math.sin(phase)) + (cosWeight * Math.cos(phase));
+    const blended = (raw * 0.75) + (fallback * 0.25);
     return clamp(Number(blended.toFixed(2)), PREDICTION_CLAMP_MIN, PREDICTION_CLAMP_MAX);
 }
 

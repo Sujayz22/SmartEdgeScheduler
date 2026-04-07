@@ -11,6 +11,21 @@ const ACTIONS = 3;
 const MIN_TRAINING_STEPS_FOR_POLICY = Number(process.env.MIN_TRAINING_STEPS_FOR_POLICY || 5);
 const DEFAULT_EPSILON = Number(process.env.DQN_EPSILON || 0.1);
 const GAMMA = Number(process.env.DQN_GAMMA || 0.9);
+const DISABLE_DQN_TRAINING = process.env.DISABLE_DQN_TRAINING === "true";
+const FORCE_FALLBACK_POLICY = process.env.FORCE_FALLBACK_POLICY === "true";
+const REWARD_MATCH_STRONG_BONUS = Number(process.env.REWARD_MATCH_STRONG_BONUS || 8);
+const REWARD_MATCH_WEAK_BONUS = Number(process.env.REWARD_MATCH_WEAK_BONUS || 3);
+const REWARD_MISS_PENALTY = Number(process.env.REWARD_MISS_PENALTY || -2);
+const IGNORE_LOW_LOAD_BONUS = Number(process.env.IGNORE_LOW_LOAD_BONUS || 2);
+const IGNORE_HIGH_LOAD_PENALTY = Number(process.env.IGNORE_HIGH_LOAD_PENALTY || -6);
+const RESIZE_ACTION_COST = Number(process.env.RESIZE_ACTION_COST || -2);
+const RESIZE_HIGH_LOAD_BONUS = Number(process.env.RESIZE_HIGH_LOAD_BONUS || 4);
+const RESIZE_LOW_LOAD_PENALTY = Number(process.env.RESIZE_LOW_LOAD_PENALTY || -4);
+const MIGRATE_ACTION_COST = Number(process.env.MIGRATE_ACTION_COST || -5);
+const MIGRATE_CRITICAL_BONUS = Number(process.env.MIGRATE_CRITICAL_BONUS || 4);
+const MIGRATE_NON_CRITICAL_PENALTY = Number(process.env.MIGRATE_NON_CRITICAL_PENALTY || -6);
+const HIGH_LOAD_THRESHOLD = Number(process.env.HIGH_LOAD_THRESHOLD || 75);
+const LOW_LOAD_THRESHOLD = Number(process.env.LOW_LOAD_THRESHOLD || 60);
 
 function clampState(state) {
     return state.map((value) => Number(Number.isFinite(value) ? value : 0));
@@ -53,7 +68,7 @@ function createDQN() {
 function chooseAction(model, state, epsilon = DEFAULT_EPSILON) {
     const normalizedState = clampState(state);
 
-    if (!model || model.__trainingSteps < MIN_TRAINING_STEPS_FOR_POLICY) {
+    if (FORCE_FALLBACK_POLICY || !model || model.__trainingSteps < MIN_TRAINING_STEPS_FOR_POLICY) {
         return getFallbackAction(normalizedState);
     }
 
@@ -70,7 +85,9 @@ function chooseAction(model, state, epsilon = DEFAULT_EPSILON) {
 }
 
 function getReward(state) {
-    const { cpu, predicted, battery, temp } = state;
+    const { cpu, predicted, battery, temp, action = 0 } = state;
+    const loadSignal = Math.max(cpu, predicted);
+    const predictionError = Math.abs(cpu - predicted);
 
     if (battery < 20) {
         return -20;
@@ -84,15 +101,32 @@ function getReward(state) {
         return -10;
     }
 
-    if (Math.abs(cpu - predicted) < 10) {
-        return 10;
+    let reward = 0;
+
+    if (predictionError < 8) {
+        reward += REWARD_MATCH_STRONG_BONUS;
+    } else if (predictionError < 15) {
+        reward += REWARD_MATCH_WEAK_BONUS;
+    } else {
+        reward += REWARD_MISS_PENALTY;
     }
 
-    return 2;
+    if (action === 0) {
+        reward += loadSignal < LOW_LOAD_THRESHOLD ? IGNORE_LOW_LOAD_BONUS : 0;
+        reward += loadSignal >= HIGH_LOAD_THRESHOLD ? IGNORE_HIGH_LOAD_PENALTY : 0;
+    } else if (action === 1) {
+        reward += RESIZE_ACTION_COST;
+        reward += loadSignal >= HIGH_LOAD_THRESHOLD ? RESIZE_HIGH_LOAD_BONUS : RESIZE_LOW_LOAD_PENALTY;
+    } else if (action === 2) {
+        reward += MIGRATE_ACTION_COST;
+        reward += loadSignal >= HIGH_LOAD_THRESHOLD ? MIGRATE_CRITICAL_BONUS : MIGRATE_NON_CRITICAL_PENALTY;
+    }
+
+    return reward;
 }
 
 async function trainStep(model, state, action, reward, nextState) {
-    if (!model) {
+    if (!model || DISABLE_DQN_TRAINING || FORCE_FALLBACK_POLICY) {
         return;
     }
 

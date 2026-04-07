@@ -1,9 +1,9 @@
-const k8s = require("@kubernetes/client-node");
 const { createLSTM, predictLoad, updatePredictor } = require("./lstm");
 const { createDQN, chooseAction, getReward, trainStep } = require("./dqn");
-const { getCPUUsage, getNodeMetrics } = require("./metrics");
+const { getCPUUsage, getNodeMetrics, applyActionEffect } = require("./metrics");
 const { cordonNode, evictPods, resizePod } = require("./actions");
 const { logData } = require("./logger");
+const { loadKubeConfig } = require("./kube-config");
 const { seed } = require("./rng");
 
 const TICK_INTERVAL_MS = Number(process.env.TICK_INTERVAL_MS || 5000);
@@ -17,14 +17,12 @@ const ACTION_LABELS = ["IGNORE", "RESIZE", "MIGRATE"];
 const cpuHistory = Array(HISTORY_WINDOW).fill(50);
 
 function createCoreApi() {
-    try {
-        const kc = new k8s.KubeConfig();
-        kc.loadFromDefault();
-        return kc.makeApiClient(k8s.CoreV1Api);
-    } catch (error) {
-        console.warn(`[controller] Kubernetes pod listing unavailable: ${error.message}`);
+    const kc = loadKubeConfig("controller");
+    if (!kc) {
         return null;
     }
+
+    return kc.makeApiClient(require("@kubernetes/client-node").CoreV1Api);
 }
 
 const coreApi = createCoreApi();
@@ -123,6 +121,7 @@ async function main() {
 
             const pods = await listTargetPods(cpuData);
             await executeAction(action, pods);
+            applyActionEffect(action);
 
             if (nodeMetrics.battery < LOW_BATTERY_THRESHOLD || nodeMetrics.temp > HIGH_TEMP_THRESHOLD) {
                 console.log(`[controller] Protective cordon triggered for ${DEFAULT_NODE_NAME}`);
@@ -134,7 +133,8 @@ async function main() {
                     cpu: avgCPU,
                     predicted,
                     battery: nodeMetrics.battery,
-                    temp: nodeMetrics.temp
+                    temp: nodeMetrics.temp,
+                    action: previousAction
                 });
 
                 await trainStep(dqn, previousState, previousAction, reward, state);

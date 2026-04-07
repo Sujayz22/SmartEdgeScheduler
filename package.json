@@ -1,13 +1,17 @@
 {
   "name": "smart-edge-scheduler",
   "version": "1.0.0",
-  "description": "Demo-ready smart edge scheduler with Kubernetes control, LSTM prediction, DQN decisions, and experiment logging.",
+  "description": "Demo-ready smart edge scheduler with Kubernetes control, adaptive forecasting, DQN decisions, and experiment logging.",
   "main": "controller.js",
   "type": "commonjs",
   "scripts": {
     "start": "node controller.js",
     "dev": "nodemon controller.js",
-    "plot": "py -3 plot.py"
+    "plot": "py -3 plot.py",
+    "artifact:run": "node scripts/run-artifact.js",
+    "artifact:compare": "node scripts/run-comparison.js",
+    "artifact:ablate:predictor": "node scripts/run-predictor-ablation.js",
+    "artifact:compare:multiseed": "node scripts/run-multi-seed-comparison.js"
   },
   "keywords": [
     "kubernetes",

@@ -1,25 +1,23 @@
 const k8s = require("@kubernetes/client-node");
+const { loadKubeConfig } = require("./kube-config");
 
 const PATCH_HEADERS = {
     headers: { "Content-Type": "application/merge-patch+json" }
 };
 
 function createClients() {
-    try {
-        const kc = new k8s.KubeConfig();
-        kc.loadFromDefault();
-
-        return {
-            coreApi: kc.makeApiClient(k8s.CoreV1Api),
-            policyApi: kc.makeApiClient(k8s.PolicyV1Api)
-        };
-    } catch (error) {
-        console.warn(`[actions] Kubernetes client unavailable: ${error.message}`);
+    const kc = loadKubeConfig("actions");
+    if (!kc) {
         return {
             coreApi: null,
             policyApi: null
         };
     }
+
+    return {
+        coreApi: kc.makeApiClient(k8s.CoreV1Api),
+        policyApi: kc.makeApiClient(k8s.PolicyV1Api)
+    };
 }
 
 const clients = createClients();

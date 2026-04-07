@@ -5,6 +5,8 @@ const METRICS_FILE = process.env.METRICS_LOG_PATH || path.join(process.cwd(), "m
 const HEADER = "timestamp,cpu,predicted,battery,temp,action,actionLabel\n";
 
 function ensureFile() {
+    fs.mkdirSync(path.dirname(METRICS_FILE), { recursive: true });
+
     if (!fs.existsSync(METRICS_FILE)) {
         fs.writeFileSync(METRICS_FILE, HEADER, "utf8");
     }
