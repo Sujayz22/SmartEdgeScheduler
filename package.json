@@ -1,0 +1,32 @@
+{
+  "name": "smart-edge-scheduler",
+  "version": "1.0.0",
+  "description": "Demo-ready smart edge scheduler with Kubernetes control, LSTM prediction, DQN decisions, and experiment logging.",
+  "main": "controller.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node controller.js",
+    "dev": "nodemon controller.js",
+    "plot": "py -3 plot.py"
+  },
+  "keywords": [
+    "kubernetes",
+    "edge-computing",
+    "scheduler",
+    "tensorflow",
+    "reinforcement-learning"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@kubernetes/client-node": "1.4.0",
+    "@tensorflow/tfjs": "4.22.0",
+    "axios": "1.14.0"
+  },
+  "optionalDependencies": {
+    "@tensorflow/tfjs-node": "4.22.0"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.14"
+  }
+}
