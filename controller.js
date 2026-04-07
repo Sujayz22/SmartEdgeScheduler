@@ -1,5 +1,5 @@
 const { createLSTM, predictLoad, updatePredictor } = require("./lstm");
-const { createDQN, chooseAction, getReward, trainStep } = require("./dqn");
+const { createDQN, chooseAction, getReward, resetPolicyState, trainStep } = require("./dqn");
 const { getCPUUsage, getNodeMetrics, applyActionEffect } = require("./metrics");
 const { cordonNode, evictPods, resizePod } = require("./actions");
 const { logData } = require("./logger");
@@ -77,6 +77,7 @@ function sleep(ms) {
 async function main() {
     const lstm = await createLSTM();
     const dqn = createDQN();
+    resetPolicyState();
 
     let previousState = null;
     let previousAction = null;
@@ -105,7 +106,7 @@ async function main() {
             const predicted = await predictLoad(lstm, cpuHistory);
             const nodeMetrics = getNodeMetrics();
             const state = [avgCPU, predicted, nodeMetrics.battery, nodeMetrics.temp];
-            const action = chooseAction(dqn, state);
+            const action = chooseAction(dqn, state, tick);
             const actionLabel = ACTION_LABELS[action] || "UNKNOWN";
 
             const summarizedState = {

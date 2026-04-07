@@ -9,7 +9,7 @@ const PROMETHEUS_CPU_QUERY =
     process.env.PROMETHEUS_CPU_QUERY ||
     'sum(rate(container_cpu_usage_seconds_total[1m])) by (pod)';
 const USE_PROMETHEUS = process.env.USE_PROMETHEUS === "true";
-const REACTIVE_SIMULATOR = process.env.REACTIVE_SIMULATOR === "true";
+const REACTIVE_SIMULATOR = process.env.REACTIVE_SIMULATOR !== "false";
 const DEFAULT_NODE_METRICS = Object.freeze({ battery: 100, temp: 30 });
 const SIMULATED_PODS = ["edge-api", "edge-worker", "edge-cache"];
 let simulationStep = 0;

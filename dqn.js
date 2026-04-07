@@ -9,10 +9,15 @@ try {
 
 const ACTIONS = 3;
 const MIN_TRAINING_STEPS_FOR_POLICY = Number(process.env.MIN_TRAINING_STEPS_FOR_POLICY || 5);
-const DEFAULT_EPSILON = Number(process.env.DQN_EPSILON || 0.1);
+const INITIAL_EPSILON = Number(process.env.DQN_EPSILON || 0.3);
+const MIN_EPSILON = Number(process.env.DQN_MIN_EPSILON || 0.05);
+const EPSILON_DECAY = Number(process.env.DQN_EPSILON_DECAY || 0.995);
 const GAMMA = Number(process.env.DQN_GAMMA || 0.9);
 const DISABLE_DQN_TRAINING = process.env.DISABLE_DQN_TRAINING === "true";
 const FORCE_FALLBACK_POLICY = process.env.FORCE_FALLBACK_POLICY === "true";
+const FORCE_IGNORE_POLICY = process.env.FORCE_IGNORE_POLICY === "true";
+const ACTION_COOLDOWN = Number(process.env.ACTION_COOLDOWN || 3);
+
 const REWARD_MATCH_STRONG_BONUS = Number(process.env.REWARD_MATCH_STRONG_BONUS || 8);
 const REWARD_MATCH_WEAK_BONUS = Number(process.env.REWARD_MATCH_WEAK_BONUS || 3);
 const REWARD_MISS_PENALTY = Number(process.env.REWARD_MISS_PENALTY || -2);
@@ -26,6 +31,11 @@ const MIGRATE_CRITICAL_BONUS = Number(process.env.MIGRATE_CRITICAL_BONUS || 4);
 const MIGRATE_NON_CRITICAL_PENALTY = Number(process.env.MIGRATE_NON_CRITICAL_PENALTY || -6);
 const HIGH_LOAD_THRESHOLD = Number(process.env.HIGH_LOAD_THRESHOLD || 75);
 const LOW_LOAD_THRESHOLD = Number(process.env.LOW_LOAD_THRESHOLD || 60);
+const BATTERY_CONSERVE_THRESHOLD = Number(process.env.BATTERY_CONSERVE_THRESHOLD || 50);
+const BATTERY_WARNING_THRESHOLD = Number(process.env.BATTERY_WARNING_THRESHOLD || 40);
+
+let currentEpsilon = INITIAL_EPSILON;
+let lastActionTick = -ACTION_COOLDOWN;
 
 function clampState(state) {
     return state.map((value) => Number(Number.isFinite(value) ? value : 0));
@@ -65,23 +75,50 @@ function createDQN() {
     return model;
 }
 
-function chooseAction(model, state, epsilon = DEFAULT_EPSILON) {
-    const normalizedState = clampState(state);
-
-    if (FORCE_FALLBACK_POLICY || !model || model.__trainingSteps < MIN_TRAINING_STEPS_FOR_POLICY) {
-        return getFallbackAction(normalizedState);
+function chooseAction(model, state, tick = 0) {
+    if (FORCE_IGNORE_POLICY) {
+        return 0;
     }
 
-    if (random() < epsilon) {
+    const normalizedState = clampState(state);
+    const [, , battery] = normalizedState;
+
+    if (FORCE_FALLBACK_POLICY || !model || model.__trainingSteps < MIN_TRAINING_STEPS_FOR_POLICY) {
+        const fallback = getFallbackAction(normalizedState);
+
+        if (fallback !== 0 && (tick - lastActionTick) < ACTION_COOLDOWN) {
+            return 0;
+        }
+
+        if (fallback !== 0) {
+            lastActionTick = tick;
+        }
+
+        return fallback;
+    }
+
+    currentEpsilon = Math.max(MIN_EPSILON, currentEpsilon * EPSILON_DECAY);
+
+    if (random() < currentEpsilon) {
         return randomInt(ACTIONS);
     }
 
-    return tf.tidy(() => {
+    const rawAction = tf.tidy(() => {
         const qs = model.predict(tf.tensor2d([normalizedState]));
         const values = Array.from(qs.dataSync());
         const maxValue = Math.max(...values);
         return values.indexOf(maxValue);
     });
+
+    if (rawAction !== 0 && (tick - lastActionTick) < ACTION_COOLDOWN) {
+        return 0;
+    }
+
+    if (rawAction !== 0) {
+        lastActionTick = tick;
+    }
+
+    return rawAction;
 }
 
 function getReward(state) {
@@ -111,18 +148,38 @@ function getReward(state) {
         reward += REWARD_MISS_PENALTY;
     }
 
+    // Battery preservation signal
+    reward += (battery / 100) * 2;
+
     if (action === 0) {
         reward += loadSignal < LOW_LOAD_THRESHOLD ? IGNORE_LOW_LOAD_BONUS : 0;
         reward += loadSignal >= HIGH_LOAD_THRESHOLD ? IGNORE_HIGH_LOAD_PENALTY : 0;
+
+        if (battery > BATTERY_CONSERVE_THRESHOLD) {
+            reward += 3;
+        }
     } else if (action === 1) {
         reward += RESIZE_ACTION_COST;
         reward += loadSignal >= HIGH_LOAD_THRESHOLD ? RESIZE_HIGH_LOAD_BONUS : RESIZE_LOW_LOAD_PENALTY;
+
+        if (battery < BATTERY_WARNING_THRESHOLD) {
+            reward -= 4;
+        }
     } else if (action === 2) {
         reward += MIGRATE_ACTION_COST;
         reward += loadSignal >= HIGH_LOAD_THRESHOLD ? MIGRATE_CRITICAL_BONUS : MIGRATE_NON_CRITICAL_PENALTY;
+
+        if (battery < BATTERY_WARNING_THRESHOLD) {
+            reward -= 4;
+        }
     }
 
     return reward;
+}
+
+function resetPolicyState() {
+    currentEpsilon = INITIAL_EPSILON;
+    lastActionTick = -ACTION_COOLDOWN;
 }
 
 async function trainStep(model, state, action, reward, nextState) {
@@ -167,5 +224,6 @@ module.exports = {
     chooseAction,
     getFallbackAction,
     getReward,
+    resetPolicyState,
     trainStep
 };

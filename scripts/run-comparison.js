@@ -32,6 +32,16 @@ const VARIANT_PROFILES = Object.freeze({
             FORCE_MOVING_AVERAGE_PREDICTOR: "false",
             DISABLE_LSTM_TRAINING: "false"
         }
+    },
+    kubernetes_default: {
+        runVariant: "kubernetes-default",
+        env: {
+            FORCE_IGNORE_POLICY: "true",
+            FORCE_FALLBACK_POLICY: "true",
+            DISABLE_DQN_TRAINING: "true",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
     }
 });
 
