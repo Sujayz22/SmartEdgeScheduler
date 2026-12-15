@@ -1,0 +1,109 @@
+{
+  "schema": "smart-edge-scheduler.source-manifest.v1",
+  "generatedAt": "2026-12-07T14:12:07.270Z",
+  "nodeVersion": "v24.14.1",
+  "platform": "win32",
+  "arch": "x64",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "03a37a77194c50253ed1285cc2e6064c1b5acc309e515cef5d463be90a3e2dc7"
+    },
+    {
+      "path": "package.json",
+      "sha256": "cd98a2a84827b23da79cd722ae7b3f664a7ced3ccf53c7eca5a1fed6cd6fd01a"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "2ce85c8199b4445c9f9f8dcf249bedc66269e71ee09e36b50371f2115ab2f768"
+    },
+    {
+      "path": "actions.js",
+      "sha256": "c578f3a0cb2dfe11083e7dbd5f8e42674f707739f5c9c314d12b0b5afabcabd8"
+    },
+    {
+      "path": "controller.js",
+      "sha256": "697abfcec55399fe515bcddf2fe1cff2f77df2bd46bb526aa6d2870c5da6956f"
+    },
+    {
+      "path": "dqn.js",
+      "sha256": "c2088297086fc34144908fcc326bd92c510e564819ae4b54f3d8cab06853a79e"
+    },
+    {
+      "path": "logger.js",
+      "sha256": "6ccbef4706ec88824af8d040fd85ab3aeb33c5ab7bfec29db83c4f22cc6ba39a"
+    },
+    {
+      "path": "lstm.js",
+      "sha256": "dc277f0791e2bea1c6a7293224d8c221af3ed1eeea33a15f8bef4a94ae16d49b"
+    },
+    {
+      "path": "metrics.js",
+      "sha256": "47472f03ea13053447b922216116a59ab3ab34b7e6791785f9d1dd456e391151"
+    },
+    {
+      "path": "rng.js",
+      "sha256": "038b66bab85625c7ecbd57bbbb3e96da01b80335d2f2a0a63db82361f7aeeebe"
+    },
+    {
+      "path": "scripts/export-exogenous-traces.js",
+      "sha256": "f46de0f9536f5205e10d570951e5a44bbb3c2d556953c85c243240966db05c44"
+    },
+    {
+      "path": "scripts/export-source-manifest.js",
+      "sha256": "6d17feb3886278e875eeebf8e95736b549ab906926349f65547bd32f7ed28e13"
+    },
+    {
+      "path": "scripts/run-artifact.js",
+      "sha256": "8ed4408754cbccb58c6841cd80efe6301f1c8411579ca32c59736c64efb1ea98"
+    },
+    {
+      "path": "scripts/run-comparison.js",
+      "sha256": "1b11ba1f5ccc0e809e0ae76211acc0fd00dd9ccd4f886d0ac01f694b5a46f6f1"
+    },
+    {
+      "path": "scripts/run-multi-seed-report.js",
+      "sha256": "eb377ba74b925912f27b042269dd673e2024a05ee09fa95319290c36c6af34f3"
+    },
+    {
+      "path": "scripts/run-assumption-sensitivity.js",
+      "sha256": "fbd82c66030c1880a146443a41f12933e803502a69faaf34f670c1889be2e36f"
+    },
+    {
+      "path": "scripts/summarize-assumption-sensitivity.js",
+      "sha256": "4750d1dfb6bb17906ea2778de3141a1e0f3bafe26374f4373436e46fa2d95bb5"
+    },
+    {
+      "path": "scripts/analyze-paired-results.py",
+      "sha256": "88e4f6ca092ce7d1b4efe4a8fe74c90b011e99b23138f175546a2e52ca4933eb"
+    },
+    {
+      "path": "scripts/compare-reproduction.py",
+      "sha256": "6f07e63ece02d0eae95c4044b8fbe0b52d263bdb4ef626b724747b4f4eb548c8"
+    },
+    {
+      "path": "artifacts/IEEE_PAPER.tex",
+      "sha256": "df30a06849de7f82d24b7f91872c5d17216f30efeaaf126898d539fcc61244b8"
+    },
+    {
+      "path": "artifacts/IEEE_REFERENCES.bib",
+      "sha256": "a8d1bc56d97cf4c6d3f8b17271ebf1d350519e5aa605a2c8e3c46195a30a2163"
+    },
+    {
+      "path": "artifacts/REPRODUCIBILITY.md",
+      "sha256": "80cb6b5a12c5db7bc911e45f1b2534d15eca9d4f7c5fa25a383831f89cf32a60"
+    },
+    {
+      "path": "artifacts/LITERATURE_REVIEW.md",
+      "sha256": "b53700a444c1410b88e349b6f0239eade2cff32ec9f33a9e5bd56fb663a9349a"
+    },
+    {
+      "path": "artifacts/EVALUATION_VS_LITERATURE.md",
+      "sha256": "a5fbcb9d50ff25acc11009e5f3dcbd3c0497f3dbc3774c4431cd69605c2c9362"
+    },
+    {
+      "path": "artifacts/reproduction/INDEPENDENT_REPRODUCTION.md",
+      "sha256": "07c5485d201fd1a03dfd54bef33de571871554e4f32c5aa73abd2344cc0c0739"
+    }
+  ]
+}

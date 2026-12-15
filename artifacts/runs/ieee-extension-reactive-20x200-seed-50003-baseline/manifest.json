@@ -1,0 +1,77 @@
+{
+  "runLabel": "ieee-extension-reactive-20x200-seed-50003-baseline",
+  "runVariant": "baseline",
+  "randomSeed": "50003",
+  "maxTicks": 200,
+  "tickIntervalMs": 0,
+  "metricsPath": "artifacts\\runs\\ieee-extension-reactive-20x200-seed-50003-baseline\\metrics.csv",
+  "figureFiles": [
+    "artifacts\\runs\\ieee-extension-reactive-20x200-seed-50003-baseline\\cpu_vs_pred.png",
+    "artifacts\\runs\\ieee-extension-reactive-20x200-seed-50003-baseline\\battery.png"
+  ],
+  "controllerMode": {
+    "policyProfile": "",
+    "forceFallbackPolicy": true,
+    "forceOraclePredictor": false,
+    "disableDqnTraining": true,
+    "forceMovingAveragePredictor": true,
+    "disableLstmTraining": true
+  },
+  "dataSources": {
+    "usePrometheus": false,
+    "reactiveSimulator": true,
+    "simulatorWorkloadProfile": "normal",
+    "nodeMetricsPath": "/tmp/edge-metrics/node-status.txt"
+  },
+  "nodeVersion": "v24.14.1",
+  "platform": "win32",
+  "arch": "x64",
+  "tfjsNodeAvailable": false,
+  "startedAt": "2026-12-07T07:13:39.984Z",
+  "summary": {
+    "tickCount": 200,
+    "avgCpu": 57.5962,
+    "avgPredicted": 57.5302,
+    "predictionMae": 8.0976,
+    "predictionRmse": 10.4643,
+    "avgBattery": 70.3685,
+    "minBattery": 44.4,
+    "batteryCriticalTicks": 0,
+    "batteryDepletionTicks": 0,
+    "firstLowBatteryTick": null,
+    "firstBatteryDepletionTick": null,
+    "batteryDeficitArea": 0,
+    "avgTemp": 37.119,
+    "maxTemp": 46.5,
+    "thermalViolationTicks": 0,
+    "loadViolationTicks": 14,
+    "falseMigrationCount": 0,
+    "falseResizeCount": 2,
+    "falseInterventionCount": 2,
+    "actionCounts": {
+      "IGNORE": 184,
+      "RESIZE": 15,
+      "MIGRATE": 1
+    },
+    "interventionCost": 18,
+    "disruptionCost": 20,
+    "safetyScore": 99,
+    "normalPeriodCount": 152,
+    "normalPeriodMae": 7.8768,
+    "normalPeriodRmse": 10.3367,
+    "postActionPeriodCount": 48,
+    "postActionPeriodMae": 8.7967,
+    "postActionPeriodRmse": 10.8586,
+    "postResizePeriodCount": 45,
+    "postResizePeriodMae": 8.4431,
+    "postResizePeriodRmse": 10.4597,
+    "postMigratePeriodCount": 3,
+    "postMigratePeriodMae": 14.1,
+    "postMigratePeriodRmse": 15.6679
+  },
+  "plotStatus": {
+    "success": true,
+    "command": "py -3 plot.py"
+  },
+  "completedAt": "2026-12-07T07:13:47.095Z"
+}

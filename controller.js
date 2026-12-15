@@ -1,6 +1,6 @@
 const { createLSTM, predictLoad, updatePredictor } = require("./lstm");
 const { createDQN, chooseAction, getReward, resetPolicyState, trainStep } = require("./dqn");
-const { getCPUUsage, getNodeMetrics, applyActionEffect } = require("./metrics");
+const { getCPUUsage, getNodeMetrics, getNodeMetricsMode, applyActionEffect } = require("./metrics");
 const { cordonNode, evictPods, resizePod } = require("./actions");
 const { logData } = require("./logger");
 const { loadKubeConfig } = require("./kube-config");
@@ -12,6 +12,10 @@ const MAX_TICKS = Math.max(0, Number(process.env.MAX_TICKS || 0));
 const DEFAULT_NODE_NAME = process.env.DEFAULT_NODE_NAME || "k3d-edge-sandbox-agent-1";
 const LOW_BATTERY_THRESHOLD = Number(process.env.LOW_BATTERY_THRESHOLD || 20);
 const HIGH_TEMP_THRESHOLD = Number(process.env.HIGH_TEMP_THRESHOLD || 75);
+const FORCE_ORACLE_PREDICTOR = process.env.FORCE_ORACLE_PREDICTOR === "true";
+const REACTIVE_SIMULATOR = process.env.REACTIVE_SIMULATOR === "true";
+const CLUSTER_VALIDATION_NAMESPACE = process.env.CLUSTER_VALIDATION_NAMESPACE;
+const CLUSTER_VALIDATION_SELECTOR = process.env.CLUSTER_VALIDATION_SELECTOR;
 const ACTION_LABELS = ["IGNORE", "RESIZE", "MIGRATE"];
 
 const cpuHistory = Array(HISTORY_WINDOW).fill(50);
@@ -25,12 +29,22 @@ function createCoreApi() {
     return kc.makeApiClient(require("@kubernetes/client-node").CoreV1Api);
 }
 
-const coreApi = createCoreApi();
+// Simulation runs must stay isolated from Kubernetes and use the generated
+// Pod set returned by the simulator rather than querying a user's cluster.
+const coreApi = REACTIVE_SIMULATOR ? null : createCoreApi();
 
 async function listTargetPods(cpuData) {
     if (coreApi) {
+        if (!CLUSTER_VALIDATION_NAMESPACE || !CLUSTER_VALIDATION_SELECTOR) {
+            console.warn("[controller] Cluster target scope is missing; no Pods will be targeted.");
+            return [];
+        }
+
         try {
-            const response = await coreApi.listPodForAllNamespaces();
+            const response = await coreApi.listNamespacedPod({
+                namespace: CLUSTER_VALIDATION_NAMESPACE,
+                labelSelector: CLUSTER_VALIDATION_SELECTOR
+            });
             const pods = response?.body?.items || [];
 
             return pods
@@ -41,6 +55,7 @@ async function listTargetPods(cpuData) {
                 }));
         } catch (error) {
             console.warn(`[controller] Failed to list cluster pods: ${error.message}`);
+            return [];
         }
     }
 
@@ -87,6 +102,9 @@ async function main() {
     );
 
     let tick = 0;
+    let previousActionLabel = "NONE";
+    let lastInterventionTick = null;
+    let recentInterventionLabel = "NONE";
     while (MAX_TICKS === 0 || tick < MAX_TICKS) {
         tick += 1;
 
@@ -103,11 +121,15 @@ async function main() {
             cpuHistory.push(Number(avgCPU.toFixed(2)));
             cpuHistory.shift();
 
-            const predicted = await predictLoad(lstm, cpuHistory);
+            const predicted = FORCE_ORACLE_PREDICTOR
+                ? Number(avgCPU.toFixed(2))
+                : await predictLoad(lstm, cpuHistory);
             const nodeMetrics = getNodeMetrics();
             const state = [avgCPU, predicted, nodeMetrics.battery, nodeMetrics.temp];
             const action = chooseAction(dqn, state, tick);
             const actionLabel = ACTION_LABELS[action] || "UNKNOWN";
+            const ticksSinceIntervention =
+                lastInterventionTick === null ? null : tick - lastInterventionTick;
 
             const summarizedState = {
                 avgCPU: Number(avgCPU.toFixed(2)),
@@ -115,7 +137,10 @@ async function main() {
                 battery: nodeMetrics.battery,
                 temp: nodeMetrics.temp,
                 action,
-                actionLabel
+                actionLabel,
+                previousActionLabel,
+                recentInterventionLabel,
+                ticksSinceIntervention
             };
 
             console.log("[controller] State", summarizedState);
@@ -124,7 +149,8 @@ async function main() {
             await executeAction(action, pods);
             applyActionEffect(action);
 
-            if (nodeMetrics.battery < LOW_BATTERY_THRESHOLD || nodeMetrics.temp > HIGH_TEMP_THRESHOLD) {
+            if (getNodeMetricsMode() !== "simulated" &&
+                (nodeMetrics.battery < LOW_BATTERY_THRESHOLD || nodeMetrics.temp > HIGH_TEMP_THRESHOLD)) {
                 console.log(`[controller] Protective cordon triggered for ${DEFAULT_NODE_NAME}`);
                 await cordonNode(DEFAULT_NODE_NAME);
             }
@@ -148,9 +174,17 @@ async function main() {
                 battery: nodeMetrics.battery,
                 temp: nodeMetrics.temp,
                 action,
-                actionLabel
+                actionLabel,
+                previousActionLabel,
+                recentInterventionLabel,
+                ticksSinceIntervention
             });
 
+            if (action !== 0) {
+                lastInterventionTick = tick;
+                recentInterventionLabel = actionLabel;
+            }
+            previousActionLabel = actionLabel;
             previousState = state;
             previousAction = action;
         } catch (error) {

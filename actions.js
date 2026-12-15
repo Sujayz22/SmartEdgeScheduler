@@ -4,8 +4,13 @@ const { loadKubeConfig } = require("./kube-config");
 const PATCH_HEADERS = {
     headers: { "Content-Type": "application/merge-patch+json" }
 };
+const ENABLE_CLUSTER_ACTIONS = process.env.ENABLE_CLUSTER_ACTIONS === "true";
+const REACTIVE_SIMULATOR = process.env.REACTIVE_SIMULATOR === "true";
 
 function createClients() {
+    if (REACTIVE_SIMULATOR) {
+        return { coreApi: null, policyApi: null };
+    }
     const kc = loadKubeConfig("actions");
     if (!kc) {
         return {
@@ -23,8 +28,8 @@ function createClients() {
 const clients = createClients();
 
 async function cordonNode(nodeName) {
-    if (!clients.coreApi) {
-        console.log(`[actions] Simulated cordon for node ${nodeName}`);
+    if (!clients.coreApi || !ENABLE_CLUSTER_ACTIONS) {
+        console.log(`[actions] Cordon not sent for node ${nodeName} (cluster actions disabled)`);
         return;
     }
 
@@ -32,8 +37,8 @@ async function cordonNode(nodeName) {
 }
 
 async function evictPods(namespace, podName) {
-    if (!clients.policyApi) {
-        console.log(`[actions] Simulated eviction for ${namespace}/${podName}`);
+    if (!clients.policyApi || !ENABLE_CLUSTER_ACTIONS) {
+        console.log(`[actions] Eviction not sent for ${namespace}/${podName} (cluster actions disabled)`);
         return;
     }
 

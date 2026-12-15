@@ -1,0 +1,42 @@
+{
+  "matrixLabel": "ieee-extension-controls-10x200",
+  "leftVariant": "main",
+  "variants": [
+    "hpa_like",
+    "no_action"
+  ],
+  "seeds": [
+    "50001",
+    "50003",
+    "50007",
+    "50011",
+    "50013",
+    "50017",
+    "50021",
+    "50023",
+    "50027",
+    "50031"
+  ],
+  "maxTicks": 200,
+  "tickIntervalMs": 0,
+  "rows": [
+    {
+      "rightVariant": "hpa_like",
+      "aggregatePath": "../ieee-extension-controls-10x200-main-vs-hpa_like/aggregate.md",
+      "meanMaeDelta": -0.974,
+      "meanRmseDelta": -1.168,
+      "costDelta": -7.2,
+      "safetyDelta": -0.8,
+      "falseInterventionDelta": 1.6
+    },
+    {
+      "rightVariant": "no_action",
+      "aggregatePath": "../ieee-extension-controls-10x200-main-vs-no_action/aggregate.md",
+      "meanMaeDelta": -1.1404,
+      "meanRmseDelta": -1.3279,
+      "costDelta": 4.9,
+      "safetyDelta": -0.8,
+      "falseInterventionDelta": 1.6
+    }
+  ]
+}

@@ -4,6 +4,7 @@ const { spawn } = require("child_process");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const COMPARISONS_ROOT = path.join(PROJECT_ROOT, "artifacts", "comparisons");
+const CHILD_STDIO = process.env.QUIET_ARTIFACT === "true" ? "ignore" : "inherit";
 
 const VARIANT_PROFILES = Object.freeze({
     main: {
@@ -42,6 +43,47 @@ const VARIANT_PROFILES = Object.freeze({
             FORCE_MOVING_AVERAGE_PREDICTOR: "true",
             DISABLE_LSTM_TRAINING: "true"
         }
+    },
+    no_action: {
+        runVariant: "no-action",
+        env: {
+            POLICY_PROFILE: "no_action",
+            FORCE_FALLBACK_POLICY: "true",
+            DISABLE_DQN_TRAINING: "true",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
+    },
+    hpa_like: {
+        runVariant: "hpa-like",
+        env: {
+            POLICY_PROFILE: "hpa_like",
+            FORCE_FALLBACK_POLICY: "true",
+            DISABLE_DQN_TRAINING: "true",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
+    },
+    conservative_heuristic: {
+        runVariant: "conservative-heuristic",
+        env: {
+            POLICY_PROFILE: "conservative_heuristic",
+            FORCE_FALLBACK_POLICY: "true",
+            DISABLE_DQN_TRAINING: "true",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
+    },
+    oracle_predictor: {
+        runVariant: "oracle-predictor",
+        env: {
+            POLICY_PROFILE: "conservative_heuristic",
+            FORCE_ORACLE_PREDICTOR: "true",
+            FORCE_FALLBACK_POLICY: "true",
+            DISABLE_DQN_TRAINING: "true",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
     }
 });
 
@@ -66,7 +108,7 @@ function runNodeScript(scriptPath, extraEnv) {
         const child = spawn("node", [scriptPath], {
             cwd: PROJECT_ROOT,
             env: { ...process.env, ...extraEnv },
-            stdio: "inherit"
+            stdio: CHILD_STDIO
         });
 
         child.on("error", reject);
@@ -96,7 +138,18 @@ function buildComparison(leftManifest, rightManifest) {
         avgPredictedDelta: round((leftSummary.avgPredicted || 0) - (rightSummary.avgPredicted || 0)),
         avgBatteryDelta: round((leftSummary.avgBattery || 0) - (rightSummary.avgBattery || 0)),
         minBatteryDelta: round((leftSummary.minBattery || 0) - (rightSummary.minBattery || 0)),
+        batteryCriticalTicksDelta: round((leftSummary.batteryCriticalTicks || 0) - (rightSummary.batteryCriticalTicks || 0)),
+        batteryDepletionTicksDelta: round((leftSummary.batteryDepletionTicks || 0) - (rightSummary.batteryDepletionTicks || 0)),
+        thermalViolationTicksDelta: round((leftSummary.thermalViolationTicks || 0) - (rightSummary.thermalViolationTicks || 0)),
+        loadViolationTicksDelta: round((leftSummary.loadViolationTicks || 0) - (rightSummary.loadViolationTicks || 0)),
+        falseInterventionCountDelta: round((leftSummary.falseInterventionCount || 0) - (rightSummary.falseInterventionCount || 0)),
+        safetyScoreDelta: round((leftSummary.safetyScore || 0) - (rightSummary.safetyScore || 0)),
+        normalPeriodMaeDelta: nullableDelta(leftSummary.normalPeriodMae, rightSummary.normalPeriodMae),
+        postActionPeriodMaeDelta: nullableDelta(leftSummary.postActionPeriodMae, rightSummary.postActionPeriodMae),
+        postResizePeriodMaeDelta: nullableDelta(leftSummary.postResizePeriodMae, rightSummary.postResizePeriodMae),
+        postMigratePeriodMaeDelta: nullableDelta(leftSummary.postMigratePeriodMae, rightSummary.postMigratePeriodMae),
         interventionCostDelta: round((leftSummary.interventionCost || 0) - (rightSummary.interventionCost || 0)),
+        disruptionCostDelta: round((leftSummary.disruptionCost || 0) - (rightSummary.disruptionCost || 0)),
         leftActionCounts: leftSummary.actionCounts || {},
         rightActionCounts: rightSummary.actionCounts || {}
     };
@@ -104,6 +157,14 @@ function buildComparison(leftManifest, rightManifest) {
 
 function round(value) {
     return Number(value.toFixed(4));
+}
+
+function nullableDelta(leftValue, rightValue) {
+    if (leftValue === null || rightValue === null || leftValue === undefined || rightValue === undefined) {
+        return null;
+    }
+
+    return round(Number(leftValue) - Number(rightValue));
 }
 
 function createComparisonCsv(leftManifest, rightManifest) {
@@ -117,11 +178,29 @@ function createComparisonCsv(leftManifest, rightManifest) {
         "predictionRmse",
         "avgBattery",
         "minBattery",
+        "batteryCriticalTicks",
+        "batteryDepletionTicks",
+        "firstLowBatteryTick",
+        "firstBatteryDepletionTick",
         "avgTemp",
+        "maxTemp",
+        "thermalViolationTicks",
+        "loadViolationTicks",
+        "falseInterventionCount",
+        "safetyScore",
+        "normalPeriodCount",
+        "normalPeriodMae",
+        "postActionPeriodCount",
+        "postActionPeriodMae",
+        "postResizePeriodCount",
+        "postResizePeriodMae",
+        "postMigratePeriodCount",
+        "postMigratePeriodMae",
         "ignoreCount",
         "resizeCount",
         "migrateCount",
-        "interventionCost"
+        "interventionCost",
+        "disruptionCost"
     ];
 
     const manifests = [leftManifest, rightManifest];
@@ -139,11 +218,29 @@ function createComparisonCsv(leftManifest, rightManifest) {
             summary.predictionRmse || 0,
             summary.avgBattery || 0,
             summary.minBattery || 0,
+            summary.batteryCriticalTicks || 0,
+            summary.batteryDepletionTicks || 0,
+            summary.firstLowBatteryTick || "",
+            summary.firstBatteryDepletionTick || "",
             summary.avgTemp || 0,
+            summary.maxTemp || 0,
+            summary.thermalViolationTicks || 0,
+            summary.loadViolationTicks || 0,
+            summary.falseInterventionCount || 0,
+            summary.safetyScore || 0,
+            summary.normalPeriodCount || 0,
+            summary.normalPeriodMae ?? "",
+            summary.postActionPeriodCount || 0,
+            summary.postActionPeriodMae ?? "",
+            summary.postResizePeriodCount || 0,
+            summary.postResizePeriodMae ?? "",
+            summary.postMigratePeriodCount || 0,
+            summary.postMigratePeriodMae ?? "",
             actions.IGNORE || 0,
             actions.RESIZE || 0,
             actions.MIGRATE || 0,
-            summary.interventionCost || 0
+            summary.interventionCost || 0,
+            summary.disruptionCost || 0
         ].join(",");
     });
 
@@ -160,10 +257,10 @@ function createComparisonMarkdown(leftManifest, rightManifest, deltas) {
 
 ## Summary Table
 
-| Variant | MAE | RMSE | Avg CPU | Avg Predicted | Avg Battery | Min Battery | Intervention Cost |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| ${leftManifest.runVariant} | ${leftManifest.summary.predictionMae} | ${leftManifest.summary.predictionRmse} | ${leftManifest.summary.avgCpu} | ${leftManifest.summary.avgPredicted} | ${leftManifest.summary.avgBattery} | ${leftManifest.summary.minBattery} | ${leftManifest.summary.interventionCost || 0} |
-| ${rightManifest.runVariant} | ${rightManifest.summary.predictionMae} | ${rightManifest.summary.predictionRmse} | ${rightManifest.summary.avgCpu} | ${rightManifest.summary.avgPredicted} | ${rightManifest.summary.avgBattery} | ${rightManifest.summary.minBattery} | ${rightManifest.summary.interventionCost || 0} |
+| Variant | MAE | RMSE | Avg CPU | Avg Battery | Min Battery | Battery Critical Ticks | Thermal Violations | False Interventions | Safety Score | Intervention Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ${leftManifest.runVariant} | ${leftManifest.summary.predictionMae} | ${leftManifest.summary.predictionRmse} | ${leftManifest.summary.avgCpu} | ${leftManifest.summary.avgBattery} | ${leftManifest.summary.minBattery} | ${leftManifest.summary.batteryCriticalTicks || 0} | ${leftManifest.summary.thermalViolationTicks || 0} | ${leftManifest.summary.falseInterventionCount || 0} | ${leftManifest.summary.safetyScore || 0} | ${leftManifest.summary.interventionCost || 0} |
+| ${rightManifest.runVariant} | ${rightManifest.summary.predictionMae} | ${rightManifest.summary.predictionRmse} | ${rightManifest.summary.avgCpu} | ${rightManifest.summary.avgBattery} | ${rightManifest.summary.minBattery} | ${rightManifest.summary.batteryCriticalTicks || 0} | ${rightManifest.summary.thermalViolationTicks || 0} | ${rightManifest.summary.falseInterventionCount || 0} | ${rightManifest.summary.safetyScore || 0} | ${rightManifest.summary.interventionCost || 0} |
 
 ## Delta Notes
 
@@ -171,7 +268,14 @@ function createComparisonMarkdown(leftManifest, rightManifest, deltas) {
 - RMSE delta (left - right): ${deltas.predictionRmseDelta}
 - Avg battery delta (left - right): ${deltas.avgBatteryDelta}
 - Min battery delta (left - right): ${deltas.minBatteryDelta}
+- Battery critical ticks delta (left - right): ${deltas.batteryCriticalTicksDelta}
+- Thermal violation ticks delta (left - right): ${deltas.thermalViolationTicksDelta}
+- False intervention delta (left - right): ${deltas.falseInterventionCountDelta}
+- Safety score delta (left - right): ${deltas.safetyScoreDelta}
+- Normal-period MAE delta (left - right): ${deltas.normalPeriodMaeDelta ?? "n/a"}
+- Post-action MAE delta (left - right): ${deltas.postActionPeriodMaeDelta ?? "n/a"}
 - Intervention cost delta (left - right): ${deltas.interventionCostDelta}
+- Disruption cost delta (left - right): ${deltas.disruptionCostDelta}
 
 ## Action Counts
 

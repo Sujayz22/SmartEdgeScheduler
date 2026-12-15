@@ -43,8 +43,13 @@ function randomInt(maxExclusive) {
     return Math.floor(random() * maxExclusive);
 }
 
+function createRandomStream(streamSeed) {
+    return createMulberry32(normalizeSeed(streamSeed));
+}
+
 module.exports = {
     random,
     randomInt,
-    seed
+    seed,
+    createRandomStream
 };

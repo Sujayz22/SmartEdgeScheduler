@@ -1,5 +1,5 @@
 let tf;
-const { random, randomInt } = require("./rng");
+const { createRandomStream, seed } = require("./rng");
 
 try {
     tf = require("@tensorflow/tfjs-node");
@@ -16,6 +16,7 @@ const GAMMA = Number(process.env.DQN_GAMMA || 0.9);
 const DISABLE_DQN_TRAINING = process.env.DISABLE_DQN_TRAINING === "true";
 const FORCE_FALLBACK_POLICY = process.env.FORCE_FALLBACK_POLICY === "true";
 const FORCE_IGNORE_POLICY = process.env.FORCE_IGNORE_POLICY === "true";
+const POLICY_PROFILE = process.env.POLICY_PROFILE || "";
 const ACTION_COOLDOWN = Number(process.env.ACTION_COOLDOWN || 3);
 
 const REWARD_MATCH_STRONG_BONUS = Number(process.env.REWARD_MATCH_STRONG_BONUS || 8);
@@ -33,6 +34,16 @@ const HIGH_LOAD_THRESHOLD = Number(process.env.HIGH_LOAD_THRESHOLD || 75);
 const LOW_LOAD_THRESHOLD = Number(process.env.LOW_LOAD_THRESHOLD || 60);
 const BATTERY_CONSERVE_THRESHOLD = Number(process.env.BATTERY_CONSERVE_THRESHOLD || 50);
 const BATTERY_WARNING_THRESHOLD = Number(process.env.BATTERY_WARNING_THRESHOLD || 40);
+const RESIZE_CPU_THRESHOLD = Number(process.env.RESIZE_CPU_THRESHOLD || 72);
+const RESIZE_PREDICTED_THRESHOLD = Number(process.env.RESIZE_PREDICTED_THRESHOLD || 75);
+const MIGRATE_CPU_THRESHOLD = Number(process.env.MIGRATE_CPU_THRESHOLD || 90);
+const MIGRATE_PREDICTED_THRESHOLD = Number(process.env.MIGRATE_PREDICTED_THRESHOLD || 88);
+const CRITICAL_BATTERY_THRESHOLD = Number(process.env.CRITICAL_BATTERY_THRESHOLD || 20);
+const CRITICAL_TEMP_THRESHOLD = Number(process.env.CRITICAL_TEMP_THRESHOLD || 75);
+const DQN_INPUT_SEED = seed + 201;
+const DQN_HIDDEN_SEED = seed + 202;
+const DQN_OUTPUT_SEED = seed + 203;
+const policyRandom = createRandomStream((seed + 0x2c9277b5) >>> 0);
 
 let currentEpsilon = INITIAL_EPSILON;
 let lastActionTick = -ACTION_COOLDOWN;
@@ -44,16 +55,102 @@ function clampState(state) {
 function getFallbackAction(state) {
     const [cpu, predicted, battery, temp] = clampState(state);
 
-    if (battery < 20) {
+    if (isCriticalState(cpu, predicted, battery, temp)) {
         return 2;
     }
 
-    if (temp > 75) {
-        return 2;
-    }
-
-    if (predicted > 80 || cpu > 85) {
+    if (shouldResize(cpu, predicted)) {
         return 1;
+    }
+
+    return 0;
+}
+
+function getHpaLikeAction(state) {
+    const [cpu, predicted] = clampState(state);
+    const loadSignal = Math.max(cpu, predicted);
+
+    return loadSignal >= HIGH_LOAD_THRESHOLD ? 1 : 0;
+}
+
+function getConservativeHeuristicAction(state) {
+    const [cpu, predicted, battery, temp] = clampState(state);
+    const loadSignal = Math.max(cpu, predicted);
+    const batterySafeForIntervention = battery >= BATTERY_WARNING_THRESHOLD;
+
+    if (battery < CRITICAL_BATTERY_THRESHOLD || temp > CRITICAL_TEMP_THRESHOLD) {
+        return 2;
+    }
+
+    if (
+        batterySafeForIntervention &&
+        cpu >= MIGRATE_CPU_THRESHOLD &&
+        predicted >= MIGRATE_PREDICTED_THRESHOLD
+    ) {
+        return 2;
+    }
+
+    if (batterySafeForIntervention && loadSignal >= HIGH_LOAD_THRESHOLD) {
+        return 1;
+    }
+
+    return 0;
+}
+
+function chooseProfileAction(profile, state) {
+    if (profile === "no_action") {
+        return 0;
+    }
+
+    if (profile === "hpa_like") {
+        return getHpaLikeAction(state);
+    }
+
+    if (profile === "conservative_heuristic") {
+        return getConservativeHeuristicAction(state);
+    }
+
+    return null;
+}
+
+function isCriticalState(cpu, predicted, battery, temp) {
+    return (
+        battery < CRITICAL_BATTERY_THRESHOLD ||
+        temp > CRITICAL_TEMP_THRESHOLD ||
+        cpu >= MIGRATE_CPU_THRESHOLD ||
+        predicted >= MIGRATE_PREDICTED_THRESHOLD
+    );
+}
+
+function shouldResize(cpu, predicted) {
+    return cpu >= RESIZE_CPU_THRESHOLD || predicted >= RESIZE_PREDICTED_THRESHOLD;
+}
+
+function normalizeChosenAction(rawAction, state) {
+    const [cpu, predicted, battery, temp] = clampState(state);
+    // Actions consume battery in the simulator and can add heat. At a critical
+    // battery or thermal state, reject every intervention to enforce a hard
+    // state/action constraint; remediation requires a separate safe mechanism.
+    if (battery < CRITICAL_BATTERY_THRESHOLD || temp > CRITICAL_TEMP_THRESHOLD) {
+        return 0;
+    }
+    const critical = isCriticalState(cpu, predicted, battery, temp);
+    const resizeAllowed = shouldResize(cpu, predicted);
+
+    if (rawAction === 2) {
+        if (critical) {
+            return 2;
+        }
+
+        return resizeAllowed ? 1 : 0;
+    }
+
+    if (rawAction === 1) {
+        return resizeAllowed ? 1 : 0;
+    }
+
+    if (critical) {
+        return 2;
     }
 
     return 0;
@@ -62,9 +159,21 @@ function getFallbackAction(state) {
 function createDQN() {
     const model = tf.sequential();
 
-    model.add(tf.layers.dense({ units: 24, inputShape: [4], activation: "relu" }));
-    model.add(tf.layers.dense({ units: 24, activation: "relu" }));
-    model.add(tf.layers.dense({ units: ACTIONS }));
+    model.add(tf.layers.dense({
+        units: 24,
+        inputShape: [4],
+        activation: "relu",
+        kernelInitializer: tf.initializers.glorotUniform({ seed: DQN_INPUT_SEED })
+    }));
+    model.add(tf.layers.dense({
+        units: 24,
+        activation: "relu",
+        kernelInitializer: tf.initializers.glorotUniform({ seed: DQN_HIDDEN_SEED })
+    }));
+    model.add(tf.layers.dense({
+        units: ACTIONS,
+        kernelInitializer: tf.initializers.glorotUniform({ seed: DQN_OUTPUT_SEED })
+    }));
 
     model.compile({
         optimizer: tf.train.adam(0.001),
@@ -81,26 +190,23 @@ function chooseAction(model, state, tick = 0) {
     }
 
     const normalizedState = clampState(state);
-    const [, , battery] = normalizedState;
+    const profileAction = chooseProfileAction(POLICY_PROFILE, normalizedState);
+
+    if (profileAction !== null) {
+        return applyActionCooldown(normalizeChosenAction(profileAction, normalizedState), tick);
+    }
 
     if (FORCE_FALLBACK_POLICY || !model || model.__trainingSteps < MIN_TRAINING_STEPS_FOR_POLICY) {
-        const fallback = getFallbackAction(normalizedState);
+        const fallback = normalizeChosenAction(getFallbackAction(normalizedState), normalizedState);
 
-        if (fallback !== 0 && (tick - lastActionTick) < ACTION_COOLDOWN) {
-            return 0;
-        }
-
-        if (fallback !== 0) {
-            lastActionTick = tick;
-        }
-
-        return fallback;
+        return applyActionCooldown(fallback, tick);
     }
 
     currentEpsilon = Math.max(MIN_EPSILON, currentEpsilon * EPSILON_DECAY);
 
-    if (random() < currentEpsilon) {
-        return randomInt(ACTIONS);
+    if (policyRandom() < currentEpsilon) {
+        const exploratoryAction = normalizeChosenAction(Math.floor(policyRandom() * ACTIONS), normalizedState);
+        return applyActionCooldown(exploratoryAction, tick);
     }
 
     const rawAction = tf.tidy(() => {
@@ -109,16 +215,21 @@ function chooseAction(model, state, tick = 0) {
         const maxValue = Math.max(...values);
         return values.indexOf(maxValue);
     });
+    const gatedAction = normalizeChosenAction(rawAction, normalizedState);
 
-    if (rawAction !== 0 && (tick - lastActionTick) < ACTION_COOLDOWN) {
+    return applyActionCooldown(gatedAction, tick);
+}
+
+function applyActionCooldown(action, tick) {
+    if (action !== 0 && (tick - lastActionTick) < ACTION_COOLDOWN) {
         return 0;
     }
 
-    if (rawAction !== 0) {
+    if (action !== 0) {
         lastActionTick = tick;
     }
 
-    return rawAction;
+    return action;
 }
 
 function getReward(state) {
@@ -126,11 +237,11 @@ function getReward(state) {
     const loadSignal = Math.max(cpu, predicted);
     const predictionError = Math.abs(cpu - predicted);
 
-    if (battery < 20) {
+    if (battery < CRITICAL_BATTERY_THRESHOLD) {
         return -20;
     }
 
-    if (temp > 75) {
+    if (temp > CRITICAL_TEMP_THRESHOLD) {
         return -15;
     }
 
@@ -165,12 +276,22 @@ function getReward(state) {
         if (battery < BATTERY_WARNING_THRESHOLD) {
             reward -= 4;
         }
+
+        if (!shouldResize(cpu, predicted)) {
+            reward -= 6;
+        }
     } else if (action === 2) {
         reward += MIGRATE_ACTION_COST;
-        reward += loadSignal >= HIGH_LOAD_THRESHOLD ? MIGRATE_CRITICAL_BONUS : MIGRATE_NON_CRITICAL_PENALTY;
+        reward += isCriticalState(cpu, predicted, battery, temp)
+            ? MIGRATE_CRITICAL_BONUS
+            : MIGRATE_NON_CRITICAL_PENALTY;
 
         if (battery < BATTERY_WARNING_THRESHOLD) {
             reward -= 4;
+        }
+
+        if (!isCriticalState(cpu, predicted, battery, temp)) {
+            reward -= 8;
         }
     }
 
@@ -223,6 +344,8 @@ module.exports = {
     createDQN,
     chooseAction,
     getFallbackAction,
+    getConservativeHeuristicAction,
+    getHpaLikeAction,
     getReward,
     resetPolicyState,
     trainStep

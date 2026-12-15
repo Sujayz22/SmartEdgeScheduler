@@ -1,0 +1,126 @@
+{
+  "comparisonLabel": "ieee-final-reactive-10x200",
+  "leftVariant": "main",
+  "rightVariant": "baseline",
+  "pairedSeeds": 10,
+  "maeImprovementDefinition": "right MAE minus left MAE; positive favors left",
+  "meanMaeImprovement": 1.11161,
+  "sdMaeImprovement": 0.4170292434456953,
+  "pairedT95CI": [
+    0.8132852507093979,
+    1.409934749290602
+  ],
+  "pairedT95CriticalValue": 2.262157162798222,
+  "exactTwoSidedSignP": 0.001953125,
+  "signCounts": {
+    "leftWins": 10,
+    "rightWins": 0,
+    "ties": 0
+  },
+  "postActionObservationCounts": {
+    "left": 189,
+    "right": 516
+  },
+  "perSeed": [
+    {
+      "seed": "7",
+      "leftMae": 7.8168,
+      "rightMae": 8.2614,
+      "maeImprovement": 0.44460000000000033,
+      "leftRmse": 9.5662,
+      "rightRmse": 10.4375,
+      "leftPostActionCount": 27,
+      "rightPostActionCount": 60
+    },
+    {
+      "seed": "21",
+      "leftMae": 7.2191,
+      "rightMae": 8.6436,
+      "maeImprovement": 1.4244999999999992,
+      "leftRmse": 8.7336,
+      "rightRmse": 10.6667,
+      "leftPostActionCount": 12,
+      "rightPostActionCount": 54
+    },
+    {
+      "seed": "42",
+      "leftMae": 6.981,
+      "rightMae": 8.0091,
+      "maeImprovement": 1.0281000000000002,
+      "leftRmse": 8.6042,
+      "rightRmse": 10.018,
+      "leftPostActionCount": 24,
+      "rightPostActionCount": 54
+    },
+    {
+      "seed": "84",
+      "leftMae": 6.7707,
+      "rightMae": 8.2034,
+      "maeImprovement": 1.4327000000000005,
+      "leftRmse": 8.5224,
+      "rightRmse": 10.2903,
+      "leftPostActionCount": 9,
+      "rightPostActionCount": 51
+    },
+    {
+      "seed": "1337",
+      "leftMae": 7.1325,
+      "rightMae": 8.217,
+      "maeImprovement": 1.0845000000000002,
+      "leftRmse": 9.0521,
+      "rightRmse": 10.3209,
+      "leftPostActionCount": 24,
+      "rightPostActionCount": 51
+    },
+    {
+      "seed": "2027",
+      "leftMae": 6.7391,
+      "rightMae": 8.1524,
+      "maeImprovement": 1.4133000000000004,
+      "leftRmse": 8.4102,
+      "rightRmse": 9.6066,
+      "leftPostActionCount": 18,
+      "rightPostActionCount": 48
+    },
+    {
+      "seed": "4099",
+      "leftMae": 6.7234,
+      "rightMae": 8.4786,
+      "maeImprovement": 1.7552000000000003,
+      "leftRmse": 8.4207,
+      "rightRmse": 10.5817,
+      "leftPostActionCount": 12,
+      "rightPostActionCount": 48
+    },
+    {
+      "seed": "8191",
+      "leftMae": 7.6093,
+      "rightMae": 8.4621,
+      "maeImprovement": 0.8527999999999993,
+      "leftRmse": 9.9597,
+      "rightRmse": 10.4202,
+      "leftPostActionCount": 27,
+      "rightPostActionCount": 48
+    },
+    {
+      "seed": "16381",
+      "leftMae": 7.6265,
+      "rightMae": 8.7766,
+      "maeImprovement": 1.1501000000000001,
+      "leftRmse": 9.1613,
+      "rightRmse": 10.9088,
+      "leftPostActionCount": 18,
+      "rightPostActionCount": 48
+    },
+    {
+      "seed": "32749",
+      "leftMae": 7.4754,
+      "rightMae": 8.0057,
+      "maeImprovement": 0.5302999999999995,
+      "leftRmse": 9.0856,
+      "rightRmse": 10.1656,
+      "leftPostActionCount": 18,
+      "rightPostActionCount": 54
+    }
+  ]
+}

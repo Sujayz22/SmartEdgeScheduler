@@ -1,0 +1,33 @@
+# Variant Comparison
+
+- Left run: `ieee-extension-reactive-20x200-seed-50013-main` (main)
+- Right run: `ieee-extension-reactive-20x200-seed-50013-baseline` (baseline)
+- Shared seed: `50013`
+- Shared tick budget: `200`
+
+## Summary Table
+
+| Variant | MAE | RMSE | Avg CPU | Avg Battery | Min Battery | Battery Critical Ticks | Thermal Violations | False Interventions | Safety Score | Intervention Cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| main | 7.8848 | 9.6088 | 61.1437 | 80.6955 | 66.1 | 0 | 0 | 2 | 99 | 5 |
+| baseline | 8.7945 | 10.8591 | 57.5607 | 72.5295 | 45.4 | 0 | 0 | 3 | 98.5 | 17 |
+
+## Delta Notes
+
+- MAE delta (left - right): -0.9097
+- RMSE delta (left - right): -1.2503
+- Avg battery delta (left - right): 8.166
+- Min battery delta (left - right): 20.7
+- Battery critical ticks delta (left - right): 0
+- Thermal violation ticks delta (left - right): 0
+- False intervention delta (left - right): -1
+- Safety score delta (left - right): 0.5
+- Normal-period MAE delta (left - right): -0.6248
+- Post-action MAE delta (left - right): -1.3461
+- Intervention cost delta (left - right): -12
+- Disruption cost delta (left - right): -12
+
+## Action Counts
+
+- Left: {"IGNORE":195,"RESIZE":5,"MIGRATE":0}
+- Right: {"IGNORE":183,"RESIZE":17,"MIGRATE":0}

@@ -1,4 +1,5 @@
 let tf;
+const { createRandomStream, seed } = require("./rng");
 
 try {
     tf = require("@tensorflow/tfjs-node");
@@ -17,6 +18,10 @@ const TRAIN_BATCH_SIZE = Number(process.env.LSTM_BATCH_SIZE || 16);
 const TRAIN_EPOCHS = Number(process.env.LSTM_TRAIN_EPOCHS || 3);
 const FORCE_MOVING_AVERAGE_PREDICTOR = process.env.FORCE_MOVING_AVERAGE_PREDICTOR === "true";
 const DISABLE_LSTM_TRAINING = process.env.DISABLE_LSTM_TRAINING === "true";
+const LSTM_KERNEL_SEED = seed + 101;
+const LSTM_RECURRENT_SEED = seed + 102;
+const LSTM_DENSE_SEED = seed + 103;
+const predictorRandom = createRandomStream((seed + 0x6a09e667) >>> 0);
 
 function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
@@ -32,10 +37,15 @@ async function createLSTM() {
     model.add(tf.layers.lstm({
         units: LSTM_UNITS,
         inputShape: [HISTORY_WINDOW, 1],
-        returnSequences: false
+        returnSequences: false,
+        kernelInitializer: tf.initializers.glorotUniform({ seed: LSTM_KERNEL_SEED }),
+        recurrentInitializer: tf.initializers.orthogonal({ seed: LSTM_RECURRENT_SEED })
     }));
 
-    model.add(tf.layers.dense({ units: 1 }));
+    model.add(tf.layers.dense({
+        units: 1,
+        kernelInitializer: tf.initializers.glorotUniform({ seed: LSTM_DENSE_SEED })
+    }));
 
     model.compile({
         optimizer: tf.train.adam(LSTM_LEARNING_RATE),
@@ -66,7 +76,7 @@ function sampleBatch(buffer, batchSize) {
     const indices = new Set();
 
     while (sampled.length < batchSize) {
-        const index = Math.floor(Math.random() * buffer.length);
+        const index = Math.floor(predictorRandom() * buffer.length);
         if (!indices.has(index)) {
             indices.add(index);
             sampled.push(buffer[index]);

@@ -1,0 +1,93 @@
+{
+  "runLabel": "sensitivity-normal-costly-actions-seed-50017-main",
+  "runVariant": "main",
+  "randomSeed": "50017",
+  "maxTicks": 200,
+  "tickIntervalMs": 0,
+  "metricsPath": "artifacts\\runs\\sensitivity-normal-costly-actions-seed-50017-main\\metrics.csv",
+  "figureFiles": [
+    "artifacts\\runs\\sensitivity-normal-costly-actions-seed-50017-main\\cpu_vs_pred.png",
+    "artifacts\\runs\\sensitivity-normal-costly-actions-seed-50017-main\\battery.png"
+  ],
+  "controllerMode": {
+    "policyProfile": "",
+    "forceFallbackPolicy": false,
+    "forceOraclePredictor": false,
+    "disableDqnTraining": false,
+    "forceMovingAveragePredictor": false,
+    "disableLstmTraining": false
+  },
+  "dataSources": {
+    "usePrometheus": false,
+    "reactiveSimulator": true,
+    "simulatorWorkloadProfile": "normal",
+    "nodeMetricsPath": "/tmp/edge-metrics/node-status.txt",
+    "exogenousTrace": {
+      "path": "artifacts\\traces\\seed-50017-normal.csv",
+      "sha256": "e0dcda8ebce6fac26cb81c4c74fe5e287b296295269abe918f8f14caaede920f"
+    }
+  },
+  "simulatorAssumptions": {
+    "actionEffectScale": 1,
+    "actionDurationScale": 1,
+    "actionCostScale": 1.5,
+    "batteryDrainScale": 1,
+    "temperatureGainScale": 1
+  },
+  "sourceSha256": {
+    "metricsJs": "490147d7e1660579329273a342d606bb89809a9f4b5132ff58e35cf52919d635",
+    "controllerJs": "b81193ae0dcce18199ea66c9acd2d1a2dffb26981f70a642b4fb4d5573757af0",
+    "packageLock": "2ce85c8199b4445c9f9f8dcf249bedc66269e71ee09e36b50371f2115ab2f768"
+  },
+  "nodeVersion": "v24.14.1",
+  "platform": "win32",
+  "arch": "x64",
+  "tfjsNodeAvailable": false,
+  "startedAt": "2026-12-07T11:26:40.241Z",
+  "summary": {
+    "tickCount": 200,
+    "avgCpu": 60.5033,
+    "avgPredicted": 60.2458,
+    "predictionMae": 6.4688,
+    "predictionRmse": 8.0939,
+    "avgBattery": 85.185,
+    "minBattery": 73.1,
+    "batteryCriticalTicks": 0,
+    "batteryDepletionTicks": 0,
+    "firstLowBatteryTick": null,
+    "firstBatteryDepletionTick": null,
+    "batteryDeficitArea": 0,
+    "avgTemp": 40.793,
+    "maxTemp": 45.8,
+    "thermalViolationTicks": 0,
+    "loadViolationTicks": 12,
+    "falseMigrationCount": 0,
+    "falseResizeCount": 0,
+    "falseInterventionCount": 0,
+    "actionCounts": {
+      "IGNORE": 199,
+      "RESIZE": 1,
+      "MIGRATE": 0
+    },
+    "interventionCost": 1,
+    "disruptionCost": 1,
+    "safetyScore": 100,
+    "normalPeriodCount": 197,
+    "normalPeriodMae": 6.4544,
+    "normalPeriodRmse": 8.0865,
+    "postActionPeriodCount": 3,
+    "postActionPeriodMae": 7.4133,
+    "postActionPeriodRmse": 8.5694,
+    "postResizePeriodCount": 3,
+    "postResizePeriodMae": 7.4133,
+    "postResizePeriodRmse": 8.5694,
+    "postMigratePeriodCount": 0,
+    "postMigratePeriodMae": null,
+    "postMigratePeriodRmse": null
+  },
+  "plotStatus": {
+    "success": true,
+    "command": "py -3 plot.py"
+  },
+  "completedAt": "2026-12-07T11:27:01.503Z"
+}

@@ -1,0 +1,289 @@
+{
+  "schema": "smart-edge-scheduler.exogenous-trace.v1",
+  "generatedAt": "2026-12-07T10:22:45.024Z",
+  "nodeVersion": "v24.14.1",
+  "generator": "metrics.js createSimulatedCPUUsage; raw pre-action CPU demand per simulated Pod",
+  "randomStreams": "Workload stream only; policy and predictor randomness are not included.",
+  "records": [
+    {
+      "seed": "50001",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50001-normal.csv",
+      "sha256": "2d3ea88ea2f6598781d04651dc733c4fdffcb2dc33c3a21e52120cdb5c44beb5"
+    },
+    {
+      "seed": "50003",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50003-normal.csv",
+      "sha256": "c358c986ca12b34df0e0c4e5934a7e178a268a8e25ca4eada085a95ed98e4a0d"
+    },
+    {
+      "seed": "50007",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50007-normal.csv",
+      "sha256": "e48494d32108ccee374d6eb3ad53c6d05177223bf08c61c6ade4c94d3a7fd715"
+    },
+    {
+      "seed": "50011",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50011-normal.csv",
+      "sha256": "8c430e747732bf6daee5fbc4bff8010c5332fba3454522c2c8f1a1b49ab6726d"
+    },
+    {
+      "seed": "50013",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50013-normal.csv",
+      "sha256": "25138745a9961ffd95fe306838266d9465260d56771a95f5e13e1429717b9fe1"
+    },
+    {
+      "seed": "50017",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50017-normal.csv",
+      "sha256": "e0dcda8ebce6fac26cb81c4c74fe5e287b296295269abe918f8f14caaede920f"
+    },
+    {
+      "seed": "50021",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50021-normal.csv",
+      "sha256": "cbeba3b05ed4af61f79fafb03fd3b58579696b05e56c754c661f77a35f57820d"
+    },
+    {
+      "seed": "50023",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50023-normal.csv",
+      "sha256": "479b8f9ae8edd2aaaa15aed714542579b11026ea521810a6522f058ffc9f4900"
+    },
+    {
+      "seed": "50027",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50027-normal.csv",
+      "sha256": "ba8c3258ce9e2731bb20f27ab986602eab2b3df141fe281b6b58fa2d158de90b"
+    },
+    {
+      "seed": "50031",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50031-normal.csv",
+      "sha256": "8cb01adf75102a9e1c81c0bcbceda8c3d1dfac2c3b1024357491fa073563955c"
+    },
+    {
+      "seed": "50033",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50033-normal.csv",
+      "sha256": "6ef193179cc7e6dee60c7f58333d90012ab3ba5b332086cb7caad838be1e9c33"
+    },
+    {
+      "seed": "50037",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50037-normal.csv",
+      "sha256": "04d869e5e48ce0171ac1bd93e458668c498d210774609549d2892f1d44d32353"
+    },
+    {
+      "seed": "50041",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50041-normal.csv",
+      "sha256": "9479ae700f4dd3175ca11fe13b7bf7dc2d325deda583b6373fa5551fe7490a45"
+    },
+    {
+      "seed": "50047",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50047-normal.csv",
+      "sha256": "ebb778b38e9e508633b68046ca61d9133f169e70c5e2a21a5a62e65215baf55c"
+    },
+    {
+      "seed": "50051",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50051-normal.csv",
+      "sha256": "dfc46adede2dce79e138dc4e69c5b1b94c6360c1af679ade4b1e9529ef08c7fc"
+    },
+    {
+      "seed": "50053",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50053-normal.csv",
+      "sha256": "2ccffdec9a326c57ad68496975bcf0ed5b603b301cc410399ff5d48065c19e44"
+    },
+    {
+      "seed": "50057",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50057-normal.csv",
+      "sha256": "41854bca7783f3f26b20a30c903467ba7c74371cb0f8d3df76ee98690011c977"
+    },
+    {
+      "seed": "50059",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50059-normal.csv",
+      "sha256": "4eebca5c9ee6a414b4b59315e1f138e4df0dc3e7858c8e0a7c20bc7bed10ab1c"
+    },
+    {
+      "seed": "50063",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50063-normal.csv",
+      "sha256": "cd76fb0b92e096fac06137a62d36dabb3621418ddc5963b50f386dd2412c2e99"
+    },
+    {
+      "seed": "50069",
+      "profile": "normal",
+      "ticks": 200,
+      "file": "seed-50069-normal.csv",
+      "sha256": "2eed51bba62829182212b7527178d346b3675da1522e8a070e01df8e5c326e3f"
+    },
+    {
+      "seed": "50001",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50001-migration_stress.csv",
+      "sha256": "7b77ca84a463f94f722bfb56a8cbdbda2ae6ae48099ef79800fe3adfb12745e3"
+    },
+    {
+      "seed": "50003",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50003-migration_stress.csv",
+      "sha256": "d07fe5394a6b9f748eb4756f6864da091e9890ebbf4a850454921aee2a9d92ae"
+    },
+    {
+      "seed": "50007",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50007-migration_stress.csv",
+      "sha256": "ae78e95a98eb9b02416216a7c81276c55d619aaa7e6c48a11ddbe7d3ecde2cd4"
+    },
+    {
+      "seed": "50011",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50011-migration_stress.csv",
+      "sha256": "3ca4e3b724c4fc07d30f114de11fe52751fecbcd160b7f08163ff021a9b2771a"
+    },
+    {
+      "seed": "50013",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50013-migration_stress.csv",
+      "sha256": "31ab02d88f1db0d336a11d3dce5c54ac6327f86dd7d8d7629ea33d9765c7ab52"
+    },
+    {
+      "seed": "50017",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50017-migration_stress.csv",
+      "sha256": "8883a0860f2bf86cfb62e6efc8951d694076e94d1e608ac51526ac1c9337428b"
+    },
+    {
+      "seed": "50021",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50021-migration_stress.csv",
+      "sha256": "9c268313358e50afd80af1d0fff7f51991bd9e1d1bff65759b6a655d46462741"
+    },
+    {
+      "seed": "50023",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50023-migration_stress.csv",
+      "sha256": "cd61f6a1de2ea4817521e1250cb68087d81ca29f387d8bc9298461dd1743447b"
+    },
+    {
+      "seed": "50027",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50027-migration_stress.csv",
+      "sha256": "761d873ceb7f0f6dc10c515f7e94121775599a91aad14a8aa95b5fed98ed8e91"
+    },
+    {
+      "seed": "50031",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50031-migration_stress.csv",
+      "sha256": "9b95af06cb0364cb29f92f61fb1eb44d885a27a53c6e2ab70b8b50284d30e39c"
+    },
+    {
+      "seed": "50033",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50033-migration_stress.csv",
+      "sha256": "af9faaaa4bfada1ec9d79f6468693238e9c26295599502729cee302824c8cc5d"
+    },
+    {
+      "seed": "50037",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50037-migration_stress.csv",
+      "sha256": "23ddb107012a782f844d89117b982dd4b9a2b9c9ceeb5705eed32033ea6a5afa"
+    },
+    {
+      "seed": "50041",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50041-migration_stress.csv",
+      "sha256": "df0551a5f49462847508b1626fab7f67cc5df325c4659752b5d120fa4b21f6f3"
+    },
+    {
+      "seed": "50047",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50047-migration_stress.csv",
+      "sha256": "e4b26e3a8f433fe905d2196e4354799f309a8baae489bc3ac04896efcf0db667"
+    },
+    {
+      "seed": "50051",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50051-migration_stress.csv",
+      "sha256": "705316015d19ef55702540a62bd1f7a7db775710bd54f448ee83c13d72b9f614"
+    },
+    {
+      "seed": "50053",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50053-migration_stress.csv",
+      "sha256": "dbf8c94d452fa1c04c85951839d390e2c175442e721ef2bccd511e1866aae845"
+    },
+    {
+      "seed": "50057",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50057-migration_stress.csv",
+      "sha256": "d1ba2b48fd46313d404f4baaef18c666cfa9e2aea17199ff3a763e3bda5eb162"
+    },
+    {
+      "seed": "50059",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50059-migration_stress.csv",
+      "sha256": "a14d798181a457600c9410968a03fe713ff7381790f0ab85acfc52a09ac11006"
+    },
+    {
+      "seed": "50063",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50063-migration_stress.csv",
+      "sha256": "b9a7d51cbd20af9727eb61651058785883dad6fdd7b38099503b524359ae24e4"
+    },
+    {
+      "seed": "50069",
+      "profile": "migration_stress",
+      "ticks": 200,
+      "file": "seed-50069-migration_stress.csv",
+      "sha256": "9b8fe66a947c14e41f4d4bd2ae013e1e3db8af038654944bd78219a75709084a"
+    }
+  ]
+}

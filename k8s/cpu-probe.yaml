@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: edge-cpu-probe
+  namespace: smartedge-validation
+  labels:
+    app: edge-cpu-probe
+spec:
+  activeDeadlineSeconds: 100
+  restartPolicy: Never
+  containers:
+    - name: cpu-burn
+      image: docker.io/library/redis:7-alpine
+      imagePullPolicy: Never
+      command:
+        - /bin/sh
+        - -c
+        - timeout 80s /bin/sh -c 'while :; do :; done'
+      resources:
+        requests:
+          cpu: 50m
+          memory: 16Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi

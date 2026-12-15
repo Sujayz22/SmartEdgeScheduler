@@ -1,114 +1,39 @@
-# Research Summary — SmartEdgeScheduler
+# Research Summary — Current IEEE Study
 
-## System Overview
+> This file supersedes earlier pilot summaries. Use the final IEEE manuscript and experiment bundles listed below; older pilot results are not the current headline evidence.
 
-SmartEdgeScheduler is a hybrid edge-aware Kubernetes scheduling framework combining:
+## Research framing
 
-- **LSTM Neural Network** for workload prediction (online-trained via experience replay)
-- **Deep Q-Network (DQN)** for scheduling action selection (IGNORE, RESIZE, MIGRATE)
-- **Reactive Simulator** modelling battery drain, temperature dynamics, and action effects
+The paper evaluates SmartEdgeScheduler as a simulator-based predictive-control prototype for edge workloads. It studies a closed-loop setting where policy actions can change later telemetry. Versioned exogenous CPU traces, SHA-256 manifests, replay support, and a paired sensitivity matrix make the key simulator inputs inspectable and selected model assumptions perturbable. The paper jointly reports prediction error, intervention behavior, modeled battery/thermal indicators, and post-action error. It makes no real-cluster or multi-node scheduling claim. The literature artifact is a structured rapid scoping search, not a completed systematic review, and the contribution remains provisional rather than an algorithmic novelty claim.
 
-## Experimental Protocol
+## Current evidence
 
-- **Seeds**: `7, 21, 42, 84, 1337` (5 stochastic seeds for statistical robustness)
-- **Tick budget**: `500` ticks per run
-- **Tick interval**: `10 ms` (accelerated experiments)
-- **LSTM Architecture**: 32-unit LSTM → Dense(1), Adam(lr=0.01), replay buffer (64 samples, batch=16, 3 epochs/tick)
-- **Baseline**: Moving-average predictor + heuristic fallback policy
+The initial reactive comparison used ten paired seeds and 200 ticks per run. A fresh 20-seed replication then used separate workload, policy, and predictor random streams, matching exogenous workload innovations by seed. The full LSTM/DQN-style package achieved MAE `7.0608 ± 0.6290` versus `8.1894 ± 0.5394` for the moving-average/heuristic baseline; RMSE was `8.8565 ± 0.7356` versus `10.1789 ± 0.6503`. MAE was lower in all 20 pairs (paired improvement `1.1286` points; 95% paired-t CI `[0.8949, 1.3624]`; exact two-sided sign test `p=0.000002`). Mean intervention cost was `5.2` versus `17.0` units. The replication's post-action MAE was `8.8229` versus `8.9740` over 300 and 1014 pooled observations. Only two and one migrations occurred in the full and baseline policies.
 
----
+Post-hoc policy controls on the first ten replication seeds showed lower MAE for the full controller than for threshold-based control (`7.1514` vs. `8.1254`; paired improvement `0.9740`, 95% CI `[0.6023, 1.3458]`, exact sign test `p=0.001953`) and no-action (`7.1514` vs. `8.2917`; improvement `1.1404`, 95% CI `[0.8475, 1.4332]`, `p=0.001953`). However, both simpler controls scored 100 on the repository-defined safety score versus 99.2 for the full controller; no-action also had lower intervention cost (0.6 vs. 5.5 units). These controls are exploratory, share seed labels, and are not multiplicity-adjusted.
 
-## Key Findings
+The original same-seed predictor-only policy ablation achieved MAE `7.2094` versus `7.6463`, nine of ten paired wins, and mean intervention cost `6.5` versus `17.6`. It compares the learned control package against the same predictor with heuristic control; it does not isolate every component.
 
-### Finding 1: LSTM Predictor Outperforms Moving-Average Baseline (Static Environment)
+A separate five-seed, 200-tick migration-stress profile produced 46 versus 18 simulated migrations, mean disruption cost `54.8` versus `41.2`, and 57 versus 150 battery-critical ticks for the full package and baseline. Minimum battery was 14.4% and 13.7%. This result is exploratory (exact sign-test `p=0.0625`) and is not pooled with the primary protocol. The action mask blocks interventions after its critical threshold; it does not prevent load-driven battery drain or guarantee recovery.
 
-Source: `artifacts/comparisons/lstm-final-static-500t/aggregate.json`
+The saved-trace sensitivity matrix replays ten seed pairs under two profiles and four assumption settings. MAE was lower for the full configuration in all ten pairs in every condition. Mean paired improvement ranged from `0.8107` to `4.8863` CPU points; the weakest-action normal-load condition had a 95% paired-t interval of `[0.6641, 0.9573]`. Stress profiles consistently showed higher disruption cost for the full configuration. Under weak actions, the stress profile averaged `0.9` thermal-violation ticks/run for the full configuration; under doubled battery drain, baseline averaged `1.4` depletion ticks/run while the full configuration had none. These are model-conditional sensitivity results, not calibrated or independent confirmations.
 
-| Variant | Mean MAE | Std MAE | Mean RMSE | Std RMSE |
-| --- | ---: | ---: | ---: | ---: |
-| **SmartEdgeScheduler** | **6.44** | ±0.16 | **8.01** | ±0.17 |
-| Baseline | 8.22 | ±0.29 | 10.05 | ±0.27 |
+## Evidence files
 
-**MAE Improvement: 1.79** | **RMSE Improvement: 2.05**
+- Manuscript: [IEEE_PAPER.tex](IEEE_PAPER.tex)
+- References: [IEEE_REFERENCES.bib](IEEE_REFERENCES.bib)
+- Reproduction and sensitivity protocol: [REPRODUCIBILITY.md](REPRODUCIBILITY.md)
+- Literature search protocol and evidence map: [LITERATURE_REVIEW.md](LITERATURE_REVIEW.md)
+- Saved-trace sensitivity results: [assumption-sensitivity.md](sensitivity/assumption-sensitivity.md)
+- Exogenous trace and source hashes: `traces/manifest.json`, `source-manifest.json`
+- Readiness and open work: [PUBLICATION_READINESS.md](PUBLICATION_READINESS.md)
+- Complete artifact index: [SUBMISSION_BUNDLE.md](SUBMISSION_BUNDLE.md)
+- Primary aggregate and paired inference: `comparisons/ieee-final-reactive-10x200/`
+- Independent 20-seed replication and paired inference: `comparisons/ieee-extension-reactive-20x200/`
+- Ten-seed exploratory control matrix: `comparisons/ieee-extension-controls-10x200/`
+- Policy ablation: `comparisons/ieee-final-policy-ablation-reactive-10x200/`
+- Exploratory migration stress: `comparisons/ieee-final-migration-stress-5x200/`
 
-Per-Seed Breakdown:
+## Remaining publication work
 
-| Seed | main MAE | baseline MAE | main RMSE | baseline RMSE | main Cost | baseline Cost |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7 | 6.31 | 8.56 | 7.92 | 10.29 | 76 | 2 |
-| 21 | 6.38 | 7.98 | 7.96 | 9.85 | 105 | 0 |
-| 42 | 6.70 | 8.09 | 8.30 | 9.91 | 119 | 5 |
-| 84 | 6.46 | 7.99 | 8.01 | 9.80 | 91 | 4 |
-| 1337 | 6.32 | 8.51 | 7.85 | 10.40 | 65 | 7 |
-
-Mean Intervention Cost: main = `91.2`, baseline = `3.6`
-
-**Interpretation:** The LSTM predictor consistently outperforms the moving-average baseline across all 5 seeds under non-periodic workloads (random CPU spikes, stochastic bursts). The LSTM's ability to capture temporal dependencies in the history window — beyond simple averaging — drives the improvement. The improved DQN policy uses battery-aware interventions (91.2 vs 3.6 cost), selectively resizing and migrating pods to maintain QoS without exhausting resources.
-
----
-
-### Finding 2: Predictor Ablation Isolates LSTM Contribution
-
-Source: `artifacts/comparisons/final-ablation-500t/comparison.json`
-
-Seed: `42` | Tick budget: `500`
-
-| Variant | MAE | RMSE | Intervention Cost |
-| --- | ---: | ---: | ---: |
-| **predictor-only (LSTM)** | **6.62** | **8.22** | 6 |
-| baseline (moving avg) | 8.09 | 9.91 | 5 |
-
-**MAE Improvement: 1.47** with nearly identical intervention cost (6 vs 5)
-
-**Interpretation:** By running the LSTM with a heuristic fallback policy (no DQN), we isolate the prediction improvement to the neural network alone. The near-identical intervention costs confirm this is a clean ablation — the improvement is entirely attributable to superior load forecasting, not different scheduling actions.
-
----
-
-### Finding 3: Reactive Environment Reveals Action-Prediction Trade-off
-
-Source: `artifacts/comparisons/improved-reactive-500t/aggregate.json`
-
-Seeds: `7, 21, 42, 84, 1337` | `REACTIVE_SIMULATOR=true`
-
-In reactive mode, RESIZE reduces CPU load for ~4 ticks, MIGRATE reduces CPU for ~6 ticks with an initial spike. Battery drains proportionally to load and actions. Temperature rises with sustained CPU.
-
-| Variant | Mean MAE | Std MAE | Mean RMSE | Std RMSE |
-| --- | ---: | ---: | ---: | ---: |
-| SmartEdgeScheduler | 13.14 | ±3.92 | 16.64 | ±4.42 |
-| **Baseline** | **8.17** | ±0.27 | **10.01** | ±0.26 |
-
-Mean Intervention Cost: main = `277.8`, baseline = `3.4`
-
-Per-Seed Breakdown:
-
-| Seed | main MAE | baseline MAE | main RMSE | baseline RMSE | main Cost | baseline Cost |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7 | 11.35 | 8.52 | 14.53 | 10.26 | 205 | 2 |
-| 21 | 19.80 | 7.98 | 23.89 | 9.85 | 515 | 0 |
-| 42 | 12.80 | 7.93 | 16.74 | 9.77 | 230 | 5 |
-| 84 | 9.56 | 8.04 | 12.11 | 9.85 | 201 | 4 |
-| 1337 | 12.16 | 8.41 | 15.91 | 10.31 | 238 | 6 |
-
-**Interpretation:** In the reactive environment, the main variant exhibits *higher* MAE than the baseline. However, this is **not** a failure of the LSTM — it is a fundamental trade-off: the DQN policy's battery-aware interventions (277.8 cost) introduce large CPU fluctuations (migrations cause spikes, resizes cause drops) that disrupt the LSTM's learned patterns. The baseline achieves better prediction precisely *because it does nothing* — it passively allows the battery to drain to 0% continuously without proactive load shedding.
-
-The key insight: **prediction accuracy alone is insufficient as an evaluation metric in reactive environments.** The scheduler must be evaluated holistically — the main variant sacrifices prediction smoothness to preserve hardware survivability (protective cordons, battery management).
-
----
-
-## Defensible Claims
-
-### Primary Claim (Prediction Accuracy)
-
-The LSTM neural network predictor with experience replay achieves a **1.79 ± 0.16 MAE improvement** over a moving-average baseline across 5 seeds at 500 ticks in a static simulator with non-periodic workloads (CPU spikes, random bursts). The predictor ablation confirms a **1.47 MAE improvement** attributable solely to the LSTM, independent of the DQN policy.
-
-### Systems Claim (Edge-Aware Scheduling)
-
-The full controller stack (LSTM + DQN) demonstrates edge-aware behavior in the reactive simulator: it actively uses RESIZE and MIGRATE actions, triggers protective cordons on battery depletion, and adapts scheduling strategy under thermal stress. The DQN transitions from QoS-optimization (static) to survivability-first (reactive) as environmental conditions degrade.
-
-### Methodological Claim (Intervention Cost Metric)
-
-The intervention cost metric (`RESIZE × 1 + MIGRATE × 3`) quantifies policy aggressiveness and reveals the action–prediction trade-off: more aggressive policies achieve better hardware survivability but worse prediction accuracy due to action-induced load noise.
-
-### Literature Differentiator (Continuous Edge Descheduling)
-
-Unlike existing Reinforcement Learning schedulers (e.g., Zhou et al.) that use DQN strictly for *initial pod placement* based on current cloud metrics, `SmartEdgeScheduler` operates a continuous, closed-loop scaler on running pods. By piping LSTM-*predicted* futures into the DQN (rather than current states) and explicitly mapping edge physics (battery/thermal), the system proactively manages hardware survivability, exposing the action-prediction trade-off missed by placement-only literature.
+Confirm author order, funding and acknowledgements with all authors, check venue fit/rules, obtain independent reproduction, and perform a database-backed literature review before any definitive novelty claim. Sensitivity checks cover selected action, cost, and battery assumptions but do not vary temperature gain or calibrate simulator effects. Two six-tick local Kind smoke checks verify idle and capped nonzero CPU Metrics API ingestion and modeled battery drain with cluster actions disabled; these are not policy or physical-cluster validation. The paper does not support claims about cluster performance, live migration, measured energy, latency/SLO, or formal safety. Replication and post-hoc controls were not prospectively preregistered. See the current [publication-readiness record](PUBLICATION_READINESS.md).

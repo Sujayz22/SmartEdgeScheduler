@@ -1,10 +1,21 @@
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { spawn } = require("child_process");
 const { summarizeMetrics } = require("./metrics-summary");
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 const RUNS_ROOT = path.join(PROJECT_ROOT, "artifacts", "runs");
+const CHILD_STDIO = process.env.QUIET_ARTIFACT === "true" ? "ignore" : "inherit";
+
+function isTfjsNodeAvailable() {
+    try {
+        require.resolve("@tensorflow/tfjs-node");
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
 
 function ensureDirectory(directoryPath) {
     fs.mkdirSync(directoryPath, { recursive: true });
@@ -13,6 +24,10 @@ function ensureDirectory(directoryPath) {
 function getEnvNumber(name, fallback) {
     const value = Number(process.env[name]);
     return Number.isFinite(value) ? value : fallback;
+}
+
+function sha256(filePath) {
+    return crypto.createHash("sha256").update(fs.readFileSync(filePath)).digest("hex");
 }
 
 function sanitizeLabel(value) {
@@ -46,7 +61,7 @@ function runCommand(command, args, extraEnv) {
         const child = spawn(command, args, {
             cwd: PROJECT_ROOT,
             env: { ...process.env, ...extraEnv },
-            stdio: "inherit"
+            stdio: CHILD_STDIO
         });
 
         child.on("error", reject);
@@ -78,6 +93,9 @@ async function tryRunCommand(command, args, extraEnv) {
 }
 
 function buildManifest(config) {
+    const tracePath = process.env.SIMULATOR_TRACE_PATH || "";
+    const resolvedTracePath = tracePath ? path.resolve(tracePath) : "";
+    if (resolvedTracePath && !fs.existsSync(resolvedTracePath)) throw new Error(`SIMULATOR_TRACE_PATH does not exist: ${resolvedTracePath}`);
     return {
         runLabel: config.label,
         runVariant: config.variant,
@@ -90,14 +108,39 @@ function buildManifest(config) {
             path.relative(PROJECT_ROOT, path.join(config.outputDir, "battery.png"))
         ],
         controllerMode: {
+            policyProfile: process.env.POLICY_PROFILE || "",
             forceFallbackPolicy: process.env.FORCE_FALLBACK_POLICY === "true",
+            forceOraclePredictor: process.env.FORCE_ORACLE_PREDICTOR === "true",
             disableDqnTraining: process.env.DISABLE_DQN_TRAINING === "true",
             forceMovingAveragePredictor: process.env.FORCE_MOVING_AVERAGE_PREDICTOR === "true",
             disableLstmTraining: process.env.DISABLE_LSTM_TRAINING === "true"
         },
+        dataSources: {
+            usePrometheus: process.env.USE_PROMETHEUS === "true",
+            reactiveSimulator: process.env.REACTIVE_SIMULATOR === "true",
+            simulatorWorkloadProfile: process.env.SIMULATOR_WORKLOAD_PROFILE || "normal",
+            nodeMetricsPath: process.env.NODE_METRICS_PATH || "/tmp/edge-metrics/node-status.txt",
+            exogenousTrace: resolvedTracePath ? {
+                path: path.relative(PROJECT_ROOT, resolvedTracePath),
+                sha256: sha256(resolvedTracePath)
+            } : null
+        },
+        simulatorAssumptions: {
+            actionEffectScale: getEnvNumber("SIM_ACTION_EFFECT_SCALE", 1),
+            actionDurationScale: getEnvNumber("SIM_ACTION_DURATION_SCALE", 1),
+            actionCostScale: getEnvNumber("SIM_ACTION_COST_SCALE", 1),
+            batteryDrainScale: getEnvNumber("SIM_BATTERY_DRAIN_SCALE", 1),
+            temperatureGainScale: getEnvNumber("SIM_TEMPERATURE_GAIN_SCALE", 1)
+        },
+        sourceSha256: {
+            metricsJs: sha256(path.join(PROJECT_ROOT, "metrics.js")),
+            controllerJs: sha256(path.join(PROJECT_ROOT, "controller.js")),
+            packageLock: sha256(path.join(PROJECT_ROOT, "package-lock.json"))
+        },
         nodeVersion: process.version,
         platform: process.platform,
         arch: process.arch,
+        tfjsNodeAvailable: isTfjsNodeAvailable(),
         startedAt: new Date().toISOString()
     };
 }

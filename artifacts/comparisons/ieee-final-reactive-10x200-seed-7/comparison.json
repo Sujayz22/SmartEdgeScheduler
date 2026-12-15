@@ -1,0 +1,39 @@
+{
+  "comparisonLabel": "ieee-final-reactive-10x200-seed-7",
+  "leftVariant": "main",
+  "rightVariant": "baseline",
+  "leftRun": "ieee-final-reactive-10x200-seed-7-main",
+  "rightRun": "ieee-final-reactive-10x200-seed-7-baseline",
+  "randomSeed": "7",
+  "maxTicks": 200,
+  "deltas": {
+    "predictionMaeDelta": -0.4446,
+    "predictionRmseDelta": -0.8713,
+    "avgCpuDelta": 3.289,
+    "avgPredictedDelta": 2.9633,
+    "avgBatteryDelta": 8.1035,
+    "minBatteryDelta": 20,
+    "batteryCriticalTicksDelta": 0,
+    "batteryDepletionTicksDelta": 0,
+    "thermalViolationTicksDelta": 0,
+    "loadViolationTicksDelta": 14,
+    "falseInterventionCountDelta": -5,
+    "safetyScoreDelta": 2.5,
+    "normalPeriodMaeDelta": -0.2108,
+    "postActionPeriodMaeDelta": 0.3791,
+    "postResizePeriodMaeDelta": 0.3791,
+    "postMigratePeriodMaeDelta": null,
+    "interventionCostDelta": -11,
+    "disruptionCostDelta": -11,
+    "leftActionCounts": {
+      "IGNORE": 191,
+      "RESIZE": 9,
+      "MIGRATE": 0
+    },
+    "rightActionCounts": {
+      "IGNORE": 180,
+      "RESIZE": 20,
+      "MIGRATE": 0
+    }
+  }
+}

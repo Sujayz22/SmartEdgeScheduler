@@ -1,0 +1,39 @@
+{
+  "comparisonLabel": "ieee-final-policy-ablation-reactive-10x200-seed-16381",
+  "leftVariant": "main",
+  "rightVariant": "predictor-only",
+  "leftRun": "ieee-final-policy-ablation-reactive-10x200-seed-16381-main",
+  "rightRun": "ieee-final-policy-ablation-reactive-10x200-seed-16381-predictor_only",
+  "randomSeed": "16381",
+  "maxTicks": 200,
+  "deltas": {
+    "predictionMaeDelta": -0.6021,
+    "predictionRmseDelta": -0.7399,
+    "avgCpuDelta": 3.272,
+    "avgPredictedDelta": 3.181,
+    "avgBatteryDelta": 9.283,
+    "minBatteryDelta": 18.3,
+    "batteryCriticalTicksDelta": 0,
+    "batteryDepletionTicksDelta": 0,
+    "thermalViolationTicksDelta": 0,
+    "loadViolationTicksDelta": 13,
+    "falseInterventionCountDelta": -6,
+    "safetyScoreDelta": 3,
+    "normalPeriodMaeDelta": -0.2323,
+    "postActionPeriodMaeDelta": 0.0285,
+    "postResizePeriodMaeDelta": 0.0285,
+    "postMigratePeriodMaeDelta": null,
+    "interventionCostDelta": -11,
+    "disruptionCostDelta": -11,
+    "leftActionCounts": {
+      "IGNORE": 194,
+      "RESIZE": 6,
+      "MIGRATE": 0
+    },
+    "rightActionCounts": {
+      "IGNORE": 183,
+      "RESIZE": 17,
+      "MIGRATE": 0
+    }
+  }
+}

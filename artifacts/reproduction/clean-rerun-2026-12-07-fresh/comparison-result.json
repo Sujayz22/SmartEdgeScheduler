@@ -1,0 +1,49 @@
+{
+  "referenceRoot": "D:\\SmartEdgeScheduler",
+  "reproductionRoot": "D:\\SmartEdgeScheduler\\artifacts\\reproduction\\clean-rerun-2026-12-07-fresh",
+  "traceCsvSha256": {
+    "left_count": 40,
+    "right_count": 40,
+    "missing_or_extra": [],
+    "different_sha256": []
+  },
+  "traceManifestExactMatch": true,
+  "sourceFilesCompared": 27,
+  "sourceFileDifferences": [],
+  "runMetricsCsv": {
+    "left_count": 160,
+    "right_count": 160,
+    "missing_or_extra": [],
+    "header_differences": [],
+    "row_count_differences": [],
+    "files_with_non_timestamp_value_differences": [],
+    "non_timestamp_value_difference_count": 0,
+    "timestamp_only_difference_count": 32000
+  },
+  "sensitivityReportExactMatch": true,
+  "aggregateLabels": {
+    "reference": [
+      "sensitivity-migration_stress-base-effects",
+      "sensitivity-migration_stress-costly-actions",
+      "sensitivity-migration_stress-high-battery-drain",
+      "sensitivity-migration_stress-weak-actions",
+      "sensitivity-normal-base-effects",
+      "sensitivity-normal-costly-actions",
+      "sensitivity-normal-high-battery-drain",
+      "sensitivity-normal-weak-actions"
+    ],
+    "reproduction": [
+      "sensitivity-migration_stress-base-effects",
+      "sensitivity-migration_stress-costly-actions",
+      "sensitivity-migration_stress-high-battery-drain",
+      "sensitivity-migration_stress-weak-actions",
+      "sensitivity-normal-base-effects",
+      "sensitivity-normal-costly-actions",
+      "sensitivity-normal-high-battery-drain",
+      "sensitivity-normal-weak-actions"
+    ]
+  },
+  "aggregateJsonDifferences": [],
+  "normalizedRunManifestDifferences": [],
+  "pass": true
+}
