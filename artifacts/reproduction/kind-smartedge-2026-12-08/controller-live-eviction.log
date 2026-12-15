@@ -1,0 +1,19 @@
+
+============================
+Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+============================
+Orthogonal initializer is being called on a matrix with more than 2000 (4096) elements: Slowness may result.
+[controller] Smart edge scheduler started (seed=1337, maxTicks=1)
+---- Scheduler Tick 1 ----
+[controller] State {
+  avgCPU: 99.97,
+  predicted: 55,
+  battery: 99.8,
+  temp: 33.7,
+  action: 2,
+  actionLabel: 'MIGRATE',
+  previousActionLabel: 'NONE',
+  recentInterventionLabel: 'NONE',
+  ticksSinceIntervention: null
+}
+[controller] Scheduler stopped after 1 tick(s)

@@ -1,17 +1,17 @@
 {
   "schema": "smart-edge-scheduler.source-manifest.v1",
-  "generatedAt": "2026-12-07T14:12:07.270Z",
+  "generatedAt": "2026-12-15T14:32:29.124Z",
   "nodeVersion": "v24.14.1",
   "platform": "win32",
   "arch": "x64",
   "files": [
     {
       "path": ".gitignore",
-      "sha256": "03a37a77194c50253ed1285cc2e6064c1b5acc309e515cef5d463be90a3e2dc7"
+      "sha256": "b55f96d1c74af17888577d5cff22a04aca64b60d26e83036e55edeac070b96d6"
     },
     {
       "path": "package.json",
-      "sha256": "cd98a2a84827b23da79cd722ae7b3f664a7ced3ccf53c7eca5a1fed6cd6fd01a"
+      "sha256": "899c58cbed538f0c6c8bc23c1f09479c2fbbd2eff52d8c39ebbe132618564f3d"
     },
     {
       "path": "package-lock.json",
@@ -19,11 +19,11 @@
     },
     {
       "path": "actions.js",
-      "sha256": "c578f3a0cb2dfe11083e7dbd5f8e42674f707739f5c9c314d12b0b5afabcabd8"
+      "sha256": "1b2546758422d4ce2de5cf063285cef8bafdaf0cde58acd7a015da89be589bf4"
     },
     {
       "path": "controller.js",
-      "sha256": "697abfcec55399fe515bcddf2fe1cff2f77df2bd46bb526aa6d2870c5da6956f"
+      "sha256": "141a0c3068460c1469de61765d1591c417cd275ea181b12ce267e18419622293"
     },
     {
       "path": "dqn.js",
@@ -31,11 +31,11 @@
     },
     {
       "path": "logger.js",
-      "sha256": "6ccbef4706ec88824af8d040fd85ab3aeb33c5ab7bfec29db83c4f22cc6ba39a"
+      "sha256": "58a5fc803b6a7574dcaab7fb46ad46d91b097de0f74a2a64e17e2892ed0b011d"
     },
     {
       "path": "lstm.js",
-      "sha256": "dc277f0791e2bea1c6a7293224d8c221af3ed1eeea33a15f8bef4a94ae16d49b"
+      "sha256": "1d97d68c93d2034cb3c93307adb3a21987c270bfc858f854f208176e9c1ef7d2"
     },
     {
       "path": "metrics.js",
@@ -51,19 +51,19 @@
     },
     {
       "path": "scripts/export-source-manifest.js",
-      "sha256": "6d17feb3886278e875eeebf8e95736b549ab906926349f65547bd32f7ed28e13"
+      "sha256": "3bef4e99846167c8d14e676ab7a4ee39196df37396bd0740fe02b4bf597c5883"
     },
     {
       "path": "scripts/run-artifact.js",
-      "sha256": "8ed4408754cbccb58c6841cd80efe6301f1c8411579ca32c59736c64efb1ea98"
+      "sha256": "3b79682db032d0bde012a0d766cda1c5a14850b4220ccb4e384c3b3323315374"
     },
     {
       "path": "scripts/run-comparison.js",
-      "sha256": "1b11ba1f5ccc0e809e0ae76211acc0fd00dd9ccd4f886d0ac01f694b5a46f6f1"
+      "sha256": "34fe55fcc243c5d2e409e44d7e58cb7545e64ea695e9dd46bd40a72ba73d1f3f"
     },
     {
       "path": "scripts/run-multi-seed-report.js",
-      "sha256": "eb377ba74b925912f27b042269dd673e2024a05ee09fa95319290c36c6af34f3"
+      "sha256": "190b8179cf7deed82f0986d514e48709764880ea8a8e6b4570eaa741ae68c7af"
     },
     {
       "path": "scripts/run-assumption-sensitivity.js",
@@ -82,8 +82,40 @@
       "sha256": "6f07e63ece02d0eae95c4044b8fbe0b52d263bdb4ef626b724747b4f4eb548c8"
     },
     {
+      "path": "scripts/metrics-summary.js",
+      "sha256": "2638eb8fb77497a4bf98f3b31bdaba1b8a217c11ecf2ea2bbda972b70fab8506"
+    },
+    {
+      "path": "scripts/export-codef-windows.js",
+      "sha256": "6f2d3b575fb9ebe32ce56e5a79cba102dc85f93e77f3717dbddccd29b0ba15c2"
+    },
+    {
+      "path": "scripts/run-publication-experiments.js",
+      "sha256": "8ce1b67512a52628fc578e81fbfff8cbede14f1a7a482f0f134eee7951ff8a56"
+    },
+    {
+      "path": "scripts/render-manuscript-figures.py",
+      "sha256": "d565c8b851c4325149fab57f81e8891e6b3e5f099e72fcdff2cb469ebd370c99"
+    },
+    {
+      "path": "placement-prototype/scoring.js",
+      "sha256": "6aab48944af19cb11cf7aa13385c13319ab1f639154f271d7baa5fca8b566bd2"
+    },
+    {
+      "path": "placement-prototype/decision-engine.js",
+      "sha256": "fc5261272fcfd050e9d8dfdf25a0d384285aa380dd1ca7db9a985601a148d749"
+    },
+    {
+      "path": "placement-prototype/adaptive-rescheduler.js",
+      "sha256": "2e5b8224f4340a979644891678a6e962068913158c8f146e6972982e8cd4c241"
+    },
+    {
+      "path": "placement-prototype/benchmark/run-kind-suite.js",
+      "sha256": "fcf2da6c700edc9ee58538096363a0f67a657b82a8ce421e96a847f87446b47e"
+    },
+    {
       "path": "artifacts/IEEE_PAPER.tex",
-      "sha256": "df30a06849de7f82d24b7f91872c5d17216f30efeaaf126898d539fcc61244b8"
+      "sha256": "08c415dc4022322b77035938667631ac8c4e3b098475052fa436c769929b1be7"
     },
     {
       "path": "artifacts/IEEE_REFERENCES.bib",
@@ -91,7 +123,7 @@
     },
     {
       "path": "artifacts/REPRODUCIBILITY.md",
-      "sha256": "80cb6b5a12c5db7bc911e45f1b2534d15eca9d4f7c5fa25a383831f89cf32a60"
+      "sha256": "ec6712636cbc6b4b0af07c35a843b7f27c4461df3f2bf207112ddbbb8cffa86d"
     },
     {
       "path": "artifacts/LITERATURE_REVIEW.md",

@@ -1,0 +1,12 @@
+[controller] namespace=default selector=app=smartedge-cpu-burner maxMoves=1 metrics=kubernetes-metrics-api battery=not-used
+[analyze] smartedge-cpu-burner-bcfb8c6dc-pxvsv source=smartedge-placement-worker cpu=50.1% forecast=50.1% candidates=[{"node":"smartedge-placement-worker","score":0.941444,"projectedCpu":0.0406,"projectedMemory":0.0407,"latencyMs":8,"signals":{"cpu":0.959375,"memory":0.9592930005934974,"latency":0.84}},{"node":"smartedge-placement-worker2","score":0.891466,"projectedCpu":0.0437,"projectedMemory":0.0416,"latencyMs":24,"signals":{"cpu":0.95625,"memory":0.9584295948013037,"latency":0.52}},{"node":"smartedge-placement-worker3","score":0.84251,"projectedCpu":0.0375,"projectedMemory":0.0362,"latencyMs":42,"signals":{"cpu":0.9625,"memory":0.9637821086867854,"latency":0.16000000000000003}}]
+[analyze] smartedge-cpu-burner-bcfb8c6dc-4kw84 source=smartedge-placement-worker2 cpu=50.0% forecast=50.0% candidates=[{"node":"smartedge-placement-worker","score":0.934569,"projectedCpu":0.0531,"projectedMemory":0.0407,"latencyMs":8,"signals":{"cpu":0.946875,"memory":0.9592930005934974,"latency":0.84}},{"node":"smartedge-placement-worker2","score":0.898341,"projectedCpu":0.0313,"projectedMemory":0.0416,"latencyMs":24,"signals":{"cpu":0.96875,"memory":0.9584295948013037,"latency":0.52}},{"node":"smartedge-placement-worker3","score":0.84251,"projectedCpu":0.0375,"projectedMemory":0.0362,"latencyMs":42,"signals":{"cpu":0.9625,"memory":0.9637821086867854,"latency":0.16000000000000003}}]
+[plan] evicted one Pod smartedge-cpu-burner-bcfb8c6dc-4kw84; replacement constrained to smartedge-placement-worker (score=0.934569)
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] source smartedge-cpu-burner-bcfb8c6dc-4kw84 is terminating; waiting for the replacement
+[recovery] replacement smartedge-cpu-burner-bcfb8c6dc-2wg9k Ready on controller-selected smartedge-placement-worker; intent cleared
+[controller] stopped completedMoves=1

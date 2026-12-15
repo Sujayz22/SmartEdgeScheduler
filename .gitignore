@@ -11,6 +11,9 @@ artifacts/comparisons/
 data/raw/
 data/normalized/
 /codef/
+.tools/kubeconfig-*.yaml
+.tools/kubectl-v*.exe*
+.tools/tectonic.exe
 
 # Keep the manuscript's final experiment bundles reviewable and versionable.
 !artifacts/comparisons/
@@ -53,3 +56,11 @@ artifacts/runs/*
 !artifacts/comparisons/sensitivity-*/**
 !artifacts/sensitivity/
 !artifacts/sensitivity/**
+!artifacts/comparisons/publication-factorial-20x200/
+!artifacts/comparisons/publication-factorial-20x200/report.*
+!artifacts/comparisons/publication-action-conditioned-stress-10x200/
+!artifacts/comparisons/publication-action-conditioned-stress-10x200/report.*
+!artifacts/comparisons/publication-codef-25x200/
+!artifacts/comparisons/publication-codef-25x200/report.*
+artifacts/reproduction/kind-benchmark-suite/*-trial-*/
+artifacts/traces/codef/*.csv

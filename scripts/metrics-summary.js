@@ -107,7 +107,20 @@ function summarizeMetrics(metricsPath) {
             postResizePeriodRmse: null,
             postMigratePeriodCount: 0,
             postMigratePeriodMae: null,
-            postMigratePeriodRmse: null
+            postMigratePeriodRmse: null,
+            causalTickCount: 0,
+            causalPredictionMae: null,
+            causalPredictionRmse: null,
+            causalNormalPeriodCount: 0,
+            causalNormalPeriodMae: null,
+            causalNormalPeriodRmse: null,
+            causalPostActionPeriodCount: 0,
+            causalPostActionPeriodMae: null,
+            causalPostActionPeriodRmse: null,
+            causalPostResizePeriodCount: 0,
+            causalPostResizePeriodMae: null,
+            causalPostMigratePeriodCount: 0,
+            causalPostMigratePeriodMae: null
         };
     }
 
@@ -132,6 +145,11 @@ function summarizeMetrics(metricsPath) {
     const postActionErrors = createErrorBucket();
     const postResizeErrors = createErrorBucket();
     const postMigrateErrors = createErrorBucket();
+    const causalErrors = createErrorBucket();
+    const causalNormalErrors = createErrorBucket();
+    const causalPostActionErrors = createErrorBucket();
+    const causalPostResizeErrors = createErrorBucket();
+    const causalPostMigrateErrors = createErrorBucket();
 
     const actionCounts = {
         IGNORE: 0,
@@ -175,6 +193,26 @@ function summarizeMetrics(metricsPath) {
             }
         } else {
             addError(normalPeriodErrors, error);
+        }
+
+        if (index > 0) {
+            const priorRow = rows[index - 1];
+            const priorForecastRaw =
+                priorRow.postDecisionPredicted !== undefined && priorRow.postDecisionPredicted !== ""
+                    ? priorRow.postDecisionPredicted
+                    : priorRow.predicted;
+            const causalError = cpu - parseNumber(priorForecastRaw);
+            addError(causalErrors, causalError);
+            if (isPostActionPeriod) {
+                addError(causalPostActionErrors, causalError);
+                if (recentInterventionLabel === "RESIZE") {
+                    addError(causalPostResizeErrors, causalError);
+                } else if (recentInterventionLabel === "MIGRATE") {
+                    addError(causalPostMigrateErrors, causalError);
+                }
+            } else {
+                addError(causalNormalErrors, causalError);
+            }
         }
 
         if (battery < LOW_BATTERY_THRESHOLD) {
@@ -234,6 +272,11 @@ function summarizeMetrics(metricsPath) {
     const postActionSummary = summarizeErrorBucket(postActionErrors);
     const postResizeSummary = summarizeErrorBucket(postResizeErrors);
     const postMigrateSummary = summarizeErrorBucket(postMigrateErrors);
+    const causalSummary = summarizeErrorBucket(causalErrors);
+    const causalNormalSummary = summarizeErrorBucket(causalNormalErrors);
+    const causalPostActionSummary = summarizeErrorBucket(causalPostActionErrors);
+    const causalPostResizeSummary = summarizeErrorBucket(causalPostResizeErrors);
+    const causalPostMigrateSummary = summarizeErrorBucket(causalPostMigrateErrors);
 
     return {
         tickCount: rows.length,
@@ -270,7 +313,20 @@ function summarizeMetrics(metricsPath) {
         postResizePeriodRmse: postResizeSummary.rmse,
         postMigratePeriodCount: postMigrateSummary.count,
         postMigratePeriodMae: postMigrateSummary.mae,
-        postMigratePeriodRmse: postMigrateSummary.rmse
+        postMigratePeriodRmse: postMigrateSummary.rmse,
+        causalTickCount: causalSummary.count,
+        causalPredictionMae: causalSummary.mae,
+        causalPredictionRmse: causalSummary.rmse,
+        causalNormalPeriodCount: causalNormalSummary.count,
+        causalNormalPeriodMae: causalNormalSummary.mae,
+        causalNormalPeriodRmse: causalNormalSummary.rmse,
+        causalPostActionPeriodCount: causalPostActionSummary.count,
+        causalPostActionPeriodMae: causalPostActionSummary.mae,
+        causalPostActionPeriodRmse: causalPostActionSummary.rmse,
+        causalPostResizePeriodCount: causalPostResizeSummary.count,
+        causalPostResizePeriodMae: causalPostResizeSummary.mae,
+        causalPostMigratePeriodCount: causalPostMigrateSummary.count,
+        causalPostMigratePeriodMae: causalPostMigrateSummary.mae
     };
 }
 

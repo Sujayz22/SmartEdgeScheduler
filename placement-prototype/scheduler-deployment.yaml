@@ -1,0 +1,150 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: smartedge-scheduler
+  namespace: smartedge-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: smartedge-scheduler
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:kube-scheduler
+subjects:
+  - kind: ServiceAccount
+    name: smartedge-scheduler
+    namespace: smartedge-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: smartedge-scheduler-volume
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:volume-scheduler
+subjects:
+  - kind: ServiceAccount
+    name: smartedge-scheduler
+    namespace: smartedge-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: smartedge-scheduler-auth-delegator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+  - kind: ServiceAccount
+    name: smartedge-scheduler
+    namespace: smartedge-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: smartedge-scheduler-authentication-reader
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+  - kind: ServiceAccount
+    name: smartedge-scheduler
+    namespace: smartedge-system
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: smartedge-scheduler-kubeconfig
+  namespace: smartedge-system
+data:
+  kubeconfig: |
+    apiVersion: v1
+    kind: Config
+    clusters:
+      - name: in-cluster
+        cluster:
+          server: https://kubernetes.default.svc
+          certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+    contexts:
+      - name: in-cluster
+        context:
+          cluster: in-cluster
+          user: scheduler
+    current-context: in-cluster
+    users:
+      - name: scheduler
+        user:
+          tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartedge-scheduler
+  namespace: smartedge-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: smartedge-scheduler
+  template:
+    metadata:
+      labels:
+        app: smartedge-scheduler
+    spec:
+      serviceAccountName: smartedge-scheduler
+      containers:
+        - name: kube-scheduler
+          image: registry.k8s.io/kube-scheduler:v1.37.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - /usr/local/bin/kube-scheduler
+          args:
+            - --config=/etc/smartedge-scheduler/config.yaml
+            - --authentication-kubeconfig=/etc/smartedge-scheduler/kubeconfig
+            - --authorization-kubeconfig=/etc/smartedge-scheduler/kubeconfig
+          ports:
+            - name: secure
+              containerPort: 10259
+          readinessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /healthz
+              port: secure
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /healthz
+              port: secure
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: scheduler-config
+              mountPath: /etc/smartedge-scheduler/config.yaml
+              subPath: config.yaml
+              readOnly: true
+            - name: kubeconfig
+              mountPath: /etc/smartedge-scheduler/kubeconfig
+              subPath: kubeconfig
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: scheduler-config
+          configMap:
+            name: smartedge-scheduler-config
+        - name: kubeconfig
+          configMap:
+            name: smartedge-scheduler-kubeconfig

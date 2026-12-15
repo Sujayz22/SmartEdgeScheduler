@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: edge-eval
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-load
+  namespace: edge-eval
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: cpu-load
+  template:
+    metadata:
+      labels:
+        app: cpu-load
+    spec:
+      nodeSelector:
+        edge-role: worker
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: cpu-load
+      containers:
+        - name: cpu-burn
+          image: redis:7-alpine
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-c", "while :; do :; done"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 16Mi
+            limits:
+              cpu: "1"
+              memory: 64Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: cpu-load-pdb
+  namespace: edge-eval
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: cpu-load
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis-server
+  namespace: edge-eval
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis-server
+  template:
+    metadata:
+      labels:
+        app: redis-server
+    spec:
+      nodeSelector:
+        edge-class: network-peer
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          imagePullPolicy: Never
+          command: ["redis-server", "--save", "", "--appendonly", "no"]
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-server
+  namespace: edge-eval
+spec:
+  selector:
+    app: redis-server
+  ports:
+    - port: 6379
+      targetPort: 6379
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: network-client
+  namespace: edge-eval
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: network-client
+  template:
+    metadata:
+      labels:
+        app: network-client
+    spec:
+      nodeSelector:
+        edge-class: network-delayed
+      containers:
+        - name: client
+          image: redis:7-alpine
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-c", "sleep 1800"]
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

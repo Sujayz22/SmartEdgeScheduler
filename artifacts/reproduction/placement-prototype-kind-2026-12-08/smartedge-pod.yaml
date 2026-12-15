@@ -1,0 +1,164 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    smartedge.io/decision-id: 8b2ae150-5d2a-4aca-9732-1e1279449d9a
+    smartedge.io/latency-target-ms: "50"
+    smartedge.io/target-node: smartedge-placement-worker
+  creationTimestamp: "2026-12-08T16:31:06Z"
+  generation: 1
+  name: edge-placement-probe
+  namespace: default
+  resourceVersion: "3466"
+  uid: 1c5fb6ff-06b5-489e-9c8a-9cdd633628c8
+spec:
+  containers:
+  - command:
+    - sh
+    - -c
+    - sleep 3600
+    image: redis:7-alpine
+    imagePullPolicy: Never
+    name: probe
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 100m
+        memory: 32Mi
+    terminationMessagePath: /dev/termination-log
+    terminationMessagePolicy: File
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-grzjp
+      readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: smartedge-placement-worker
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: smartedge-scheduler
+  securityContext: {}
+  serviceAccount: default
+  serviceAccountName: default
+  terminationGracePeriodSeconds: 30
+  tolerations:
+  - effect: NoExecute
+    key: node.kubernetes.io/not-ready
+    operator: Exists
+    tolerationSeconds: 300
+  - effect: NoExecute
+    key: node.kubernetes.io/unreachable
+    operator: Exists
+    tolerationSeconds: 300
+  volumes:
+  - name: kube-api-access-grzjp
+    projected:
+      defaultMode: 420
+      sources:
+      - serviceAccountToken:
+          expirationSeconds: 3607
+          path: token
+      - configMap:
+          items:
+          - key: ca.crt
+            path: ca.crt
+          name: kube-root-ca.crt
+      - downwardAPI:
+          items:
+          - fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+            path: namespace
+status:
+  allocatedResources:
+    cpu: 100m
+    memory: 32Mi
+  conditions:
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T16:35:50Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodReadyToStartContainers
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T16:35:49Z"
+    observedGeneration: 1
+    status: "True"
+    type: Initialized
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T16:35:50Z"
+    observedGeneration: 1
+    status: "True"
+    type: Ready
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T16:35:50Z"
+    observedGeneration: 1
+    status: "True"
+    type: ContainersReady
+  - lastProbeTime: null
+    lastTransitionTime: "2026-12-08T16:35:49Z"
+    observedGeneration: 1
+    status: "True"
+    type: PodScheduled
+  containerStatuses:
+  - allocatedResources:
+      cpu: 100m
+      memory: 32Mi
+    containerID: containerd://35ce62d9b9b555af14c6e10d87ce60265315aef2edbf07f6be0c4f268368a5f5
+    image: docker.io/library/redis:7-alpine
+    imageID: sha256:487efc0616382465781b8fdc3d6d1db449e6fd80ae23bf48432a2da6b6929908
+    lastState: {}
+    name: probe
+    ready: true
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 100m
+        memory: 32Mi
+    restartCount: 0
+    started: true
+    state:
+      running:
+        startedAt: "2026-12-08T16:35:50Z"
+    user:
+      linux:
+        gid: 0
+        supplementalGroups:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 10
+        - 11
+        - 20
+        - 26
+        - 27
+        uid: 0
+    volumeMounts:
+    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+      name: kube-api-access-grzjp
+      readOnly: true
+      recursiveReadOnly: Disabled
+  hostIP: 172.20.0.5
+  hostIPs:
+  - ip: 172.20.0.5
+  observedGeneration: 1
+  phase: Running
+  podIP: 10.244.1.4
+  podIPs:
+  - ip: 10.244.1.4
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: 500m
+      memory: 128Mi
+    requests:
+      cpu: 79m
+      memory: 32Mi
+  startTime: "2026-12-08T16:35:49Z"

@@ -1,0 +1,1907 @@
+{
+  "study": "CODEF Experiment 3 25-window exogenous worker trace replay (semi-synthetic: real CPU trace + modeled action/battery/thermal dynamics)",
+  "all25": {
+    "windowIds": [
+      "w01",
+      "w02",
+      "w03",
+      "w04",
+      "w05",
+      "w06",
+      "w07",
+      "w08",
+      "w09",
+      "w10",
+      "w11",
+      "w12",
+      "w13",
+      "w14",
+      "w15",
+      "w16",
+      "w17",
+      "w18",
+      "w19",
+      "w20",
+      "w21",
+      "w22",
+      "w23",
+      "w24",
+      "w25"
+    ],
+    "aggregates": {
+      "action_conditioned": {
+        "n": 25,
+        "meanMae": 6.3689,
+        "sdMae": 2.1573,
+        "meanRmse": 9.1975,
+        "sdRmse": 2.894,
+        "meanCausalMae": 7.9045,
+        "sdCausalMae": 3.7782,
+        "meanCausalRmse": 11.2488,
+        "sdCausalRmse": 4.969,
+        "meanCausalNormalMae": 8.1386,
+        "meanCausalPostActionMae": 10.7459,
+        "totalCausalPostActionCount": 496,
+        "meanNormalMae": 6.2072,
+        "meanPostActionMae": 10.0064,
+        "totalPostActionCount": 496,
+        "meanInterventionCost": 12,
+        "sdInterventionCost": 15.4542,
+        "meanDisruptionCost": 17.36,
+        "meanSafetyScore": 98.98,
+        "meanFalseInterventions": 0.96,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0.36,
+        "minBatteryAcrossRuns": 20.2,
+        "maxTempAcrossRuns": 78.4,
+        "actionTotals": {
+          "IGNORE": 4834,
+          "RESIZE": 99,
+          "MIGRATE": 67
+        }
+      },
+      "main": {
+        "n": 25,
+        "meanMae": 6.2505,
+        "sdMae": 2.0068,
+        "meanRmse": 8.8835,
+        "sdRmse": 2.5351,
+        "meanCausalMae": 8.0998,
+        "sdCausalMae": 4.0193,
+        "meanCausalRmse": 11.3732,
+        "sdCausalRmse": 5.1162,
+        "meanCausalNormalMae": 8.1891,
+        "meanCausalPostActionMae": 12.3266,
+        "totalCausalPostActionCount": 487,
+        "meanNormalMae": 6.3383,
+        "meanPostActionMae": 7.7645,
+        "totalPostActionCount": 487,
+        "meanInterventionCost": 11.24,
+        "sdInterventionCost": 14.4634,
+        "meanDisruptionCost": 15.96,
+        "meanSafetyScore": 99.1,
+        "meanFalseInterventions": 1.08,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0.24,
+        "minBatteryAcrossRuns": 25.5,
+        "maxTempAcrossRuns": 78.4,
+        "actionTotals": {
+          "IGNORE": 4837,
+          "RESIZE": 104,
+          "MIGRATE": 59
+        }
+      },
+      "baseline": {
+        "n": 25,
+        "meanMae": 8.5744,
+        "sdMae": 4.8241,
+        "meanRmse": 12.6263,
+        "sdRmse": 6.982,
+        "meanCausalMae": 9.7584,
+        "sdCausalMae": 5.7337,
+        "meanCausalRmse": 14.2246,
+        "sdCausalRmse": 8.3314,
+        "meanCausalNormalMae": 10.9051,
+        "meanCausalPostActionMae": 12.7206,
+        "totalCausalPostActionCount": 931,
+        "meanNormalMae": 9.5487,
+        "meanPostActionMae": 10.9152,
+        "totalPostActionCount": 931,
+        "meanInterventionCost": 13.2,
+        "sdInterventionCost": 15.6977,
+        "meanDisruptionCost": 13.92,
+        "meanSafetyScore": 98.2,
+        "meanFalseInterventions": 2.8,
+        "meanBatteryCriticalTicks": 0.4,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 18.6,
+        "maxTempAcrossRuns": 68.7,
+        "actionTotals": {
+          "IGNORE": 4688,
+          "RESIZE": 303,
+          "MIGRATE": 9
+        }
+      },
+      "hpa_like": {
+        "n": 25,
+        "meanMae": 8.6923,
+        "sdMae": 4.9577,
+        "meanRmse": 12.7877,
+        "sdRmse": 7.1442,
+        "meanCausalMae": 9.9141,
+        "sdCausalMae": 5.9165,
+        "meanCausalRmse": 14.4199,
+        "sdCausalRmse": 8.5276,
+        "meanCausalNormalMae": 10.8947,
+        "meanCausalPostActionMae": 13.2369,
+        "totalCausalPostActionCount": 856,
+        "meanNormalMae": 9.5136,
+        "meanPostActionMae": 11.4594,
+        "totalPostActionCount": 856,
+        "meanInterventionCost": 11.52,
+        "sdInterventionCost": 13.8237,
+        "meanDisruptionCost": 11.52,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 26.1,
+        "maxTempAcrossRuns": 68.7,
+        "actionTotals": {
+          "IGNORE": 4712,
+          "RESIZE": 288,
+          "MIGRATE": 0
+        }
+      },
+      "no_action": {
+        "n": 25,
+        "meanMae": 9.5681,
+        "sdMae": 6.0255,
+        "meanRmse": 13.643,
+        "sdRmse": 8.1609,
+        "meanCausalMae": 10.9304,
+        "sdCausalMae": 7.1259,
+        "meanCausalRmse": 15.3828,
+        "sdCausalRmse": 9.6662,
+        "meanCausalNormalMae": 10.8121,
+        "meanCausalPostActionMae": 21.5565,
+        "totalCausalPostActionCount": 247,
+        "meanNormalMae": 9.4682,
+        "meanPostActionMae": 18.7406,
+        "totalPostActionCount": 247,
+        "meanInterventionCost": 9.96,
+        "sdInterventionCost": 14.613,
+        "meanDisruptionCost": 16.6,
+        "meanSafetyScore": 97.86,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0.4,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 1.16,
+        "minBatteryAcrossRuns": 18.8,
+        "maxTempAcrossRuns": 81,
+        "actionTotals": {
+          "IGNORE": 4917,
+          "RESIZE": 0,
+          "MIGRATE": 83
+        }
+      }
+    },
+    "pairedVsBaseline": [
+      {
+        "variant": "action_conditioned",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": 2.2055,
+          "sdImprovement": 3.0417,
+          "ci95T": [
+            0.9498,
+            3.4611
+          ],
+          "wins": 12,
+          "losses": 13,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": 1.8539,
+          "sdImprovement": 2.1847,
+          "ci95T": [
+            0.9521,
+            2.7557
+          ],
+          "wins": 19,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.014633
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": 2.9758,
+          "sdImprovement": 3.5597,
+          "ci95T": [
+            1.5063,
+            4.4452
+          ],
+          "wins": 17,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.107752
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": 1.2,
+          "sdImprovement": 3.5707,
+          "ci95T": [
+            -0.274,
+            2.674
+          ],
+          "wins": 9,
+          "losses": 3,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.145996
+        }
+      },
+      {
+        "variant": "main",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": 2.3239,
+          "sdImprovement": 3.1032,
+          "ci95T": [
+            1.0429,
+            3.6049
+          ],
+          "wins": 12,
+          "losses": 13,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": 1.6587,
+          "sdImprovement": 1.9689,
+          "ci95T": [
+            0.8459,
+            2.4714
+          ],
+          "wins": 19,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.014633
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": 2.8514,
+          "sdImprovement": 3.4072,
+          "ci95T": [
+            1.4449,
+            4.2579
+          ],
+          "wins": 17,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.107752
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": 1.96,
+          "sdImprovement": 3.9526,
+          "ci95T": [
+            0.3284,
+            3.5916
+          ],
+          "wins": 10,
+          "losses": 2,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.038574
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -0.1179,
+          "sdImprovement": 0.1708,
+          "ci95T": [
+            -0.1884,
+            -0.0474
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -0.1557,
+          "sdImprovement": 0.2323,
+          "ci95T": [
+            -0.2516,
+            -0.0598
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": -0.1953,
+          "sdImprovement": 0.2883,
+          "ci95T": [
+            -0.3143,
+            -0.0763
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": 1.68,
+          "sdImprovement": 2.1548,
+          "ci95T": [
+            0.7905,
+            2.5695
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.000977
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -0.9938,
+          "sdImprovement": 1.4131,
+          "ci95T": [
+            -1.5771,
+            -0.4105
+          ],
+          "wins": 0,
+          "losses": 12,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.000488
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -1.172,
+          "sdImprovement": 1.5658,
+          "ci95T": [
+            -1.8184,
+            -0.5257
+          ],
+          "wins": 0,
+          "losses": 12,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.000488
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": -1.1582,
+          "sdImprovement": 1.4276,
+          "ci95T": [
+            -1.7475,
+            -0.5689
+          ],
+          "wins": 0,
+          "losses": 12,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.000488
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": 3.24,
+          "sdImprovement": 7.2703,
+          "ci95T": [
+            0.2388,
+            6.2412
+          ],
+          "wins": 9,
+          "losses": 2,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.06543
+        }
+      }
+    ],
+    "pairedVsMain": [
+      {
+        "variant": "action_conditioned",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -0.1184,
+          "sdImprovement": 0.3722,
+          "ci95T": [
+            -0.2721,
+            0.0352
+          ],
+          "wins": 12,
+          "losses": 13,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": 0.1952,
+          "sdImprovement": 0.3737,
+          "ci95T": [
+            0.041,
+            0.3495
+          ],
+          "wins": 16,
+          "losses": 9,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.229523
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": 0.1244,
+          "sdImprovement": 0.3522,
+          "ci95T": [
+            -0.021,
+            0.2697
+          ],
+          "wins": 15,
+          "losses": 10,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.424356
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": -0.76,
+          "sdImprovement": 2.1463,
+          "ci95T": [
+            -1.646,
+            0.126
+          ],
+          "wins": 2,
+          "losses": 6,
+          "ties": 17,
+          "exactTwoSidedSignP": 0.289063
+        }
+      },
+      {
+        "variant": "baseline",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -2.3239,
+          "sdImprovement": 3.1032,
+          "ci95T": [
+            -3.6049,
+            -1.0429
+          ],
+          "wins": 13,
+          "losses": 12,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -1.6587,
+          "sdImprovement": 1.9689,
+          "ci95T": [
+            -2.4714,
+            -0.8459
+          ],
+          "wins": 6,
+          "losses": 19,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.014633
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": -2.8514,
+          "sdImprovement": 3.4072,
+          "ci95T": [
+            -4.2579,
+            -1.4449
+          ],
+          "wins": 8,
+          "losses": 17,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.107752
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": -1.96,
+          "sdImprovement": 3.9526,
+          "ci95T": [
+            -3.5916,
+            -0.3284
+          ],
+          "wins": 2,
+          "losses": 10,
+          "ties": 13,
+          "exactTwoSidedSignP": 0.038574
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -2.4418,
+          "sdImprovement": 3.2358,
+          "ci95T": [
+            -3.7775,
+            -1.106
+          ],
+          "wins": 13,
+          "losses": 12,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -1.8144,
+          "sdImprovement": 2.1453,
+          "ci95T": [
+            -2.7,
+            -0.9288
+          ],
+          "wins": 6,
+          "losses": 19,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.014633
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": -3.0467,
+          "sdImprovement": 3.5901,
+          "ci95T": [
+            -4.5287,
+            -1.5647
+          ],
+          "wins": 8,
+          "losses": 17,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.107752
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": -0.28,
+          "sdImprovement": 3.6116,
+          "ci95T": [
+            -1.7709,
+            1.2109
+          ],
+          "wins": 5,
+          "losses": 5,
+          "ties": 15,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -3.3177,
+          "sdImprovement": 4.2552,
+          "ci95T": [
+            -5.0742,
+            -1.5611
+          ],
+          "wins": 13,
+          "losses": 12,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 25,
+          "meanImprovement": -2.8307,
+          "sdImprovement": 3.2395,
+          "ci95T": [
+            -4.168,
+            -1.4934
+          ],
+          "wins": 6,
+          "losses": 19,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.014633
+        },
+        "causalRmseVsRef": {
+          "n": 25,
+          "meanImprovement": -4.0096,
+          "sdImprovement": 4.7177,
+          "ci95T": [
+            -5.9571,
+            -2.0621
+          ],
+          "wins": 8,
+          "losses": 17,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.107752
+        },
+        "interventionCostVsRef": {
+          "n": 25,
+          "meanImprovement": 1.28,
+          "sdImprovement": 4.2965,
+          "ci95T": [
+            -0.4936,
+            3.0536
+          ],
+          "wins": 7,
+          "losses": 4,
+          "ties": 14,
+          "exactTwoSidedSignP": 0.548828
+        }
+      }
+    ]
+  },
+  "active11": {
+    "windowIds": [
+      "w01",
+      "w02",
+      "w03",
+      "w04",
+      "w05",
+      "w06",
+      "w07",
+      "w08",
+      "w23",
+      "w24",
+      "w25"
+    ],
+    "aggregates": {
+      "action_conditioned": {
+        "n": 11,
+        "meanMae": 8.2936,
+        "sdMae": 1.1735,
+        "meanRmse": 11.948,
+        "sdRmse": 1.333,
+        "meanCausalMae": 11.7863,
+        "sdCausalMae": 1.3068,
+        "meanCausalRmse": 16.4452,
+        "sdCausalRmse": 1.2985,
+        "meanCausalNormalMae": 12.3184,
+        "meanCausalPostActionMae": 10.7459,
+        "totalCausalPostActionCount": 496,
+        "meanNormalMae": 7.9261,
+        "meanPostActionMae": 10.0064,
+        "totalPostActionCount": 496,
+        "meanInterventionCost": 27.2727,
+        "sdInterventionCost": 10.7247,
+        "meanDisruptionCost": 39.4545,
+        "meanSafetyScore": 97.6818,
+        "meanFalseInterventions": 2.1818,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0.8182,
+        "minBatteryAcrossRuns": 20.2,
+        "maxTempAcrossRuns": 78.4,
+        "actionTotals": {
+          "IGNORE": 2034,
+          "RESIZE": 99,
+          "MIGRATE": 67
+        }
+      },
+      "main": {
+        "n": 11,
+        "meanMae": 8.0211,
+        "sdMae": 0.9838,
+        "meanRmse": 11.2187,
+        "sdRmse": 1.0757,
+        "meanCausalMae": 12.2166,
+        "sdCausalMae": 1.5608,
+        "meanCausalRmse": 16.7038,
+        "sdCausalRmse": 1.5264,
+        "meanCausalNormalMae": 12.4196,
+        "meanCausalPostActionMae": 12.3266,
+        "totalCausalPostActionCount": 487,
+        "meanNormalMae": 8.2206,
+        "meanPostActionMae": 7.7645,
+        "totalPostActionCount": 487,
+        "meanInterventionCost": 25.5455,
+        "sdInterventionCost": 10.0036,
+        "meanDisruptionCost": 36.2727,
+        "meanSafetyScore": 97.9545,
+        "meanFalseInterventions": 2.4545,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0.5455,
+        "minBatteryAcrossRuns": 25.5,
+        "maxTempAcrossRuns": 78.4,
+        "actionTotals": {
+          "IGNORE": 2037,
+          "RESIZE": 104,
+          "MIGRATE": 59
+        }
+      },
+      "baseline": {
+        "n": 11,
+        "meanMae": 13.6768,
+        "sdMae": 1.2618,
+        "meanRmse": 20.1007,
+        "sdRmse": 1.8064,
+        "meanCausalMae": 15.8446,
+        "sdCausalMae": 1.5262,
+        "meanCausalRmse": 23.1537,
+        "sdCausalRmse": 2.1376,
+        "meanCausalNormalMae": 18.4707,
+        "meanCausalPostActionMae": 12.7328,
+        "totalCausalPostActionCount": 925,
+        "meanNormalMae": 15.9049,
+        "meanPostActionMae": 11.0172,
+        "totalPostActionCount": 925,
+        "meanInterventionCost": 29.8182,
+        "sdInterventionCost": 6.9688,
+        "meanDisruptionCost": 31.4545,
+        "meanSafetyScore": 96,
+        "meanFalseInterventions": 6.1818,
+        "meanBatteryCriticalTicks": 0.9091,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 18.6,
+        "maxTempAcrossRuns": 68.7,
+        "actionTotals": {
+          "IGNORE": 1890,
+          "RESIZE": 301,
+          "MIGRATE": 9
+        }
+      },
+      "hpa_like": {
+        "n": 11,
+        "meanMae": 13.9382,
+        "sdMae": 1.3436,
+        "meanRmse": 20.4405,
+        "sdRmse": 1.8269,
+        "meanCausalMae": 16.192,
+        "sdCausalMae": 1.6664,
+        "meanCausalRmse": 23.5603,
+        "sdCausalRmse": 2.1861,
+        "meanCausalNormalMae": 18.4206,
+        "meanCausalPostActionMae": 13.2369,
+        "totalCausalPostActionCount": 856,
+        "meanNormalMae": 15.805,
+        "meanPostActionMae": 11.4594,
+        "totalPostActionCount": 856,
+        "meanInterventionCost": 26.1818,
+        "sdInterventionCost": 6.0302,
+        "meanDisruptionCost": 26.1818,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 26.1,
+        "maxTempAcrossRuns": 68.7,
+        "actionTotals": {
+          "IGNORE": 1912,
+          "RESIZE": 288,
+          "MIGRATE": 0
+        }
+      },
+      "no_action": {
+        "n": 11,
+        "meanMae": 15.9289,
+        "sdMae": 2.1298,
+        "meanRmse": 22.3844,
+        "sdRmse": 2.3729,
+        "meanCausalMae": 18.5017,
+        "sdCausalMae": 2.3342,
+        "meanCausalRmse": 25.7488,
+        "sdCausalRmse": 2.7452,
+        "meanCausalNormalMae": 18.2329,
+        "meanCausalPostActionMae": 21.5565,
+        "totalCausalPostActionCount": 247,
+        "meanNormalMae": 15.7017,
+        "meanPostActionMae": 18.7406,
+        "totalPostActionCount": 247,
+        "meanInterventionCost": 22.6364,
+        "sdInterventionCost": 14.0305,
+        "meanDisruptionCost": 37.7273,
+        "meanSafetyScore": 95.1364,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0.9091,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 2.6364,
+        "minBatteryAcrossRuns": 18.8,
+        "maxTempAcrossRuns": 81,
+        "actionTotals": {
+          "IGNORE": 2117,
+          "RESIZE": 0,
+          "MIGRATE": 83
+        }
+      }
+    },
+    "pairedVsBaseline": [
+      {
+        "variant": "action_conditioned",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": 5.3832,
+          "sdImprovement": 1.5111,
+          "ci95T": [
+            4.3681,
+            6.3983
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": 4.0583,
+          "sdImprovement": 1.3324,
+          "ci95T": [
+            3.1633,
+            4.9533
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": 6.7085,
+          "sdImprovement": 1.6877,
+          "ci95T": [
+            5.5747,
+            7.8422
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": 2.5455,
+          "sdImprovement": 5.1646,
+          "ci95T": [
+            -0.9239,
+            6.0148
+          ],
+          "wins": 8,
+          "losses": 3,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.226563
+        }
+      },
+      {
+        "variant": "main",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": 5.6557,
+          "sdImprovement": 1.104,
+          "ci95T": [
+            4.9141,
+            6.3973
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": 3.628,
+          "sdImprovement": 1.2496,
+          "ci95T": [
+            2.7886,
+            4.4675
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": 6.4499,
+          "sdImprovement": 1.5034,
+          "ci95T": [
+            5.4399,
+            7.4598
+          ],
+          "wins": 11,
+          "losses": 0,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": 4.2727,
+          "sdImprovement": 5.1593,
+          "ci95T": [
+            0.8069,
+            7.7386
+          ],
+          "wins": 9,
+          "losses": 2,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.06543
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -0.2615,
+          "sdImprovement": 0.1704,
+          "ci95T": [
+            -0.3759,
+            -0.147
+          ],
+          "wins": 0,
+          "losses": 10,
+          "ties": 1,
+          "exactTwoSidedSignP": 0.001953
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -0.3474,
+          "sdImprovement": 0.2386,
+          "ci95T": [
+            -0.5076,
+            -0.1871
+          ],
+          "wins": 0,
+          "losses": 10,
+          "ties": 1,
+          "exactTwoSidedSignP": 0.001953
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": -0.4066,
+          "sdImprovement": 0.3102,
+          "ci95T": [
+            -0.615,
+            -0.1983
+          ],
+          "wins": 0,
+          "losses": 10,
+          "ties": 1,
+          "exactTwoSidedSignP": 0.001953
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": 3.6364,
+          "sdImprovement": 1.804,
+          "ci95T": [
+            2.4245,
+            4.8483
+          ],
+          "wins": 10,
+          "losses": 0,
+          "ties": 1,
+          "exactTwoSidedSignP": 0.001953
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -2.2521,
+          "sdImprovement": 1.2967,
+          "ci95T": [
+            -3.1232,
+            -1.3811
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -2.6571,
+          "sdImprovement": 1.2455,
+          "ci95T": [
+            -3.4938,
+            -1.8204
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": -2.5951,
+          "sdImprovement": 0.9056,
+          "ci95T": [
+            -3.2034,
+            -1.9868
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": 7.1818,
+          "sdImprovement": 9.7961,
+          "ci95T": [
+            0.6011,
+            13.7625
+          ],
+          "wins": 8,
+          "losses": 2,
+          "ties": 1,
+          "exactTwoSidedSignP": 0.109375
+        }
+      }
+    ],
+    "pairedVsMain": [
+      {
+        "variant": "action_conditioned",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -0.2725,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.6315,
+            0.0865
+          ],
+          "wins": 3,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.226563
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": 0.4303,
+          "sdImprovement": 0.4741,
+          "ci95T": [
+            0.1118,
+            0.7488
+          ],
+          "wins": 8,
+          "losses": 3,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.226563
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": 0.2586,
+          "sdImprovement": 0.5061,
+          "ci95T": [
+            -0.0814,
+            0.5986
+          ],
+          "wins": 8,
+          "losses": 3,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.226563
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": -1.7273,
+          "sdImprovement": 3.0361,
+          "ci95T": [
+            -3.7669,
+            0.3123
+          ],
+          "wins": 2,
+          "losses": 6,
+          "ties": 3,
+          "exactTwoSidedSignP": 0.289063
+        }
+      },
+      {
+        "variant": "baseline",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -5.6557,
+          "sdImprovement": 1.104,
+          "ci95T": [
+            -6.3973,
+            -4.9141
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -3.628,
+          "sdImprovement": 1.2496,
+          "ci95T": [
+            -4.4675,
+            -2.7886
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": -6.4499,
+          "sdImprovement": 1.5034,
+          "ci95T": [
+            -7.4598,
+            -5.4399
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": -4.2727,
+          "sdImprovement": 5.1593,
+          "ci95T": [
+            -7.7386,
+            -0.8069
+          ],
+          "wins": 2,
+          "losses": 9,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.06543
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -5.9172,
+          "sdImprovement": 1.1461,
+          "ci95T": [
+            -6.6871,
+            -5.1473
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -3.9754,
+          "sdImprovement": 1.3233,
+          "ci95T": [
+            -4.8644,
+            -3.0865
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": -6.8565,
+          "sdImprovement": 1.5091,
+          "ci95T": [
+            -7.8703,
+            -5.8427
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": -0.6364,
+          "sdImprovement": 5.5727,
+          "ci95T": [
+            -4.3799,
+            3.1072
+          ],
+          "wins": 5,
+          "losses": 5,
+          "ties": 1,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -7.9079,
+          "sdImprovement": 1.4071,
+          "ci95T": [
+            -8.8531,
+            -6.9626
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalMaeVsRef": {
+          "n": 11,
+          "meanImprovement": -6.2851,
+          "sdImprovement": 1.2748,
+          "ci95T": [
+            -7.1415,
+            -5.4288
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "causalRmseVsRef": {
+          "n": 11,
+          "meanImprovement": -9.045,
+          "sdImprovement": 1.8624,
+          "ci95T": [
+            -10.2961,
+            -7.7938
+          ],
+          "wins": 0,
+          "losses": 11,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.000977
+        },
+        "interventionCostVsRef": {
+          "n": 11,
+          "meanImprovement": 2.9091,
+          "sdImprovement": 6.2523,
+          "ci95T": [
+            -1.291,
+            7.1092
+          ],
+          "wins": 7,
+          "losses": 4,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.548828
+        }
+      }
+    ]
+  },
+  "lowLoad14": {
+    "windowIds": [
+      "w09",
+      "w10",
+      "w11",
+      "w12",
+      "w13",
+      "w14",
+      "w15",
+      "w16",
+      "w17",
+      "w18",
+      "w19",
+      "w20",
+      "w21",
+      "w22"
+    ],
+    "aggregates": {
+      "action_conditioned": {
+        "n": 14,
+        "meanMae": 4.8567,
+        "sdMae": 1.3913,
+        "meanRmse": 7.0363,
+        "sdRmse": 1.6323,
+        "meanCausalMae": 4.8545,
+        "sdCausalMae": 1.5072,
+        "meanCausalRmse": 7.166,
+        "sdCausalRmse": 1.8672,
+        "meanCausalNormalMae": 4.8545,
+        "meanCausalPostActionMae": null,
+        "totalCausalPostActionCount": 0,
+        "meanNormalMae": 4.8567,
+        "meanPostActionMae": null,
+        "totalPostActionCount": 0,
+        "meanInterventionCost": 0,
+        "sdInterventionCost": 0,
+        "meanDisruptionCost": 0,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 97.8,
+        "maxTempAcrossRuns": 41.8,
+        "actionTotals": {
+          "IGNORE": 2800,
+          "RESIZE": 0,
+          "MIGRATE": 0
+        }
+      },
+      "main": {
+        "n": 14,
+        "meanMae": 4.8593,
+        "sdMae": 1.3977,
+        "meanRmse": 7.0487,
+        "sdRmse": 1.6538,
+        "meanCausalMae": 4.8651,
+        "sdCausalMae": 1.5302,
+        "meanCausalRmse": 7.1849,
+        "sdCausalRmse": 1.8966,
+        "meanCausalNormalMae": 4.8651,
+        "meanCausalPostActionMae": null,
+        "totalCausalPostActionCount": 0,
+        "meanNormalMae": 4.8593,
+        "meanPostActionMae": null,
+        "totalPostActionCount": 0,
+        "meanInterventionCost": 0,
+        "sdInterventionCost": 0,
+        "meanDisruptionCost": 0,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 97.8,
+        "maxTempAcrossRuns": 41.8,
+        "actionTotals": {
+          "IGNORE": 2800,
+          "RESIZE": 0,
+          "MIGRATE": 0
+        }
+      },
+      "baseline": {
+        "n": 14,
+        "meanMae": 4.5654,
+        "sdMae": 1.5493,
+        "meanRmse": 6.7535,
+        "sdRmse": 1.7525,
+        "meanCausalMae": 4.9764,
+        "sdCausalMae": 1.712,
+        "meanCausalRmse": 7.2089,
+        "sdCausalRmse": 2.0404,
+        "meanCausalNormalMae": 4.9607,
+        "meanCausalPostActionMae": 12.5867,
+        "totalCausalPostActionCount": 6,
+        "meanNormalMae": 4.5546,
+        "meanPostActionMae": 9.7933,
+        "totalPostActionCount": 6,
+        "meanInterventionCost": 0.1429,
+        "sdInterventionCost": 0.5345,
+        "meanDisruptionCost": 0.1429,
+        "meanSafetyScore": 99.9286,
+        "meanFalseInterventions": 0.1429,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 94,
+        "maxTempAcrossRuns": 36.2,
+        "actionTotals": {
+          "IGNORE": 2798,
+          "RESIZE": 2,
+          "MIGRATE": 0
+        }
+      },
+      "hpa_like": {
+        "n": 14,
+        "meanMae": 4.5704,
+        "sdMae": 1.5506,
+        "meanRmse": 6.7748,
+        "sdRmse": 1.7796,
+        "meanCausalMae": 4.9815,
+        "sdCausalMae": 1.7139,
+        "meanCausalRmse": 7.2382,
+        "sdCausalRmse": 2.0827,
+        "meanCausalNormalMae": 4.9815,
+        "meanCausalPostActionMae": null,
+        "totalCausalPostActionCount": 0,
+        "meanNormalMae": 4.5704,
+        "meanPostActionMae": null,
+        "totalPostActionCount": 0,
+        "meanInterventionCost": 0,
+        "sdInterventionCost": 0,
+        "meanDisruptionCost": 0,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 97.8,
+        "maxTempAcrossRuns": 41.8,
+        "actionTotals": {
+          "IGNORE": 2800,
+          "RESIZE": 0,
+          "MIGRATE": 0
+        }
+      },
+      "no_action": {
+        "n": 14,
+        "meanMae": 4.5704,
+        "sdMae": 1.5506,
+        "meanRmse": 6.7748,
+        "sdRmse": 1.7796,
+        "meanCausalMae": 4.9815,
+        "sdCausalMae": 1.7139,
+        "meanCausalRmse": 7.2382,
+        "sdCausalRmse": 2.0827,
+        "meanCausalNormalMae": 4.9815,
+        "meanCausalPostActionMae": null,
+        "totalCausalPostActionCount": 0,
+        "meanNormalMae": 4.5704,
+        "meanPostActionMae": null,
+        "totalPostActionCount": 0,
+        "meanInterventionCost": 0,
+        "sdInterventionCost": 0,
+        "meanDisruptionCost": 0,
+        "meanSafetyScore": 100,
+        "meanFalseInterventions": 0,
+        "meanBatteryCriticalTicks": 0,
+        "meanBatteryDepletionTicks": 0,
+        "meanThermalViolationTicks": 0,
+        "minBatteryAcrossRuns": 97.8,
+        "maxTempAcrossRuns": 41.8,
+        "actionTotals": {
+          "IGNORE": 2800,
+          "RESIZE": 0,
+          "MIGRATE": 0
+        }
+      }
+    },
+    "pairedVsBaseline": [
+      {
+        "variant": "action_conditioned",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.2913,
+          "sdImprovement": 0.2577,
+          "ci95T": [
+            -0.4401,
+            -0.1425
+          ],
+          "wins": 1,
+          "losses": 13,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.001831
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1218,
+          "sdImprovement": 0.3213,
+          "ci95T": [
+            -0.0636,
+            0.3073
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": 0.043,
+          "sdImprovement": 0.3872,
+          "ci95T": [
+            -0.1805,
+            0.2665
+          ],
+          "wins": 6,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1429,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.1657,
+            0.4514
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "main",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.294,
+          "sdImprovement": 0.2592,
+          "ci95T": [
+            -0.4436,
+            -0.1443
+          ],
+          "wins": 1,
+          "losses": 13,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.001831
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1113,
+          "sdImprovement": 0.3088,
+          "ci95T": [
+            -0.0669,
+            0.2895
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": 0.024,
+          "sdImprovement": 0.3568,
+          "ci95T": [
+            -0.1819,
+            0.23
+          ],
+          "wins": 6,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1429,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.1657,
+            0.4514
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.005,
+          "sdImprovement": 0.0189,
+          "ci95T": [
+            -0.0159,
+            0.0058
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0052,
+          "sdImprovement": 0.0193,
+          "ci95T": [
+            -0.0163,
+            0.006
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0292,
+          "sdImprovement": 0.1094,
+          "ci95T": [
+            -0.0924,
+            0.0339
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1429,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.1657,
+            0.4514
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "baseline",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.005,
+          "sdImprovement": 0.0189,
+          "ci95T": [
+            -0.0159,
+            0.0058
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0052,
+          "sdImprovement": 0.0193,
+          "ci95T": [
+            -0.0163,
+            0.006
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0292,
+          "sdImprovement": 0.1094,
+          "ci95T": [
+            -0.0924,
+            0.0339
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0.1429,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.1657,
+            0.4514
+          ],
+          "wins": 1,
+          "losses": 0,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        }
+      }
+    ],
+    "pairedVsMain": [
+      {
+        "variant": "action_conditioned",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.0026,
+          "sdImprovement": 0.0134,
+          "ci95T": [
+            -0.0051,
+            0.0104
+          ],
+          "wins": 9,
+          "losses": 5,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.42395
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.0106,
+          "sdImprovement": 0.0378,
+          "ci95T": [
+            -0.0113,
+            0.0324
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": 0.0189,
+          "sdImprovement": 0.0688,
+          "ci95T": [
+            -0.0208,
+            0.0587
+          ],
+          "wins": 7,
+          "losses": 7,
+          "ties": 0,
+          "exactTwoSidedSignP": 1
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0,
+          "sdImprovement": 0,
+          "ci95T": [
+            0,
+            0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 14,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "baseline",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.294,
+          "sdImprovement": 0.2592,
+          "ci95T": [
+            0.1443,
+            0.4436
+          ],
+          "wins": 13,
+          "losses": 1,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.001831
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.1113,
+          "sdImprovement": 0.3088,
+          "ci95T": [
+            -0.2895,
+            0.0669
+          ],
+          "wins": 6,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": -0.024,
+          "sdImprovement": 0.3568,
+          "ci95T": [
+            -0.23,
+            0.1819
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": -0.1429,
+          "sdImprovement": 0.5345,
+          "ci95T": [
+            -0.4514,
+            0.1657
+          ],
+          "wins": 0,
+          "losses": 1,
+          "ties": 13,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "hpa_like",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.2889,
+          "sdImprovement": 0.2618,
+          "ci95T": [
+            0.1378,
+            0.4401
+          ],
+          "wins": 13,
+          "losses": 1,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.001831
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.1165,
+          "sdImprovement": 0.3059,
+          "ci95T": [
+            -0.293,
+            0.0601
+          ],
+          "wins": 6,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0533,
+          "sdImprovement": 0.3337,
+          "ci95T": [
+            -0.2459,
+            0.1394
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0,
+          "sdImprovement": 0,
+          "ci95T": [
+            0,
+            0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 14,
+          "exactTwoSidedSignP": 1
+        }
+      },
+      {
+        "variant": "no_action",
+        "reference": "main",
+        "legacyMaeVsRef": {
+          "n": 14,
+          "meanImprovement": 0.2889,
+          "sdImprovement": 0.2618,
+          "ci95T": [
+            0.1378,
+            0.4401
+          ],
+          "wins": 13,
+          "losses": 1,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.001831
+        },
+        "causalMaeVsRef": {
+          "n": 14,
+          "meanImprovement": -0.1165,
+          "sdImprovement": 0.3059,
+          "ci95T": [
+            -0.293,
+            0.0601
+          ],
+          "wins": 6,
+          "losses": 8,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "causalRmseVsRef": {
+          "n": 14,
+          "meanImprovement": -0.0533,
+          "sdImprovement": 0.3337,
+          "ci95T": [
+            -0.2459,
+            0.1394
+          ],
+          "wins": 8,
+          "losses": 6,
+          "ties": 0,
+          "exactTwoSidedSignP": 0.790527
+        },
+        "interventionCostVsRef": {
+          "n": 14,
+          "meanImprovement": 0,
+          "sdImprovement": 0,
+          "ci95T": [
+            0,
+            0
+          ],
+          "wins": 0,
+          "losses": 0,
+          "ties": 14,
+          "exactTwoSidedSignP": 1
+        }
+      }
+    ]
+  }
+}

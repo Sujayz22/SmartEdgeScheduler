@@ -1,0 +1,98 @@
+{
+  "decision": {
+    "node": "smartedge-placement-worker",
+    "score": 0.941699,
+    "projectedCpu": 0.0437,
+    "projectedMemory": 0.0341,
+    "latencyMs": 8,
+    "signals": {
+      "cpu": 0.95625,
+      "memory": 0.9658701359425146,
+      "latency": 0.84
+    }
+  },
+  "rankedCandidates": [
+    {
+      "node": "smartedge-placement-worker",
+      "score": 0.941699,
+      "projectedCpu": 0.0437,
+      "projectedMemory": 0.0341,
+      "latencyMs": 8,
+      "signals": {
+        "cpu": 0.95625,
+        "memory": 0.9658701359425146,
+        "latency": 0.84
+      }
+    },
+    {
+      "node": "smartedge-placement-worker2",
+      "score": 0.893823,
+      "projectedCpu": 0.0406,
+      "projectedMemory": 0.0394,
+      "latencyMs": 24,
+      "signals": {
+        "cpu": 0.959375,
+        "memory": 0.960557255443194,
+        "latency": 0.52
+      }
+    },
+    {
+      "node": "smartedge-placement-worker3",
+      "score": 0.84251,
+      "projectedCpu": 0.0375,
+      "projectedMemory": 0.0362,
+      "latencyMs": 42,
+      "signals": {
+        "cpu": 0.9625,
+        "memory": 0.9637821086867854,
+        "latency": 0.16000000000000003
+      }
+    }
+  ],
+  "requested": {
+    "cpuMilli": 100,
+    "memoryBytes": 33554432
+  },
+  "pod": "default/edge-placement-probe",
+  "schedulerName": "smartedge-scheduler",
+  "mode": "dry-run",
+  "manifest": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "metadata": {
+      "name": "edge-placement-probe",
+      "namespace": "default",
+      "annotations": {
+        "smartedge.io/latency-target-ms": "50",
+        "smartedge.io/target-node": "smartedge-placement-worker",
+        "smartedge.io/decision-id": "c12f4437-030a-4658-af0d-23db280debab"
+      }
+    },
+    "spec": {
+      "restartPolicy": "Never",
+      "containers": [
+        {
+          "name": "probe",
+          "image": "redis:7-alpine",
+          "imagePullPolicy": "Never",
+          "command": [
+            "sh",
+            "-c",
+            "sleep 3600"
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "32Mi"
+            },
+            "limits": {
+              "cpu": "500m",
+              "memory": "128Mi"
+            }
+          }
+        }
+      ],
+      "schedulerName": "smartedge-scheduler"
+    }
+  }
+}

@@ -29,6 +29,7 @@
 \citation{acttime}
 \HyPL@Entry{0<</S/D>>}
 \@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\citation{codefDataset}
 \citation{trimaran}
 \citation{descheduler}
 \citation{pdb}
@@ -37,51 +38,50 @@
 \citation{kmps}
 \citation{kinitos}
 \citation{cosmospan}
-\citation{acttime}
 \citation{kubernetesFramework,trimaran}
 \citation{descheduler,pdb}
 \citation{edgetimer,eprs,kmps}
 \citation{k8ssim,cosmospan}
-\citation{kinitos,cosmospan}
 \citation{acttime}
 \citation{cpo,pdb}
 \@writefile{toc}{\contentsline {section}{\numberline {II}Related Work and Gap Analysis}{2}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {III}System and Methods}{2}{section.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Prototype}{2}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Reactive Simulator and Actions}{2}{subsection.3.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Positioning Against Adjacent Systems}}{3}{table.1}\protected@file@percent }
-\newlabel{tab:positioning}{{I}{3}{Positioning Against Adjacent Systems}{table.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Closed-loop study workflow. A predictor and gated controller operate on simulated edge cases; the actions they take change later simulator observations and the eval logs prediction and control metrics. The output is simulator data and is not a formal safety guarantee.}}{3}{figure.1}\protected@file@percent }
-\newlabel{fig:workflow}{{1}{3}{Closed-loop study workflow. A predictor and gated controller operate on simulated edge cases; the actions they take change later simulator observations and the eval logs prediction and control metrics. The output is simulator data and is not a formal safety guarantee}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Experimental Protocol}{3}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Outcomes and Analysis}{4}{subsection.3.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{4}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Independent 20-Seed Replication}{4}{subsection.4.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Post-Action Error}{4}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Exploratory Policy Controls}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Controller, Predictor Variants, and Action Gate}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Positioning Against Adjacent Systems and Remaining Scope Boundaries}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:positioning}{{I}{3}{Positioning Against Adjacent Systems and Remaining Scope Boundaries}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Reactive Simulator and Kubernetes Integration}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Experimental Protocol and Causal Metrics}{3}{subsection.3.3}\protected@file@percent }
 \citation{codefDataset}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Independent Reactive-Simulator Replication Across Twenty Seed-Labelled Runs}}{5}{table.2}\protected@file@percent }
-\newlabel{tab:results}{{II}{5}{Independent Reactive-Simulator Replication Across Twenty Seed-Labelled Runs}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Exploratory Policy Controls on Ten Shared Seeds}}{5}{table.3}\protected@file@percent }
-\newlabel{tab:controls}{{III}{5}{Exploratory Policy Controls on Ten Shared Seeds}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Paired Full-Controller and Predictor-Only Ablation}}{5}{table.4}\protected@file@percent }
-\newlabel{tab:ablation}{{IV}{5}{Paired Full-Controller and Predictor-Only Ablation}{table.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Paired Predictor-Only Ablation}{5}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Migration-Stress Profile}{5}{subsection.4.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Sensitivity to Simulator Assumptions}{5}{subsection.4.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Closed-loop evaluation architecture and summary results. Telemetry, action history, and modeled battery/thermal state feed an action-conditioned LSTM and gated DQN controller evaluated across matched 20-seed synthetic traces and 25 real CODEF worker-trace windows. Kind checks validate cluster integration mechanics separately.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:workflow}{{1}{4}{Closed-loop evaluation architecture and summary results. Telemetry, action history, and modeled battery/thermal state feed an action-conditioned LSTM and gated DQN controller evaluated across matched 20-seed synthetic traces and 25 real CODEF worker-trace windows. Kind checks validate cluster integration mechanics separately}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Results}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}20-Seed Factorial Attribution and Control Matrix}{4}{subsection.4.1}\protected@file@percent }
+\citation{codefDataset}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Action-Conditioned Post-Action Error (Normal and Stress)}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Sensitivity to Simulator Assumptions and Thermal Gain}{5}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}CODEF Experiment 3 Worker Trace Characterization and Replay}{5}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Kubernetes Cluster Benchmark and Placement Prototype}{5}{subsection.4.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces 20-Seed Normal-Load Factorial Ablation, Action-Conditioned LSTM, and Policy Controls (Identical Exogenous Traces)}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:factorial}{{II}{6}{20-Seed Normal-Load Factorial Ablation, Action-Conditioned LSTM, and Policy Controls (Identical Exogenous Traces)}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces 20-seed factorial ablation and paired causal trajectories under normal load. Left: mean causal 1-step-ahead MAE ($\pm $ SD) and intervention cost across the 7 distinct configurations. Right: paired seed trajectories showing consistent reduction from baseline to \texttt  {LSTM+DQN} and \texttt  {AC-LSTM+DQN} (20/20 paired wins for \texttt  {AC-LSTM+DQN} over baseline).}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:paired}{{2}{6}{20-seed factorial ablation and paired causal trajectories under normal load. Left: mean causal 1-step-ahead MAE ($\pm $ SD) and intervention cost across the 7 distinct configurations. Right: paired seed trajectories showing consistent reduction from baseline to \texttt {LSTM+DQN} and \texttt {AC-LSTM+DQN} (20/20 paired wins for \texttt {AC-LSTM+DQN} over baseline)}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces 10-Seed Migration-Stress Study (Action-Conditioned vs.\ Unconditioned)}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:stress}{{III}{6}{10-Seed Migration-Stress Study (Action-Conditioned vs.\ Unconditioned)}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Strictly causal MAE in normal versus 3-tick post-action windows across normal load (20 seeds) and migration stress (10 seeds). Action conditioning removes the post-action error spike of the unconditioned LSTM.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:actions}{{3}{6}{Strictly causal MAE in normal versus 3-tick post-action windows across normal load (20 seeds) and migration stress (10 seeds). Action conditioning removes the post-action error spike of the unconditioned LSTM}{figure.3}{}}
 \citation{acttime}
-\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Exploratory Reactive Migration-Stress Results (Five Seeds, 200 Ticks Each)}}{6}{table.5}\protected@file@percent }
-\newlabel{tab:stress}{{V}{6}{Exploratory Reactive Migration-Stress Results (Five Seeds, 200 Ticks Each)}{table.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Paired Comparison Under Saved Exogenous Traces and Selected Simulator Assumptions (Ten Seeds per Row)}}{6}{table.6}\protected@file@percent }
-\newlabel{tab:sensitivity}{{VI}{6}{Paired Comparison Under Saved Exogenous Traces and Selected Simulator Assumptions (Ten Seeds per Row)}{table.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}CODEF Worker-Trace Characterization}{6}{subsection.4.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{6}{section.5}\protected@file@percent }
-\citation{k8ssim,kinitos,cosmospan}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Per-seed MAE and RMSE in the reactive simulator. Grey segments pair seed labels. Variants share workload innovations, while observed CPU can diverge through action effects. Diamonds and whiskers show mean and between-seed standard deviation.}}{7}{figure.2}\protected@file@percent }
-\newlabel{fig:paired}{{2}{7}{Per-seed MAE and RMSE in the reactive simulator. Grey segments pair seed labels. Variants share workload innovations, while observed CPU can diverge through action effects. Diamonds and whiskers show mean and between-seed standard deviation}{figure.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces MAE during normal periods and the three ticks after the latest action in the 20-seed replication. Labels give pooled observation counts.}}{7}{figure.3}\protected@file@percent }
-\newlabel{fig:actions}{{3}{7}{MAE during normal periods and the three ticks after the latest action in the 20-seed replication. Labels give pooled observation counts}{figure.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations and Validation Gaps}{7}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces 10-Seed Saved-Trace Sensitivity Matrix Including $2.5\times $ Continuous Thermal Gain (\texttt  {LSTM+DQN} vs.\ Baseline)}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:sensitivity}{{IV}{7}{10-Seed Saved-Trace Sensitivity Matrix Including $2.5\times $ Continuous Thermal Gain (\texttt {LSTM+DQN} vs.\ Baseline)}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces CODEF Experiment\nobreakspace  {}3 Replay (25 Non-Overlapping 200-Tick Windows)}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:codef}{{V}{7}{CODEF Experiment~3 Replay (25 Non-Overlapping 200-Tick Windows)}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Strictly causal MAE ($\pm $ SD) across all 25 contiguous CODEF Experiment\nobreakspace  {}3 windows, split into 11 active bursty windows and 14 low-load windows.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:codef}{{4}{7}{Strictly causal MAE ($\pm $ SD) across all 25 contiguous CODEF Experiment~3 windows, split into 11 active bursty windows and 14 low-load windows}{figure.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Discussion}{7}{section.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Four-Node Kind Matched Benchmark (3 Trials $\times $ 45\,s per Policy; 80\,ms SLO)}}{7}{table.6}\protected@file@percent }
+\newlabel{tab:kind}{{VI}{7}{Four-Node Kind Matched Benchmark (3 Trials $\times $ 45\,s per Policy; 80\,ms SLO)}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Post-adaptation \texttt  {p95} HTTP latency ($\pm $ SD) and 80\,ms SLO violation rates across three matched trials per policy in the four-node Kind v1.37.0 cluster.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:kind}{{5}{7}{Post-adaptation \texttt {p95} HTTP latency ($\pm $ SD) and 80\,ms SLO violation rates across three matched trials per policy in the four-node Kind v1.37.0 cluster}{figure.5}{}}
+\citation{codefDataset}
 \bibstyle{IEEEtran}
 \bibdata{IEEE_REFERENCES}
 \bibcite{kubernetesScheduler}{1}
@@ -96,9 +96,10 @@
 \bibcite{k8ssim}{10}
 \bibcite{kinitos}{11}
 \bibcite{cosmospan}{12}
+\bibcite{acttime}{13}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Limitations and Validation Gaps}{8}{section.6}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{8}{section.7}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{8}{section*.3}\protected@file@percent }
-\bibcite{acttime}{13}
-\bibcite{trimaran}{14}
-\bibcite{codefDataset}{15}
+\bibcite{codefDataset}{14}
+\bibcite{trimaran}{15}
 \gdef \@abspage@last{9}

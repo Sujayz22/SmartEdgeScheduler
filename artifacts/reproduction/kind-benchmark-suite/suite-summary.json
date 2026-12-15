@@ -1,0 +1,1694 @@
+{
+  "trials": 3,
+  "durationSec": 45,
+  "summary": [
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "default",
+      "trials": 3,
+      "fullP50Mean": 179.223,
+      "fullP95Mean": 479.695,
+      "fullP95Sd": 0.354,
+      "postAdaptP50Mean": 180.803,
+      "postAdaptP95Mean": 450.429,
+      "postAdaptP95Sd": 50.119,
+      "postAdaptP99Mean": 564.438,
+      "postAdaptSloViolRateMean": 0.837,
+      "errorRateMean": 0,
+      "resizesTotal": 0,
+      "migrationsTotal": 0
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "static_greedy",
+      "trials": 3,
+      "fullP50Mean": 169.066,
+      "fullP95Mean": 471.114,
+      "fullP95Sd": 7.379,
+      "postAdaptP50Mean": 171.339,
+      "postAdaptP95Mean": 468.394,
+      "postAdaptP95Sd": 16.534,
+      "postAdaptP99Mean": 549.587,
+      "postAdaptSloViolRateMean": 0.767,
+      "errorRateMean": 0,
+      "resizesTotal": 0,
+      "migrationsTotal": 0
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "smartedge",
+      "trials": 3,
+      "fullP50Mean": 66.157,
+      "fullP95Mean": 225.295,
+      "fullP95Sd": 17.415,
+      "postAdaptP50Mean": 57.486,
+      "postAdaptP95Mean": 182.86,
+      "postAdaptP95Sd": 4.946,
+      "postAdaptP99Mean": 235.653,
+      "postAdaptSloViolRateMean": 0.35,
+      "errorRateMean": 0,
+      "resizesTotal": 18,
+      "migrationsTotal": 0
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "default",
+      "trials": 3,
+      "fullP50Mean": 144.572,
+      "fullP95Mean": 146.657,
+      "fullP95Sd": 0.321,
+      "postAdaptP50Mean": 124.796,
+      "postAdaptP95Mean": 146.969,
+      "postAdaptP95Sd": 1.297,
+      "postAdaptP99Mean": 157.652,
+      "postAdaptSloViolRateMean": 0.522,
+      "errorRateMean": 0,
+      "resizesTotal": 0,
+      "migrationsTotal": 0
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "static_greedy",
+      "trials": 3,
+      "fullP50Mean": 64.8,
+      "fullP95Mean": 92.221,
+      "fullP95Sd": 0.441,
+      "postAdaptP50Mean": 64.634,
+      "postAdaptP95Mean": 81.678,
+      "postAdaptP95Sd": 1.731,
+      "postAdaptP99Mean": 106.581,
+      "postAdaptSloViolRateMean": 0.063,
+      "errorRateMean": 0,
+      "resizesTotal": 0,
+      "migrationsTotal": 3
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "smartedge",
+      "trials": 3,
+      "fullP50Mean": 64.889,
+      "fullP95Mean": 119.858,
+      "fullP95Sd": 14.933,
+      "postAdaptP50Mean": 64.67,
+      "postAdaptP95Mean": 84.642,
+      "postAdaptP95Sd": 2.836,
+      "postAdaptP99Mean": 108.68,
+      "postAdaptSloViolRateMean": 0.079,
+      "errorRateMean": 0,
+      "resizesTotal": 0,
+      "migrationsTotal": 3
+    }
+  ],
+  "allResults": [
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "default",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1217,
+        "successfulRequests": 1217,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 177.227,
+        "p95Ms": 479.741,
+        "p99Ms": 579.359,
+        "meanMs": 202.123,
+        "sloTargetMs": 80,
+        "sloViolations": 985,
+        "sloViolationRate": 0.8094
+      },
+      "postAdaptSummary": {
+        "totalRequests": 609,
+        "successfulRequests": 609,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 177.173,
+        "p95Ms": 478.285,
+        "p99Ms": 533.111,
+        "meanMs": 195.255,
+        "sloTargetMs": 80,
+        "sloViolations": 501,
+        "sloViolationRate": 0.8227
+      },
+      "servedByNode": {
+        "smartedge-placement-worker3": 401,
+        "smartedge-placement-worker": 397,
+        "smartedge-placement-worker2": 419
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-7gdmn",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-9zvl8",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-bfrxd",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-7gdmn",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-9zvl8",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-bfrxd",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T10:59:26.001Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "static_greedy",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1304,
+        "successfulRequests": 1304,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 148.481,
+        "p95Ms": 467.129,
+        "p99Ms": 562.451,
+        "meanMs": 187.118,
+        "sloTargetMs": 80,
+        "sloViolations": 961,
+        "sloViolationRate": 0.737
+      },
+      "postAdaptSummary": {
+        "totalRequests": 652,
+        "successfulRequests": 652,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 154.583,
+        "p95Ms": 449.344,
+        "p99Ms": 490.634,
+        "meanMs": 183.728,
+        "sloTargetMs": 80,
+        "sloViolations": 472,
+        "sloViolationRate": 0.7239
+      },
+      "servedByNode": {
+        "smartedge-placement-worker": 402,
+        "smartedge-placement-worker2": 437,
+        "smartedge-placement-worker3": 465
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-2chf4",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-7lbs9",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-tb97l",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-2chf4",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-7lbs9",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-tb97l",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:00:56.683Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "smartedge",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 2523,
+        "successfulRequests": 2523,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 60.291,
+        "p95Ms": 229.366,
+        "p99Ms": 441.164,
+        "meanMs": 86.68,
+        "sloTargetMs": 80,
+        "sloViolations": 954,
+        "sloViolationRate": 0.3781
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1262,
+        "successfulRequests": 1262,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 55.462,
+        "p95Ms": 180.087,
+        "p99Ms": 236.102,
+        "meanMs": 70.76,
+        "sloTargetMs": 80,
+        "sloViolations": 414,
+        "sloViolationRate": 0.3281
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 852,
+        "smartedge-placement-worker3": 839,
+        "smartedge-placement-worker": 832
+      },
+      "resizes": 6,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-78v47",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-d5x8h",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-v4lcc",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-78v47",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-d5x8h",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-v4lcc",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:02:27.831Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "default",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1155,
+        "successfulRequests": 1155,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 180.32,
+        "p95Ms": 479.32,
+        "p99Ms": 579.572,
+        "meanMs": 214.146,
+        "sloTargetMs": 80,
+        "sloViolations": 993,
+        "sloViolationRate": 0.8597
+      },
+      "postAdaptSummary": {
+        "totalRequests": 578,
+        "successfulRequests": 578,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 180.413,
+        "p95Ms": 392.57,
+        "p99Ms": 579.665,
+        "meanMs": 214.736,
+        "sloTargetMs": 80,
+        "sloViolations": 495,
+        "sloViolationRate": 0.8564
+      },
+      "servedByNode": {
+        "smartedge-placement-worker3": 390,
+        "smartedge-placement-worker": 389,
+        "smartedge-placement-worker2": 376
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-4vwvk",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-mt2px",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-pnlxv",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-4vwvk",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-mt2px",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-pnlxv",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:03:55.463Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "static_greedy",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1156,
+        "successfulRequests": 1156,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 179.59,
+        "p95Ms": 479.629,
+        "p99Ms": 579.625,
+        "meanMs": 213.809,
+        "sloTargetMs": 80,
+        "sloViolations": 917,
+        "sloViolationRate": 0.7933
+      },
+      "postAdaptSummary": {
+        "totalRequests": 578,
+        "successfulRequests": 578,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 179.625,
+        "p95Ms": 476.833,
+        "p99Ms": 579.675,
+        "meanMs": 209.503,
+        "sloTargetMs": 80,
+        "sloViolations": 453,
+        "sloViolationRate": 0.7837
+      },
+      "servedByNode": {
+        "smartedge-placement-worker3": 374,
+        "smartedge-placement-worker2": 390,
+        "smartedge-placement-worker": 392
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-t4p4n",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vpjvs",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-wp44x",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-t4p4n",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vpjvs",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-wp44x",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:05:26.258Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "smartedge",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 2547,
+        "successfulRequests": 2547,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 70.763,
+        "p95Ms": 206.205,
+        "p99Ms": 279.941,
+        "meanMs": 85.738,
+        "sloTargetMs": 80,
+        "sloViolations": 1089,
+        "sloViolationRate": 0.4276
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1274,
+        "successfulRequests": 1274,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 63.434,
+        "p95Ms": 179.922,
+        "p99Ms": 218.022,
+        "meanMs": 76.698,
+        "sloTargetMs": 80,
+        "sloViolations": 499,
+        "sloViolationRate": 0.3917
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 802,
+        "smartedge-placement-worker3": 888,
+        "smartedge-placement-worker": 857
+      },
+      "resizes": 6,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-4frsb",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-kmqqx",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vfqdk",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-4frsb",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-kmqqx",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "825m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vfqdk",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "375m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:06:57.348Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "default",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1138,
+        "successfulRequests": 1138,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 180.122,
+        "p95Ms": 480.023,
+        "p99Ms": 579.309,
+        "meanMs": 217.704,
+        "sloTargetMs": 80,
+        "sloViolations": 934,
+        "sloViolationRate": 0.8207
+      },
+      "postAdaptSummary": {
+        "totalRequests": 569,
+        "successfulRequests": 569,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 184.823,
+        "p95Ms": 480.432,
+        "p99Ms": 580.538,
+        "meanMs": 224.125,
+        "sloTargetMs": 80,
+        "sloViolations": 474,
+        "sloViolationRate": 0.833
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 346,
+        "smartedge-placement-worker": 365,
+        "smartedge-placement-worker3": 427
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-gt9dn",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-k9pzz",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-l5csw",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-7898565c9c-gt9dn",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-k9pzz",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-7898565c9c-l5csw",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:08:25.025Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "static_greedy",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 1233,
+        "successfulRequests": 1233,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 179.126,
+        "p95Ms": 466.585,
+        "p99Ms": 532.83,
+        "meanMs": 199.12,
+        "sloTargetMs": 80,
+        "sloViolations": 965,
+        "sloViolationRate": 0.7826
+      },
+      "postAdaptSummary": {
+        "totalRequests": 617,
+        "successfulRequests": 617,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 179.81,
+        "p95Ms": 479.006,
+        "p99Ms": 578.452,
+        "meanMs": 215.072,
+        "sloTargetMs": 80,
+        "sloViolations": 490,
+        "sloViolationRate": 0.7942
+      },
+      "servedByNode": {
+        "smartedge-placement-worker3": 411,
+        "smartedge-placement-worker": 416,
+        "smartedge-placement-worker2": 406
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-9r24b",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-flbkg",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vpg5t",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-9r24b",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-flbkg",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-vpg5t",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:09:57.906Z"
+    },
+    {
+      "scenario": "cpu_burst_resize",
+      "policy": "smartedge",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 22,
+      "concurrency": 6,
+      "fullSummary": {
+        "totalRequests": 2456,
+        "successfulRequests": 2456,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 67.416,
+        "p95Ms": 240.314,
+        "p99Ms": 379.33,
+        "meanMs": 89.609,
+        "sloTargetMs": 80,
+        "sloViolations": 1000,
+        "sloViolationRate": 0.4072
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1228,
+        "successfulRequests": 1228,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 53.561,
+        "p95Ms": 188.57,
+        "p99Ms": 252.836,
+        "meanMs": 73.01,
+        "sloTargetMs": 80,
+        "sloViolations": 407,
+        "sloViolationRate": 0.3314
+      },
+      "servedByNode": {
+        "smartedge-placement-worker": 829,
+        "smartedge-placement-worker2": 811,
+        "smartedge-placement-worker3": 816
+      },
+      "resizes": 6,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-ltg8w",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-qsktp",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-rf6pq",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "150m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-84794b5cf4-ltg8w",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-qsktp",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-84794b5cf4-rf6pq",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "600m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:11:25.653Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "default",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 1413,
+        "successfulRequests": 1413,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 144.576,
+        "p95Ms": 146.388,
+        "p99Ms": 157.326,
+        "meanMs": 107.22,
+        "sloTargetMs": 80,
+        "sloViolations": 735,
+        "sloViolationRate": 0.5202
+      },
+      "postAdaptSummary": {
+        "totalRequests": 707,
+        "successfulRequests": 707,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 144.62,
+        "p95Ms": 146.091,
+        "p99Ms": 154.293,
+        "meanMs": 108.278,
+        "sloTargetMs": 80,
+        "sloViolations": 380,
+        "sloViolationRate": 0.5375
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 693,
+        "smartedge-placement-worker3": 720
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-mqggs",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-rx299",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-mqggs",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-rx299",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:12:57.355Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "static_greedy",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2507,
+        "successfulRequests": 2507,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.754,
+        "p95Ms": 92.056,
+        "p99Ms": 135.283,
+        "meanMs": 51.53,
+        "sloTargetMs": 80,
+        "sloViolations": 213,
+        "sloViolationRate": 0.085
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1254,
+        "successfulRequests": 1254,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.546,
+        "p95Ms": 79.68,
+        "p99Ms": 96.835,
+        "meanMs": 47.541,
+        "sloTargetMs": 80,
+        "sloViolations": 53,
+        "sloViolationRate": 0.0423
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1307,
+        "smartedge-placement-worker3": 24,
+        "smartedge-placement-worker": 1176
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-nsskq",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-swwks",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-nsskq",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-xxm7z",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:14:27.905Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "smartedge",
+      "trial": 1,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2367,
+        "successfulRequests": 2367,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.884,
+        "p95Ms": 109.725,
+        "p99Ms": 146.251,
+        "meanMs": 55.787,
+        "sloTargetMs": 80,
+        "sloViolations": 300,
+        "sloViolationRate": 0.1267
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1184,
+        "successfulRequests": 1184,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.727,
+        "p95Ms": 83.608,
+        "p99Ms": 107.439,
+        "meanMs": 50.276,
+        "sloTargetMs": 80,
+        "sloViolations": 93,
+        "sloViolationRate": 0.0785
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1249,
+        "smartedge-placement-worker3": 95,
+        "smartedge-placement-worker": 1023
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-75qzc",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-mwwvt",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-djhv5",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-mwwvt",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:15:58.157Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "default",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 1420,
+        "successfulRequests": 1420,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 144.554,
+        "p95Ms": 147.012,
+        "p99Ms": 162.602,
+        "meanMs": 106.711,
+        "sloTargetMs": 80,
+        "sloViolations": 736,
+        "sloViolationRate": 0.5183
+      },
+      "postAdaptSummary": {
+        "totalRequests": 710,
+        "successfulRequests": 710,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 144.572,
+        "p95Ms": 148.459,
+        "p99Ms": 162.625,
+        "meanMs": 106.918,
+        "sloTargetMs": 80,
+        "sloViolations": 369,
+        "sloViolationRate": 0.5197
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 702,
+        "smartedge-placement-worker3": 718
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-pwq4n",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-x89g2",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-pwq4n",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-x89g2",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:17:27.849Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "static_greedy",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2443,
+        "successfulRequests": 2443,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.89,
+        "p95Ms": 92.72,
+        "p99Ms": 145.733,
+        "meanMs": 53.433,
+        "sloTargetMs": 80,
+        "sloViolations": 279,
+        "sloViolationRate": 0.1142
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1222,
+        "successfulRequests": 1222,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.716,
+        "p95Ms": 82.651,
+        "p99Ms": 103.273,
+        "meanMs": 49.706,
+        "sloTargetMs": 80,
+        "sloViolations": 94,
+        "sloViolationRate": 0.0769
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1294,
+        "smartedge-placement-worker3": 23,
+        "smartedge-placement-worker": 1126
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-lhjw2",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-xp67w",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-sfwhb",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-xp67w",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:18:57.426Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "smartedge",
+      "trial": 2,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2378,
+        "successfulRequests": 2378,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.861,
+        "p95Ms": 112.842,
+        "p99Ms": 146.237,
+        "meanMs": 55.478,
+        "sloTargetMs": 80,
+        "sloViolations": 300,
+        "sloViolationRate": 0.1262
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1189,
+        "successfulRequests": 1189,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.59,
+        "p95Ms": 82.468,
+        "p99Ms": 108.857,
+        "meanMs": 48.793,
+        "sloTargetMs": 80,
+        "sloViolations": 90,
+        "sloViolationRate": 0.0757
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1239,
+        "smartedge-placement-worker3": 95,
+        "smartedge-placement-worker": 1044
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-sjv7n",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-xkkjj",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-sjv7n",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-tjzq9",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:20:26.627Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "default",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 1419,
+        "successfulRequests": 1419,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 144.586,
+        "p95Ms": 146.571,
+        "p99Ms": 158.15,
+        "meanMs": 106.836,
+        "sloTargetMs": 80,
+        "sloViolations": 733,
+        "sloViolationRate": 0.5166
+      },
+      "postAdaptSummary": {
+        "totalRequests": 710,
+        "successfulRequests": 710,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 85.195,
+        "p95Ms": 146.356,
+        "p99Ms": 156.039,
+        "meanMs": 105.678,
+        "sloTargetMs": 80,
+        "sloViolations": 361,
+        "sloViolationRate": 0.5085
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 701,
+        "smartedge-placement-worker3": 718
+      },
+      "resizes": 0,
+      "migrations": 0,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-tks5g",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-vdf4q",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-55cc749b64-tks5g",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-55cc749b64-vdf4q",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:21:56.411Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "static_greedy",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2480,
+        "successfulRequests": 2480,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.756,
+        "p95Ms": 91.886,
+        "p99Ms": 145.496,
+        "meanMs": 52.351,
+        "sloTargetMs": 80,
+        "sloViolations": 249,
+        "sloViolationRate": 0.1004
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1240,
+        "successfulRequests": 1240,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.64,
+        "p95Ms": 82.704,
+        "p99Ms": 119.636,
+        "meanMs": 49.587,
+        "sloTargetMs": 80,
+        "sloViolations": 88,
+        "sloViolationRate": 0.071
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1260,
+        "smartedge-placement-worker3": 23,
+        "smartedge-placement-worker": 1197
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-2j5bq",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-wncmz",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-r2w4c",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-wncmz",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:23:27.227Z"
+    },
+    {
+      "scenario": "latency_asymmetry_reschedule",
+      "policy": "smartedge",
+      "trial": 3,
+      "durationSec": 45,
+      "workMs": 12,
+      "concurrency": 4,
+      "fullSummary": {
+        "totalRequests": 2332,
+        "successfulRequests": 2332,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.921,
+        "p95Ms": 137.007,
+        "p99Ms": 147.203,
+        "meanMs": 56.919,
+        "sloTargetMs": 80,
+        "sloViolations": 350,
+        "sloViolationRate": 0.1501
+      },
+      "postAdaptSummary": {
+        "totalRequests": 1166,
+        "successfulRequests": 1166,
+        "errorCount": 0,
+        "errorRate": 0,
+        "p50Ms": 64.694,
+        "p95Ms": 87.849,
+        "p99Ms": 109.744,
+        "meanMs": 50.538,
+        "sloTargetMs": 80,
+        "sloViolations": 97,
+        "sloViolationRate": 0.0832
+      },
+      "servedByNode": {
+        "smartedge-placement-worker2": 1234,
+        "smartedge-placement-worker3": 93,
+        "smartedge-placement-worker": 1005
+      },
+      "resizes": 0,
+      "migrations": 1,
+      "beforeNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-cgjc4",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-w4hvh",
+          "node": "smartedge-placement-worker3",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          }
+        }
+      ],
+      "afterNodes": [
+        {
+          "name": "smartedge-http-workload-85c8546b87-cgjc4",
+          "node": "smartedge-placement-worker2",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        },
+        {
+          "name": "smartedge-http-workload-85c8546b87-hjdnd",
+          "node": "smartedge-placement-worker",
+          "limits": {
+            "cpu": "400m",
+            "memory": "128Mi"
+          },
+          "restarts": 0
+        }
+      ],
+      "timestamp": "2026-12-15T11:24:57.276Z"
+    }
+  ]
+}

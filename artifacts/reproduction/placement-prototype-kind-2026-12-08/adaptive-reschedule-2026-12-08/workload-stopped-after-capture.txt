@@ -1,0 +1,7 @@
+Post-capture cleanup on 2026-12-08:
+
+kubectl scale deployment/smartedge-cpu-burner --replicas=0
+kubectl get pods -l app=smartedge-cpu-burner
+No resources found in default namespace.
+
+The test Deployment is retained at replicas: 0 for later reproduction; the three CPU burner Pods have terminated.

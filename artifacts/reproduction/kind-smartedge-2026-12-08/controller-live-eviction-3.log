@@ -1,0 +1,29 @@
+
+============================
+Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+============================
+Orthogonal initializer is being called on a matrix with more than 2000 (4096) elements: Slowness may result.
+[controller] Smart edge scheduler started (seed=1337, maxTicks=1)
+---- Scheduler Tick 1 ----
+[controller] State {
+  avgCPU: 99.93,
+  predicted: 54.99,
+  battery: 99.8,
+  temp: 33.7,
+  action: 2,
+  actionLabel: 'MIGRATE',
+  previousActionLabel: 'NONE',
+  recentInterventionLabel: 'NONE',
+  ticksSinceIntervention: null
+}
+[controller] Scoped target Pods: 3
+[actions] Eviction requested for edge-eval/cpu-load-859fdbfdc-4cb79
+[controller] Action MIGRATE failed for edge-eval/cpu-load-859fdbfdc-lcbqq: HTTP-Code: 429
+Message: Unknown API Status Code!
+Body: "{\"kind\":\"Status\",\"apiVersion\":\"v1\",\"metadata\":{},\"status\":\"Failure\",\"message\":\"Cannot evict pod as it would violate the pod's disruption budget.\",\"reason\":\"TooManyRequests\",\"details\":{\"causes\":[{\"reason\":\"DisruptionBudget\",\"message\":\"The disruption budget cpu-load-pdb needs 2 healthy pods and has 2 currently\"}]},\"code\":429}\n"
+Headers: {"audit-id":"6dc0df05-1e7d-4206-ad0e-7560918c1581","cache-control":"no-cache, private","connection":"close","content-length":"326","content-type":"application/json","date":"Tue, 08 Dec 2026 13:55:25 GMT","x-kubernetes-pf-flowschema-uid":"5d058828-f93b-4ee4-a83e-5c9138324b21","x-kubernetes-pf-prioritylevel-uid":"e7eaa914-3dee-4ea4-8436-92384977410f"}
+[controller] Action MIGRATE failed for edge-eval/cpu-load-859fdbfdc-mq4z4: HTTP-Code: 429
+Message: Unknown API Status Code!
+Body: "{\"kind\":\"Status\",\"apiVersion\":\"v1\",\"metadata\":{},\"status\":\"Failure\",\"message\":\"Cannot evict pod as it would violate the pod's disruption budget.\",\"reason\":\"TooManyRequests\",\"details\":{\"causes\":[{\"reason\":\"DisruptionBudget\",\"message\":\"The disruption budget cpu-load-pdb needs 2 healthy pods and has 2 currently\"}]},\"code\":429}\n"
+Headers: {"audit-id":"616ec8c5-9787-449d-948b-49b588b68582","cache-control":"no-cache, private","connection":"close","content-length":"326","content-type":"application/json","date":"Tue, 08 Dec 2026 13:55:25 GMT","x-kubernetes-pf-flowschema-uid":"5d058828-f93b-4ee4-a83e-5c9138324b21","x-kubernetes-pf-prioritylevel-uid":"e7eaa914-3dee-4ea4-8436-92384977410f"}
+[controller] Scheduler stopped after 1 tick(s)

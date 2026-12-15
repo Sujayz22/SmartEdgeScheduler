@@ -20,8 +20,7 @@ function createClients() {
     }
 
     return {
-        coreApi: kc.makeApiClient(k8s.CoreV1Api),
-        policyApi: kc.makeApiClient(k8s.PolicyV1Api)
+        coreApi: kc.makeApiClient(k8s.CoreV1Api)
     };
 }
 
@@ -33,11 +32,14 @@ async function cordonNode(nodeName) {
         return;
     }
 
-    await clients.coreApi.patchNode(nodeName, { spec: { unschedulable: true } }, undefined, undefined, undefined, undefined, PATCH_HEADERS);
+    await clients.coreApi.patchNode(
+        { name: nodeName, body: { spec: { unschedulable: true } } },
+        PATCH_HEADERS
+    );
 }
 
 async function evictPods(namespace, podName) {
-    if (!clients.policyApi || !ENABLE_CLUSTER_ACTIONS) {
+    if (!clients.coreApi || !ENABLE_CLUSTER_ACTIONS) {
         console.log(`[actions] Eviction not sent for ${namespace}/${podName} (cluster actions disabled)`);
         return;
     }
@@ -48,7 +50,12 @@ async function evictPods(namespace, podName) {
         metadata: { name: podName, namespace }
     };
 
-    await clients.policyApi.createNamespacedPodEviction(namespace, podName, eviction);
+    await clients.coreApi.createNamespacedPodEviction({
+        name: podName,
+        namespace,
+        body: eviction
+    });
+    console.log(`[actions] Eviction requested for ${namespace}/${podName}`);
 }
 
 async function resizePod(podName, namespace) {

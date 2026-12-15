@@ -1,0 +1,6 @@
+NAME                           CPU(cores)   MEMORY(bytes)   
+cpu-load-859fdbfdc-lcbqq       1000m        0Mi             
+cpu-load-859fdbfdc-mq4z4       1000m        0Mi             
+cpu-load-859fdbfdc-xgp6k       1000m        0Mi             
+network-client-79b5dc6-z9ttq   0m           0Mi             
+redis-server-9c695b56d-pl4g2   5m           3Mi             

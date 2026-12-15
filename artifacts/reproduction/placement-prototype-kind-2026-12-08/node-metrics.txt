@@ -1,0 +1,5 @@
+NAME                                CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+smartedge-placement-control-plane   109m         1%       820Mi           10%         
+smartedge-placement-worker          24m          0%       233Mi           3%          
+smartedge-placement-worker2         21m          0%       272Mi           3%          
+smartedge-placement-worker3         20m          0%       223Mi           2%          

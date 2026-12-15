@@ -1,0 +1,347 @@
+{
+  "study": "10-seed migration-stress evaluation of action-conditioned LSTM vs unconditioned main and baseline",
+  "profile": "migration_stress",
+  "seeds": [
+    "50001",
+    "50003",
+    "50007",
+    "50011",
+    "50013",
+    "50017",
+    "50021",
+    "50023",
+    "50027",
+    "50031"
+  ],
+  "variants": [
+    "action_conditioned",
+    "main",
+    "baseline"
+  ],
+  "aggregates": {
+    "action_conditioned": {
+      "n": 10,
+      "meanMae": 11.4079,
+      "sdMae": 0.4162,
+      "meanRmse": 14.7056,
+      "sdRmse": 0.5217,
+      "meanCausalMae": 11.4755,
+      "sdCausalMae": 0.7383,
+      "meanCausalRmse": 14.86,
+      "sdCausalRmse": 0.7565,
+      "meanCausalNormalMae": 11.4597,
+      "meanCausalPostActionMae": 11.504,
+      "totalCausalPostActionCount": 516,
+      "meanNormalMae": 10.7668,
+      "meanPostActionMae": 13.3621,
+      "totalPostActionCount": 516,
+      "meanInterventionCost": 34.8,
+      "sdInterventionCost": 1.4757,
+      "meanDisruptionCost": 52.4,
+      "meanSafetyScore": 92.65,
+      "meanFalseInterventions": 1.9,
+      "meanBatteryCriticalTicks": 6.4,
+      "meanBatteryDepletionTicks": 0,
+      "meanThermalViolationTicks": 0,
+      "minBatteryAcrossRuns": 14.2,
+      "maxTempAcrossRuns": 63.3,
+      "actionTotals": {
+        "IGNORE": 1828,
+        "RESIZE": 84,
+        "MIGRATE": 88
+      }
+    },
+    "main": {
+      "n": 10,
+      "meanMae": 9.8235,
+      "sdMae": 0.4446,
+      "meanRmse": 12.8651,
+      "sdRmse": 0.4987,
+      "meanCausalMae": 12.3343,
+      "sdCausalMae": 0.5514,
+      "meanCausalRmse": 16.1562,
+      "sdCausalRmse": 0.4816,
+      "meanCausalNormalMae": 12.1946,
+      "meanCausalPostActionMae": 12.744,
+      "totalCausalPostActionCount": 510,
+      "meanNormalMae": 9.4103,
+      "meanPostActionMae": 11.0038,
+      "totalPostActionCount": 510,
+      "meanInterventionCost": 34.6,
+      "sdInterventionCost": 1.5055,
+      "meanDisruptionCost": 52.2,
+      "meanSafetyScore": 92.65,
+      "meanFalseInterventions": 1.7,
+      "meanBatteryCriticalTicks": 6.5,
+      "meanBatteryDepletionTicks": 0,
+      "meanThermalViolationTicks": 0,
+      "minBatteryAcrossRuns": 15.5,
+      "maxTempAcrossRuns": 63.3,
+      "actionTotals": {
+        "IGNORE": 1830,
+        "RESIZE": 82,
+        "MIGRATE": 88
+      }
+    },
+    "baseline": {
+      "n": 10,
+      "meanMae": 13.1978,
+      "sdMae": 0.5921,
+      "meanRmse": 16.6232,
+      "sdRmse": 0.6001,
+      "meanCausalMae": 14.6251,
+      "sdCausalMae": 0.6678,
+      "meanCausalRmse": 18.3812,
+      "sdCausalRmse": 0.6267,
+      "meanCausalNormalMae": 14.4921,
+      "meanCausalPostActionMae": 14.7787,
+      "totalCausalPostActionCount": 798,
+      "meanNormalMae": 13.2301,
+      "meanPostActionMae": 13.1021,
+      "totalPostActionCount": 798,
+      "meanInterventionCost": 34.6,
+      "sdInterventionCost": 0.9661,
+      "meanDisruptionCost": 42.6,
+      "meanSafetyScore": 67.6,
+      "meanFalseInterventions": 5.2,
+      "meanBatteryCriticalTicks": 29.8,
+      "meanBatteryDepletionTicks": 0,
+      "meanThermalViolationTicks": 0,
+      "minBatteryAcrossRuns": 12.2,
+      "maxTempAcrossRuns": 60.2,
+      "actionTotals": {
+        "IGNORE": 1734,
+        "RESIZE": 226,
+        "MIGRATE": 40
+      }
+    }
+  },
+  "pairedVsMain": [
+    {
+      "variant": "action_conditioned",
+      "reference": "main",
+      "legacyMaeVsRef": {
+        "n": 10,
+        "meanImprovement": -1.5844,
+        "sdImprovement": 0.4371,
+        "ci95T": [
+          -1.897,
+          -1.2718
+        ],
+        "wins": 0,
+        "losses": 10,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalMaeVsRef": {
+        "n": 10,
+        "meanImprovement": 0.8588,
+        "sdImprovement": 0.3594,
+        "ci95T": [
+          0.6017,
+          1.1159
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalRmseVsRef": {
+        "n": 10,
+        "meanImprovement": 1.2962,
+        "sdImprovement": 0.5602,
+        "ci95T": [
+          0.8955,
+          1.6969
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "interventionCostVsRef": {
+        "n": 10,
+        "meanImprovement": -0.2,
+        "sdImprovement": 0.4216,
+        "ci95T": [
+          -0.5016,
+          0.1016
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 8,
+        "exactTwoSidedSignP": 0.5
+      }
+    },
+    {
+      "variant": "baseline",
+      "reference": "main",
+      "legacyMaeVsRef": {
+        "n": 10,
+        "meanImprovement": -3.3743,
+        "sdImprovement": 0.4122,
+        "ci95T": [
+          -3.6692,
+          -3.0794
+        ],
+        "wins": 0,
+        "losses": 10,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalMaeVsRef": {
+        "n": 10,
+        "meanImprovement": -2.2908,
+        "sdImprovement": 0.4654,
+        "ci95T": [
+          -2.6237,
+          -1.9578
+        ],
+        "wins": 0,
+        "losses": 10,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalRmseVsRef": {
+        "n": 10,
+        "meanImprovement": -2.225,
+        "sdImprovement": 0.4699,
+        "ci95T": [
+          -2.5612,
+          -1.8889
+        ],
+        "wins": 0,
+        "losses": 10,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "interventionCostVsRef": {
+        "n": 10,
+        "meanImprovement": 0,
+        "sdImprovement": 1.633,
+        "ci95T": [
+          -1.1681,
+          1.1681
+        ],
+        "wins": 3,
+        "losses": 4,
+        "ties": 3,
+        "exactTwoSidedSignP": 1
+      }
+    }
+  ],
+  "pairedVsBaseline": [
+    {
+      "variant": "action_conditioned",
+      "reference": "baseline",
+      "legacyMaeVsRef": {
+        "n": 10,
+        "meanImprovement": 1.7899,
+        "sdImprovement": 0.6842,
+        "ci95T": [
+          1.3005,
+          2.2793
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalMaeVsRef": {
+        "n": 10,
+        "meanImprovement": 3.1496,
+        "sdImprovement": 0.5116,
+        "ci95T": [
+          2.7837,
+          3.5155
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalRmseVsRef": {
+        "n": 10,
+        "meanImprovement": 3.5212,
+        "sdImprovement": 0.7934,
+        "ci95T": [
+          2.9537,
+          4.0888
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "interventionCostVsRef": {
+        "n": 10,
+        "meanImprovement": -0.2,
+        "sdImprovement": 1.7512,
+        "ci95T": [
+          -1.4526,
+          1.0526
+        ],
+        "wins": 4,
+        "losses": 3,
+        "ties": 3,
+        "exactTwoSidedSignP": 1
+      }
+    },
+    {
+      "variant": "main",
+      "reference": "baseline",
+      "legacyMaeVsRef": {
+        "n": 10,
+        "meanImprovement": 3.3743,
+        "sdImprovement": 0.4122,
+        "ci95T": [
+          3.0794,
+          3.6692
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalMaeVsRef": {
+        "n": 10,
+        "meanImprovement": 2.2908,
+        "sdImprovement": 0.4654,
+        "ci95T": [
+          1.9578,
+          2.6237
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "causalRmseVsRef": {
+        "n": 10,
+        "meanImprovement": 2.225,
+        "sdImprovement": 0.4699,
+        "ci95T": [
+          1.8889,
+          2.5612
+        ],
+        "wins": 10,
+        "losses": 0,
+        "ties": 0,
+        "exactTwoSidedSignP": 0.001953
+      },
+      "interventionCostVsRef": {
+        "n": 10,
+        "meanImprovement": 0,
+        "sdImprovement": 1.633,
+        "ci95T": [
+          -1.1681,
+          1.1681
+        ],
+        "wins": 4,
+        "losses": 3,
+        "ties": 3,
+        "exactTwoSidedSignP": 1
+      }
+    }
+  ]
+}

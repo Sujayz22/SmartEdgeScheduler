@@ -1,0 +1,1764 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "1433"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: 'Created pod: cpu-load-859fdbfdc-6kt88'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc.18ef4b23e0780699
+    namespace: edge-eval
+    resourceVersion: "1453"
+    uid: 74b90add-29e4-47a0-8dd7-58cc5b688683
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: redis-server-9c695b56d
+    namespace: edge-eval
+    resourceVersion: "1452"
+    uid: 7c31fe8d-ec6c-4984-86aa-406036a877d4
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: 'Created pod: redis-server-9c695b56d-d7xrb'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: redis-server-9c695b56d.18ef4b23e386980f
+    namespace: edge-eval
+    resourceVersion: "1467"
+    uid: afc1b49c-39ae-4f13-9f27-728789f26529
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "1433"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: 'Created pod: cpu-load-859fdbfdc-xstp5'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc.18ef4b23e07480ca
+    namespace: edge-eval
+    resourceVersion: "1449"
+    uid: f841fcaa-d26d-44c0-b6d6-8d543a3ae373
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "1433"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: 'Created pod: cpu-load-859fdbfdc-8ts5s'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc.18ef4b23dfa0a47f
+    namespace: edge-eval
+    resourceVersion: "1438"
+    uid: 07193b82-d398-4a12-9e70-9a748574a28c
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: redis-server-9c695b56d-d7xrb
+    namespace: edge-eval
+    resourceVersion: "1457"
+    uid: 6ddf5ac4-e315-4fb9-be94-fb91438da6c1
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: Successfully assigned edge-eval/redis-server-9c695b56d-d7xrb to smartedge-paper-worker2
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: redis-server-9c695b56d-d7xrb.18ef4b23e4c0d51e
+    namespace: edge-eval
+    resourceVersion: "1473"
+    uid: 6312a253-40f7-46ee-a319-6beff803a870
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-6kt88
+    namespace: edge-eval
+    resourceVersion: "1440"
+    uid: f0de668e-358b-4bcf-af5f-3327994b99de
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-6kt88 to smartedge-paper-worker
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc-6kt88.18ef4b23e148a1c1
+    namespace: edge-eval
+    resourceVersion: "1455"
+    uid: 1fb00a6f-b02b-47bc-859c-718160fb0300
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-xstp5
+    namespace: edge-eval
+    resourceVersion: "1439"
+    uid: b0ffaa5a-6a8f-40cb-9af7-22e7c43b903a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-xstp5 to smartedge-paper-worker2
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc-xstp5.18ef4b23e14a5bba
+    namespace: edge-eval
+    resourceVersion: "1462"
+    uid: b4d19946-f819-4133-b17a-f0e3b011219b
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: network-client-79b5dc6-6cxjp
+    namespace: edge-eval
+    resourceVersion: "1481"
+    uid: c5a4df0c-2609-46ab-824e-4161cb17c8e3
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: Successfully assigned edge-eval/network-client-79b5dc6-6cxjp to smartedge-paper-worker
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: network-client-79b5dc6-6cxjp.18ef4b23e7bfcae5
+    namespace: edge-eval
+    resourceVersion: "1486"
+    uid: 02850940-2617-49dd-9455-76cc73ed70ad
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-8ts5s
+    namespace: edge-eval
+    resourceVersion: "1437"
+    uid: fe51cdc7-f7a2-4771-853e-5de08103a063
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-8ts5s to smartedge-paper-worker3
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-859fdbfdc-8ts5s.18ef4b23e06e0c3f
+    namespace: edge-eval
+    resourceVersion: "1447"
+    uid: 353e22cd-d95a-4ce7-ba03-7e992a5e8bec
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: network-client-79b5dc6
+    namespace: edge-eval
+    resourceVersion: "1479"
+    uid: 2567fa2d-d2c5-414a-a6fa-242bd83dd3e5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:13Z"
+  message: 'Created pod: network-client-79b5dc6-6cxjp'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: network-client-79b5dc6.18ef4b23e6f42e03
+    namespace: edge-eval
+    resourceVersion: "1484"
+    uid: 049aea9a-d40b-4288-90bd-01df108e8ec1
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-8ts5s
+    namespace: edge-eval
+    resourceVersion: "1442"
+    uid: fe51cdc7-f7a2-4771-853e-5de08103a063
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:14Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-8ts5s.18ef4b2404a4910d
+    namespace: edge-eval
+    resourceVersion: "1500"
+    uid: 5d97a3f1-58e7-4306-abae-3411d09f1275
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-8ts5s
+    namespace: edge-eval
+    resourceVersion: "1442"
+    uid: fe51cdc7-f7a2-4771-853e-5de08103a063
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:14Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-8ts5s.18ef4b24080b81b0
+    namespace: edge-eval
+    resourceVersion: "1501"
+    uid: 1b1fbf27-8a35-426d-8ba2-95bb7f9db074
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-8ts5s
+    namespace: edge-eval
+    resourceVersion: "1442"
+    uid: fe51cdc7-f7a2-4771-853e-5de08103a063
+  kind: Event
+  lastTimestamp: "2026-12-08T13:43:14Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-8ts5s.18ef4b2400714f66
+    namespace: edge-eval
+    resourceVersion: "1492"
+    uid: 61a18c79-5e25-44a9-9712-19aea1f91d78
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{redis}
+    kind: Pod
+    name: redis-server-9c695b56d-d7xrb
+    namespace: edge-eval
+    resourceVersion: "1471"
+    uid: 6ddf5ac4-e315-4fb9-be94-fb91438da6c1
+  kind: Event
+  lastTimestamp: "2026-12-08T13:45:16Z"
+  message: 'Error: ErrImageNeverPull'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: redis-server-9c695b56d-d7xrb.18ef4b24138ef35d
+    namespace: edge-eval
+    resourceVersion: "1807"
+    uid: d0d0dcd8-1524-494d-b023-470a8532d06e
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Warning
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-xstp5
+    namespace: edge-eval
+    resourceVersion: "1451"
+    uid: b0ffaa5a-6a8f-40cb-9af7-22e7c43b903a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:45:21Z"
+  message: 'Error: ErrImageNeverPull'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-xstp5.18ef4b2402b8ab75
+    namespace: edge-eval
+    resourceVersion: "1819"
+    uid: ce4e72f2-5b69-4ff7-ac8b-d23678765541
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Warning
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{client}
+    kind: Pod
+    name: network-client-79b5dc6-6cxjp
+    namespace: edge-eval
+    resourceVersion: "1483"
+    uid: c5a4df0c-2609-46ab-824e-4161cb17c8e3
+  kind: Event
+  lastTimestamp: "2026-12-08T13:45:26Z"
+  message: 'Error: ErrImageNeverPull'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: network-client-79b5dc6-6cxjp.18ef4b24180c1218
+    namespace: edge-eval
+    resourceVersion: "1828"
+    uid: 4ee10366-ff2a-4632-8646-ebcfff132ed4
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Warning
+- apiVersion: v1
+  count: 12
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-6kt88
+    namespace: edge-eval
+    resourceVersion: "1448"
+    uid: f0de668e-358b-4bcf-af5f-3327994b99de
+  kind: Event
+  lastTimestamp: "2026-12-08T13:45:28Z"
+  message: 'Error: ErrImageNeverPull'
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-6kt88.18ef4b240371c6bb
+    namespace: edge-eval
+    resourceVersion: "1831"
+    uid: 61708865-c451-45ac-b90c-a582f7421b65
+  reason: Failed
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Warning
+- apiVersion: v1
+  count: 25
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{client}
+    kind: Pod
+    name: network-client-79b5dc6-6cxjp
+    namespace: edge-eval
+    resourceVersion: "1483"
+    uid: c5a4df0c-2609-46ab-824e-4161cb17c8e3
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:17Z"
+  message: Container image "redis:7-alpine" is not present with pull policy of Never
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: network-client-79b5dc6-6cxjp.18ef4b24180ba9a9
+    namespace: edge-eval
+    resourceVersion: "2128"
+    uid: 83b94fa1-1bda-476e-a212-3efa2fafe8f6
+  reason: ErrImageNeverPull
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Warning
+- apiVersion: v1
+  count: 26
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-xstp5
+    namespace: edge-eval
+    resourceVersion: "1451"
+    uid: b0ffaa5a-6a8f-40cb-9af7-22e7c43b903a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:20Z"
+  message: Container image "redis:7-alpine" is not present with pull policy of Never
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-xstp5.18ef4b2402b431b4
+    namespace: edge-eval
+    resourceVersion: "2133"
+    uid: 9290e00c-80a5-444a-a938-b6a30c93d827
+  reason: ErrImageNeverPull
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Warning
+- apiVersion: v1
+  count: 25
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-6kt88
+    namespace: edge-eval
+    resourceVersion: "1448"
+    uid: f0de668e-358b-4bcf-af5f-3327994b99de
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:21Z"
+  message: Container image "redis:7-alpine" is not present with pull policy of Never
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: cpu-load-859fdbfdc-6kt88.18ef4b240371332f
+    namespace: edge-eval
+    resourceVersion: "2136"
+    uid: a29b1f43-f5ae-4b32-858c-cc71f4ea60d6
+  reason: ErrImageNeverPull
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Warning
+- apiVersion: v1
+  count: 26
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:14Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{redis}
+    kind: Pod
+    name: redis-server-9c695b56d-d7xrb
+    namespace: edge-eval
+    resourceVersion: "1471"
+    uid: 6ddf5ac4-e315-4fb9-be94-fb91438da6c1
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:22Z"
+  message: Container image "redis:7-alpine" is not present with pull policy of Never
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:14Z"
+    name: redis-server-9c695b56d-d7xrb.18ef4b24138e9149
+    namespace: edge-eval
+    resourceVersion: "2137"
+    uid: e0e99778-eb15-47ce-8f6f-3544b1da44b6
+  reason: ErrImageNeverPull
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Warning
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:46Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-8ts5s
+    namespace: edge-eval
+    resourceVersion: "1442"
+    uid: fe51cdc7-f7a2-4771-853e-5de08103a063
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:46Z"
+  message: Stopping container cpu-burn
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:46Z"
+    name: cpu-load-859fdbfdc-8ts5s.18ef4b716de736ff
+    namespace: edge-eval
+    resourceVersion: "2189"
+    uid: f2bd95f4-831e-4b41-9971-d451a6f8304f
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:46Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2182"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:46Z"
+  message: 'Deleted pod: cpu-load-859fdbfdc-xstp5'
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:46Z"
+    name: cpu-load-859fdbfdc.18ef4b716dd6cb17
+    namespace: edge-eval
+    resourceVersion: "2188"
+    uid: 1b81b29e-392e-4407-8edc-6c7f3fa8cf04
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:46Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2182"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:46Z"
+  message: 'Deleted pod: cpu-load-859fdbfdc-6kt88'
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:46Z"
+    name: cpu-load-859fdbfdc.18ef4b716dd7de36
+    namespace: edge-eval
+    resourceVersion: "2192"
+    uid: 0aea4a8e-f7a8-40dc-874e-94461c0cd7ec
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:46Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2182"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:46Z"
+  message: 'Deleted pod: cpu-load-859fdbfdc-8ts5s'
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:46Z"
+    name: cpu-load-859fdbfdc.18ef4b716ddc6a80
+    namespace: edge-eval
+    resourceVersion: "2197"
+    uid: e36b906c-99cc-4c07-873f-ff540c1aa310
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:46Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: cpu-load
+    namespace: edge-eval
+    resourceVersion: "2181"
+    uid: bc611663-2e5c-4885-9a29-0f15b87cd9db
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:46Z"
+  message: Scaled down replica set cpu-load-859fdbfdc from 3 to 0
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:46Z"
+    name: cpu-load.18ef4b716d343c2f
+    namespace: edge-eval
+    resourceVersion: "2183"
+    uid: ae518392-ae8d-400b-989e-226d80f67674
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:47Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: network-client-79b5dc6
+    namespace: edge-eval
+    resourceVersion: "2218"
+    uid: 2567fa2d-d2c5-414a-a6fa-242bd83dd3e5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:47Z"
+  message: 'Deleted pod: network-client-79b5dc6-6cxjp'
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:47Z"
+    name: network-client-79b5dc6.18ef4b717f938dad
+    namespace: edge-eval
+    resourceVersion: "2224"
+    uid: ace56f1c-3e4c-4b63-812a-d7c6d3fdd46a
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:47Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: redis-server
+    namespace: edge-eval
+    resourceVersion: "2201"
+    uid: 1e5f481c-7772-46be-a6cd-ace867cf1a81
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:47Z"
+  message: Scaled down replica set redis-server-9c695b56d from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:47Z"
+    name: redis-server.18ef4b7175f82cc7
+    namespace: edge-eval
+    resourceVersion: "2204"
+    uid: 752fd307-a734-4c32-8875-ec535c2e7703
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:47Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: redis-server-9c695b56d
+    namespace: edge-eval
+    resourceVersion: "2202"
+    uid: 7c31fe8d-ec6c-4984-86aa-406036a877d4
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:47Z"
+  message: 'Deleted pod: redis-server-9c695b56d-d7xrb'
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:47Z"
+    name: redis-server-9c695b56d.18ef4b71772f66b7
+    namespace: edge-eval
+    resourceVersion: "2206"
+    uid: 9f55acb1-d352-4a6b-9a04-b738fc0d0ef3
+  reason: SuccessfulDelete
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:48:47Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: network-client
+    namespace: edge-eval
+    resourceVersion: "2217"
+    uid: 67ded035-f026-46f6-9b47-1091959276ae
+  kind: Event
+  lastTimestamp: "2026-12-08T13:48:47Z"
+  message: Scaled down replica set network-client-79b5dc6 from 1 to 0
+  metadata:
+    creationTimestamp: "2026-12-08T13:48:47Z"
+    name: network-client.18ef4b717ee2ffbe
+    namespace: edge-eval
+    resourceVersion: "2219"
+    uid: 86a5c397-a76b-4e8c-af76-2386460f6d2c
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 3
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: policy/v1
+    kind: PodDisruptionBudget
+    name: cpu-load-pdb
+    namespace: edge-eval
+    resourceVersion: "1434"
+    uid: 39559fc5-a759-4708-9fb8-25fc41533df8
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:17Z"
+  message: No matching pods found
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load-pdb.18ef4b23df768797
+    namespace: edge-eval
+    resourceVersion: "2308"
+    uid: c2113a16-adcc-4354-9719-73fb1cac074d
+  reason: NoPods
+  reportingComponent: controllermanager
+  reportingInstance: ""
+  source:
+    component: controllermanager
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: cpu-load
+    namespace: edge-eval
+    resourceVersion: "1432"
+    uid: bc611663-2e5c-4885-9a29-0f15b87cd9db
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: Scaled up replica set cpu-load-859fdbfdc from 0 to 3
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: cpu-load.18ef4b23dee19d18
+    namespace: edge-eval
+    resourceVersion: "2336"
+    uid: ff089aa1-0e02-45bf-a59d-61f7475faf10
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: redis-server
+    namespace: edge-eval
+    resourceVersion: "1445"
+    uid: 1e5f481c-7772-46be-a6cd-ace867cf1a81
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: Scaled up replica set redis-server-9c695b56d from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: redis-server.18ef4b23e18ce8cf
+    namespace: edge-eval
+    resourceVersion: "2362"
+    uid: 5ec44db6-0236-4951-ac28-55bbc4d75542
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-4cb79
+    namespace: edge-eval
+    resourceVersion: "2342"
+    uid: b0e13ff7-f18e-42b2-b504-fb97f6329751
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-4cb79 to smartedge-paper-worker
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc-4cb79.18ef4b7b7217d99b
+    namespace: edge-eval
+    resourceVersion: "2355"
+    uid: d4e17550-a7b2-4137-bfb4-9781238abcd3
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-lcbqq
+    namespace: edge-eval
+    resourceVersion: "2337"
+    uid: 479ee8b1-6afb-4ddb-be22-481b84fbbfc6
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-lcbqq to smartedge-paper-worker3
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc-lcbqq.18ef4b7b70e78114
+    namespace: edge-eval
+    resourceVersion: "2344"
+    uid: 89bc1c3f-95d1-4daf-91e0-72649298ef01
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2333"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: 'Created pod: cpu-load-859fdbfdc-lcbqq'
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc.18ef4b7b70147248
+    namespace: edge-eval
+    resourceVersion: "2339"
+    uid: 63d4b286-8b59-44c0-a48c-35c2335c523a
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2333"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: 'Created pod: cpu-load-859fdbfdc-mq4z4'
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc.18ef4b7b70f6abdf
+    namespace: edge-eval
+    resourceVersion: "2346"
+    uid: dc8904c4-b347-4200-a527-07464b585af4
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2333"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: 'Created pod: cpu-load-859fdbfdc-4cb79'
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc.18ef4b7b70fd4f73
+    namespace: edge-eval
+    resourceVersion: "2350"
+    uid: fb920182-16c6-4869-a222-1a3634f68993
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:29Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-mq4z4
+    namespace: edge-eval
+    resourceVersion: "2341"
+    uid: 31ffc636-ac75-456a-8f6f-2aa3c3b83edd
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:29Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-mq4z4 to smartedge-paper-worker2
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:29Z"
+    name: cpu-load-859fdbfdc-mq4z4.18ef4b7b72174f0c
+    namespace: edge-eval
+    resourceVersion: "2354"
+    uid: afc4eccd-a837-4587-a3ef-1becb033e6e0
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-4cb79
+    namespace: edge-eval
+    resourceVersion: "2348"
+    uid: b0e13ff7-f18e-42b2-b504-fb97f6329751
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-4cb79.18ef4b7ba23a0da6
+    namespace: edge-eval
+    resourceVersion: "2399"
+    uid: 82371ea7-155b-427d-8426-16cf6ac41d24
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{redis}
+    kind: Pod
+    name: redis-server-9c695b56d-pl4g2
+    namespace: edge-eval
+    resourceVersion: "2365"
+    uid: dec53e88-0b36-4a92-a55b-9c05779c0ff0
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: redis-server-9c695b56d-pl4g2.18ef4b7bae2dbc3a
+    namespace: edge-eval
+    resourceVersion: "2411"
+    uid: 1931193b-3f15-472b-a065-fb3c821c8f45
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-lcbqq
+    namespace: edge-eval
+    resourceVersion: "2343"
+    uid: 479ee8b1-6afb-4ddb-be22-481b84fbbfc6
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-lcbqq.18ef4b7b9d581cb0
+    namespace: edge-eval
+    resourceVersion: "2393"
+    uid: ab3d73b5-2501-4087-afb6-b4af6663d2b9
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-lcbqq
+    namespace: edge-eval
+    resourceVersion: "2343"
+    uid: 479ee8b1-6afb-4ddb-be22-481b84fbbfc6
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-lcbqq.18ef4b7b97d82f99
+    namespace: edge-eval
+    resourceVersion: "2391"
+    uid: 8bb299bd-3e65-424d-bbcf-1a9aa7c3c18d
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-lcbqq
+    namespace: edge-eval
+    resourceVersion: "2343"
+    uid: 479ee8b1-6afb-4ddb-be22-481b84fbbfc6
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-lcbqq.18ef4b7b914c60f7
+    namespace: edge-eval
+    resourceVersion: "2385"
+    uid: 9ea54b33-6f81-454d-9248-e42df9f92ba1
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker3
+  source:
+    component: kubelet
+    host: smartedge-paper-worker3
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: network-client-79b5dc6-z9ttq
+    namespace: edge-eval
+    resourceVersion: "2375"
+    uid: 9339b86f-9079-4e74-b3d4-f4264c597a4d
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Successfully assigned edge-eval/network-client-79b5dc6-z9ttq to smartedge-paper-worker
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: network-client-79b5dc6-z9ttq.18ef4b7b800b12ba
+    namespace: edge-eval
+    resourceVersion: "2381"
+    uid: 4b5e094b-6ee4-45c8-925a-4cd40b6ca936
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: redis-server-9c695b56d
+    namespace: edge-eval
+    resourceVersion: "2360"
+    uid: 7c31fe8d-ec6c-4984-86aa-406036a877d4
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: 'Created pod: redis-server-9c695b56d-pl4g2'
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: redis-server-9c695b56d.18ef4b7b77793188
+    namespace: edge-eval
+    resourceVersion: "2364"
+    uid: 8c57762c-b310-4ecf-a4fb-b93861e119f2
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-4cb79
+    namespace: edge-eval
+    resourceVersion: "2348"
+    uid: b0e13ff7-f18e-42b2-b504-fb97f6329751
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-4cb79.18ef4b7b95539a6e
+    namespace: edge-eval
+    resourceVersion: "2387"
+    uid: 7ef4b881-39cb-4896-9236-a65b5b45bdf4
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{redis}
+    kind: Pod
+    name: redis-server-9c695b56d-pl4g2
+    namespace: edge-eval
+    resourceVersion: "2365"
+    uid: dec53e88-0b36-4a92-a55b-9c05779c0ff0
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: redis-server-9c695b56d-pl4g2.18ef4b7bab3cc7f0
+    namespace: edge-eval
+    resourceVersion: "2409"
+    uid: 98188627-fe50-45fb-9f35-218b4c956a20
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-mq4z4
+    namespace: edge-eval
+    resourceVersion: "2347"
+    uid: 31ffc636-ac75-456a-8f6f-2aa3c3b83edd
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-mq4z4.18ef4b7b95bd63b2
+    namespace: edge-eval
+    resourceVersion: "2389"
+    uid: 435846f7-6512-4c81-b709-70ef927c592b
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-mq4z4
+    namespace: edge-eval
+    resourceVersion: "2347"
+    uid: 31ffc636-ac75-456a-8f6f-2aa3c3b83edd
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-mq4z4.18ef4b7b9e0d9ff9
+    namespace: edge-eval
+    resourceVersion: "2394"
+    uid: 694ed22f-4c08-4523-ba01-1f260c8ff204
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: network-client-79b5dc6
+    namespace: edge-eval
+    resourceVersion: "2373"
+    uid: 2567fa2d-d2c5-414a-a6fa-242bd83dd3e5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: 'Created pod: network-client-79b5dc6-z9ttq'
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: network-client-79b5dc6.18ef4b7b7f48f098
+    namespace: edge-eval
+    resourceVersion: "2378"
+    uid: 3313fb05-44f8-4933-8eb8-04f2700327c2
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 2
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:43:13Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: network-client
+    namespace: edge-eval
+    resourceVersion: "1475"
+    uid: 67ded035-f026-46f6-9b47-1091959276ae
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Scaled up replica set network-client-79b5dc6 from 0 to 1
+  metadata:
+    creationTimestamp: "2026-12-08T13:43:13Z"
+    name: network-client.18ef4b23e687169c
+    namespace: edge-eval
+    resourceVersion: "2376"
+    uid: d922fb22-0751-47e6-8394-a4de1e6d127b
+  reason: ScalingReplicaSet
+  reportingComponent: deployment-controller
+  reportingInstance: ""
+  source:
+    component: deployment-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-mq4z4
+    namespace: edge-eval
+    resourceVersion: "2347"
+    uid: 31ffc636-ac75-456a-8f6f-2aa3c3b83edd
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-mq4z4.18ef4b7ba27f0a4a
+    namespace: edge-eval
+    resourceVersion: "2400"
+    uid: 348ec5c2-5c01-4091-a600-ce57a57aabe8
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: redis-server-9c695b56d-pl4g2
+    namespace: edge-eval
+    resourceVersion: "2361"
+    uid: dec53e88-0b36-4a92-a55b-9c05779c0ff0
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Successfully assigned edge-eval/redis-server-9c695b56d-pl4g2 to smartedge-paper-worker2
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: redis-server-9c695b56d-pl4g2.18ef4b7b781b5edd
+    namespace: edge-eval
+    resourceVersion: "2368"
+    uid: b7a43a0b-0379-4ce0-9628-4eef6443df58
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:30Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-4cb79
+    namespace: edge-eval
+    resourceVersion: "2348"
+    uid: b0e13ff7-f18e-42b2-b504-fb97f6329751
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:30Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:30Z"
+    name: cpu-load-859fdbfdc-4cb79.18ef4b7b9c627e27
+    namespace: edge-eval
+    resourceVersion: "2392"
+    uid: 5a1083e0-e614-4532-8f7a-e80975056b0c
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:31Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{client}
+    kind: Pod
+    name: network-client-79b5dc6-z9ttq
+    namespace: edge-eval
+    resourceVersion: "2379"
+    uid: 9339b86f-9079-4e74-b3d4-f4264c597a4d
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:31Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:31Z"
+    name: network-client-79b5dc6-z9ttq.18ef4b7bcb7cfc06
+    namespace: edge-eval
+    resourceVersion: "2423"
+    uid: c5167f04-dd01-49e7-b109-3ec4ba69d974
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:31Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{redis}
+    kind: Pod
+    name: redis-server-9c695b56d-pl4g2
+    namespace: edge-eval
+    resourceVersion: "2365"
+    uid: dec53e88-0b36-4a92-a55b-9c05779c0ff0
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:31Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:31Z"
+    name: redis-server-9c695b56d-pl4g2.18ef4b7bbdaa0c78
+    namespace: edge-eval
+    resourceVersion: "2415"
+    uid: fb06a585-9f12-4f4b-9c97-1fa16725bf28
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker2
+  source:
+    component: kubelet
+    host: smartedge-paper-worker2
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:31Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{client}
+    kind: Pod
+    name: network-client-79b5dc6-z9ttq
+    namespace: edge-eval
+    resourceVersion: "2379"
+    uid: 9339b86f-9079-4e74-b3d4-f4264c597a4d
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:31Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:31Z"
+    name: network-client-79b5dc6-z9ttq.18ef4b7bbd1d70bd
+    namespace: edge-eval
+    resourceVersion: "2414"
+    uid: 92e8e544-f32b-4e77-bb17-a78cce7c5c75
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:49:31Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{client}
+    kind: Pod
+    name: network-client-79b5dc6-z9ttq
+    namespace: edge-eval
+    resourceVersion: "2379"
+    uid: 9339b86f-9079-4e74-b3d4-f4264c597a4d
+  kind: Event
+  lastTimestamp: "2026-12-08T13:49:31Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:49:31Z"
+    name: network-client-79b5dc6-z9ttq.18ef4b7bb9afbac8
+    namespace: edge-eval
+    resourceVersion: "2412"
+    uid: 042f98c6-f5bc-48de-a094-46d00de17acd
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:25Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-4cb79
+    namespace: edge-eval
+    resourceVersion: "2348"
+    uid: b0e13ff7-f18e-42b2-b504-fb97f6329751
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:25Z"
+  message: Stopping container cpu-burn
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:25Z"
+    name: cpu-load-859fdbfdc-4cb79.18ef4bce57267e8a
+    namespace: edge-eval
+    resourceVersion: "3040"
+    uid: 150ed261-ba7c-4d14-a89a-432d4391ba2d
+  reason: Killing
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:25Z"
+  involvedObject:
+    apiVersion: apps/v1
+    kind: ReplicaSet
+    name: cpu-load-859fdbfdc
+    namespace: edge-eval
+    resourceVersion: "2406"
+    uid: 4308a855-e68b-4af1-8bf4-2410889e69d5
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:25Z"
+  message: 'Created pod: cpu-load-859fdbfdc-xgp6k'
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:25Z"
+    name: cpu-load-859fdbfdc.18ef4bce58012575
+    namespace: edge-eval
+    resourceVersion: "3043"
+    uid: c7df9ae5-160d-4ccd-8e37-c3e2966d0f66
+  reason: SuccessfulCreate
+  reportingComponent: replicaset-controller
+  reportingInstance: ""
+  source:
+    component: replicaset-controller
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:25Z"
+  involvedObject:
+    apiVersion: v1
+    kind: Pod
+    name: cpu-load-859fdbfdc-xgp6k
+    namespace: edge-eval
+    resourceVersion: "3039"
+    uid: 08f6cc2b-855b-4590-9ebc-bfc82665d57a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:25Z"
+  message: Successfully assigned edge-eval/cpu-load-859fdbfdc-xgp6k to smartedge-paper-worker
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:25Z"
+    name: cpu-load-859fdbfdc-xgp6k.18ef4bce58e4be58
+    namespace: edge-eval
+    resourceVersion: "3047"
+    uid: fd13dd72-13e0-4247-8f1e-9a0d51a54158
+  reason: Scheduled
+  reportingComponent: default-scheduler
+  reportingInstance: ""
+  source:
+    component: default-scheduler
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:26Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-xgp6k
+    namespace: edge-eval
+    resourceVersion: "3042"
+    uid: 08f6cc2b-855b-4590-9ebc-bfc82665d57a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:26Z"
+  message: Container started
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:26Z"
+    name: cpu-load-859fdbfdc-xgp6k.18ef4bce8ac749fa
+    namespace: edge-eval
+    resourceVersion: "3056"
+    uid: 96f5134b-3cb6-4bfa-9f14-332560862cfd
+  reason: Started
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:26Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-xgp6k
+    namespace: edge-eval
+    resourceVersion: "3042"
+    uid: 08f6cc2b-855b-4590-9ebc-bfc82665d57a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:26Z"
+  message: Container image "redis:7-alpine" already present on machine and can be
+    accessed by the pod
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:26Z"
+    name: cpu-load-859fdbfdc-xgp6k.18ef4bce7f70c7a4
+    namespace: edge-eval
+    resourceVersion: "3053"
+    uid: 74d7e144-0c23-4b07-bc36-b902531c8d5c
+  reason: Pulled
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+- apiVersion: v1
+  count: 1
+  eventTime: null
+  firstTimestamp: "2026-12-08T13:55:26Z"
+  involvedObject:
+    apiVersion: v1
+    fieldPath: spec.containers{cpu-burn}
+    kind: Pod
+    name: cpu-load-859fdbfdc-xgp6k
+    namespace: edge-eval
+    resourceVersion: "3042"
+    uid: 08f6cc2b-855b-4590-9ebc-bfc82665d57a
+  kind: Event
+  lastTimestamp: "2026-12-08T13:55:26Z"
+  message: Container created
+  metadata:
+    creationTimestamp: "2026-12-08T13:55:26Z"
+    name: cpu-load-859fdbfdc-xgp6k.18ef4bce82c4d496
+    namespace: edge-eval
+    resourceVersion: "3055"
+    uid: 97f6d3e5-4070-44e1-b64d-b03a58cc3031
+  reason: Created
+  reportingComponent: kubelet
+  reportingInstance: smartedge-paper-worker
+  source:
+    component: kubelet
+    host: smartedge-paper-worker
+  type: Normal
+kind: List
+metadata:
+  resourceVersion: ""

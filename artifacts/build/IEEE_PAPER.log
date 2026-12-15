@@ -471,13 +471,12 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 
+LaTeX Font Warning: Font shape `TU/pcr/bx/n' undefined
+(Font)              using `TU/pcr/m/n' instead on input line 39.
+
+
 LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
 (Font)              using `TU/ptm/bx/n' instead on input line 42.
-
-
-Underfull \hbox (badness 1533) in paragraph at lines 42--44
-\TU/ptm/bx/it/9 workload prediction, reinforcement learning, safe control,
- []
 
 
 LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
@@ -487,104 +486,330 @@ LaTeX Font Warning: Font shape `TU/ptm/m/sc' undefined
 
 
 ]
-Underfull \hbox (badness 3965) in paragraph at lines 58--59
-[]\TU/ptm/m/sc/10 Most prior art appears in learning-based edge-
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 55.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 56.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 57.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 58.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 59.
+
+
+Underfull \hbox (badness 2903) in paragraph at lines 65--66
+\TU/ptm/m/sc/10 degradation, and modeled battery/thermal tradeoffs
  []
 
 
-Underfull \hbox (badness 6493) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Kubernetes plugins and load-
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+[]|\TU/pcr/m/n/8 Controller-selected PlacementIn-
  []
 
 
-Underfull \hbox (badness 2564) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 No native scheduler plugin or
+Underfull \hbox (badness 2460) in paragraph at lines 83--83
+\TU/pcr/m/n/8 tent CRD enforced via HTTP
  []
 
 
-Underfull \hbox (badness 7081) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Policy-driven eviction, eviction
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+[]|\TU/pcr/m/n/8 Single-ReplicaSet workload;
  []
 
 
-Underfull \hbox (badness 6063) in paragraph at lines 79--79
-\TU/ptm/m/sc/8 and Kubernetes-tested systems
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+[]|\TU/pcr/m/n/8 Action effects, battery, and
  []
 
 
-Underfull \hbox (badness 4967) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 LSTM predictor and compact
+Underfull \hbox (badness 10000) in paragraph at lines 83--83
+\TU/pcr/m/n/8 temperature remain simulator-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 K8sSim compares simulated
+Underfull \hbox (badness 5637) in paragraph at lines 83--83
+\TU/pcr/m/n/8 3-tick post-action stratification,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-\TU/ptm/m/sc/8 scheduling with real-cluster
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Saved exogenous traces and
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-\TU/ptm/m/sc/8 selected assumption-sensitivity
- []
-
-
-Underfull \hbox (badness 1668) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Kinitos and CosmoSpan report
- []
-
-
-Underfull \hbox (badness 1789) in paragraph at lines 79--79
-\TU/ptm/m/sc/8 scheduling and rescheduling on
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Simulated resize/migration
- []
-
-
-Underfull \hbox (badness 2035) in paragraph at lines 79--79
-[]|\TU/ptm/m/sc/8 Synthetic battery/thermal state
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
-[]\TU/ptm/m/sc/10 The action set $\OMS/cmsy/m/n/10 A \OT1/cmr/m/n/10 =
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 86--87
-\OMS/cmsy/m/n/10 f\OML/cmm/m/it/10 IGNORE; RESIZE; MIGRATE\OMS/cmsy/m/n/10 g$\T
-U/ptm/m/sc/10 . The primary
- []
-
-File: figures//manuscript-graphical-abstract.png Graphic file (type bmp)
-<figures//manuscript-graphical-abstract.png>
-[2]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3]
-[4]
+ [2]
+File: figures//manuscript-graphical-abstract.png Graphic file (type bmp)
+<figures//manuscript-graphical-abstract.png>
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 123.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+[]\TU/ptm/m/sc/10 20-seed factorial and control matrix: Seeds
+ []
+
+
+Underfull \hbox (badness 3646) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 50001–50069 (200 ticks, zero inter-tick sleep)
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 replaying identical pre-generated normal-
+ []
+
+
+Underfull \hbox (badness 6510) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 load exogenous traces across eight variants:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 AC-LSTM+DQN, LSTM+DQN (main),
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 LSTM+Heuristic (predictor_only), MA+DQN,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 123--124
+\TU/ptm/m/sc/10 MA+Heuristic (baseline), threshold HPA-like,
+ []
+
+
+Underfull \hbox (badness 2351) in paragraph at lines 123--124
+\OML/cmm/m/it/10 ^^O$\TU/ptm/m/sc/10 -exploration, and LSTM replay sampling use
+
+ []
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 124.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 125.
+
+
+Underfull \hbox (badness 4492) in paragraph at lines 125--126
+[]\TU/ptm/m/sc/10 Assumption and thermal-gain sensitivity: Ten
+ []
+
+[3]
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 126.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 126--127
+[]\TU/ptm/m/sc/10 25-window CODEF external trace replay:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 126--127
+\TU/ptm/m/sc/10 Timestamp-aligned CPU/RAM exports from
+ []
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 129.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 137.
+
+
+Underfull \hbox (badness 2547) in paragraph at lines 137--138
+\TU/ptm/m/sc/10 load factorial study on identical exogenous traces.
+ []
+
+
+Underfull \hbox (badness 3635) in paragraph at lines 137--138
+\TU/ptm/m/sc/10 average/heuristic baseline (8.9930$\OMS/cmsy/m/n/10 ^^F$\TU/ptm
+/m/sc/10 0.6070) in 20/20
+ []
+
+
+Underfull \hbox (badness 1565) in paragraph at lines 139--140
+[]\TU/ptm/m/sc/10 The $\OT1/cmr/m/n/10 2 \OMS/cmsy/m/n/10 ^^B \OT1/cmr/m/n/10 2
+$ \TU/ptm/m/sc/10 decomposition clarifies why the com-
+ []
+
+
+Underfull \hbox (badness 1968) in paragraph at lines 139--140
+\TU/ptm/m/sc/10 bined package works. Replacing only the predictor
+ []
+
+
+Underfull \hbox (badness 6575) in paragraph at lines 141--142
+[]\TU/ptm/m/sc/10 Against post-hoc controls across all 20 seeds,
+ []
+
+
+Underfull \hbox (badness 2478) in paragraph at lines 141--142
+\TU/ptm/m/sc/10 AC-LSTM+DQN and main outperform HPA-like /
+ []
+
+
+Underfull \vbox (badness 1264) has occurred while \output is active []
+
+ [4]
+Underfull \hbox (badness 10000) in alignment at lines 161--161
+[][][][][][][][][] 
+ []
+
 File: figures//manuscript-paired-metrics.png Graphic file (type bmp)
 <figures//manuscript-paired-metrics.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 174--175
+[]\TU/ptm/m/sc/10 Under normal load (Table []II[]), unconditioned
+ []
+
+
+Underfull \hbox (badness 2293) in paragraph at lines 174--175
+\TU/ptm/m/sc/10 Conditioning the LSTM on executed actions (AC-
+ []
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 176.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 176.
+
 File: figures//manuscript-action-windows.png Graphic file (type bmp)
 <figures//manuscript-action-windows.png>
- [5]
-Underfull \vbox (badness 7221) has occurred while \output is active []
 
- [6]
-Underfull \vbox (badness 2865) has occurred while \output is active []
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 208.
 
- [7]
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 208.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 208.
+
+
+LaTeX Font Warning: Font shape `TU/pcr/m/sc' undefined
+(Font)              using `TU/pcr/m/n' instead on input line 212.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 238.
+
+
+Underfull \hbox (badness 2529) in paragraph at lines 238--239
+[]\TU/ptm/m/sc/10 Across all 25 windows (Table []V[], Fig. []4[]), AC-
+ []
+
+File: figures//manuscript-codef-replay.png Graphic file (type bmp)
+<figures//manuscript-codef-replay.png>
+
+Underfull \hbox (badness 10000) in paragraph at lines 267--268
+[]\TU/ptm/m/sc/10 We evaluated the full Kubernetes integration
+ []
+
+
+Underfull \hbox (badness 1701) in paragraph at lines 267--268
+\TU/ptm/m/sc/10 (placement-prototype/) on a four-node Kind cluster
+ []
+
+
+Underfull \hbox (badness 2181) in paragraph at lines 267--268
+\TU/ptm/m/sc/10 concurrent HTTP requests through the Kubernetes
+ []
+
+
+Underfull \hbox (badness 2189) in paragraph at lines 267--268
+\TU/ptm/m/sc/10 ClusterIP Service with per-request connection close
+ []
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 271.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 271.
+
+
+Underfull \hbox (badness 2818) in paragraph at lines 271--272
+[]\TU/pcr/bx/n/10 CPU burst (cpu_burst_resize): Three replicas
+ []
+
+[5]
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 272.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 272.
+
+
+Underfull \hbox (badness 2134) in paragraph at lines 272--273
+[]\TU/pcr/bx/n/10 Network asymmetry (latency_asymmetry): Two
+ []
+
+[6]
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 289.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 289.
+
+File: figures//manuscript-kind-benchmark.png Graphic file (type bmp)
+<figures//manuscript-kind-benchmark.png>
+[7]
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 315.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 316.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 317.
+
+
+LaTeX Font Warning: Font shape `TU/ptm/b/n' undefined
+(Font)              using `TU/ptm/bx/n' instead on input line 318.
+
+
+Underfull \hbox (badness 3884) in paragraph at lines 328--329
+\TU/pcr/bx/n/10 ure scripts, and the isolated placement-prototype/
+ []
+
+
+Underfull \hbox (badness 3514) in paragraph at lines 328--329
+\TU/pcr/bx/n/10 suite are available at []$[][][][][] [] [] [] [][][][][][] [] [
+][][] [] [][][][][][][][] []
+ []
+
+
+Underfull \hbox (badness 2142) in paragraph at lines 328--329
+[][][][][][][][][][][][][][][][][][]$[]\TU/pcr/bx/n/10 . Raw CODEF source data 
+are
+ []
+
 (IEEE_PAPER.bbl
 Underfull \hbox (badness 10000) in paragraph at lines 32--35
 []$[][][][][] [] [] [] [][][][][][][][][][] [] [][] [] [][][][] [] [][][][][][]
@@ -610,6 +835,6 @@ Before submitting the final camera ready copy, remember to:
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `IEEE_PAPER.out' has not changed.
-(rerunfilecheck)             Checksum: D6AD43581020F98F3E19EEAFB017BDDF;3106.
+(rerunfilecheck)             Checksum: 85CC3D555F931F0F5F29318A4E639A6C;3599.
  )
-Output written on IEEE_PAPER.xdv (9 pages, 394200 bytes).
+Output written on IEEE_PAPER.xdv (9 pages, 380436 bytes).

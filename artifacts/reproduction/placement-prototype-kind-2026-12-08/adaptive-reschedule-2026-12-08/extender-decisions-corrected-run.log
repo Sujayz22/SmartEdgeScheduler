@@ -1,0 +1,8 @@
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-v7mbz: no placement intent
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-mpw7z: no placement intent
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-nvztg: no placement intent
+[placement-extender] filter default/smartedge-cpu-burner-bcfb8c6dc-ns6lk source=owner-intent target=smartedge-placement-worker candidates=smartedge-placement-worker3,smartedge-placement-worker,smartedge-placement-worker2 kept=smartedge-placement-worker
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-l465s: no placement intent
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-pxvsv: no placement intent
+[placement-extender] pass-through default/smartedge-cpu-burner-bcfb8c6dc-4kw84: no placement intent
+[placement-extender] filter default/smartedge-cpu-burner-bcfb8c6dc-2wg9k source=owner-intent target=smartedge-placement-worker candidates=smartedge-placement-worker3,smartedge-placement-worker,smartedge-placement-worker2 kept=smartedge-placement-worker

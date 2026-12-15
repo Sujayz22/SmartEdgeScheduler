@@ -13,12 +13,14 @@ const DEFAULT_NODE_NAME = process.env.DEFAULT_NODE_NAME || "k3d-edge-sandbox-age
 const LOW_BATTERY_THRESHOLD = Number(process.env.LOW_BATTERY_THRESHOLD || 20);
 const HIGH_TEMP_THRESHOLD = Number(process.env.HIGH_TEMP_THRESHOLD || 75);
 const FORCE_ORACLE_PREDICTOR = process.env.FORCE_ORACLE_PREDICTOR === "true";
+const ACTION_CONDITIONED_PREDICTOR = process.env.ACTION_CONDITIONED_PREDICTOR === "true";
 const REACTIVE_SIMULATOR = process.env.REACTIVE_SIMULATOR === "true";
 const CLUSTER_VALIDATION_NAMESPACE = process.env.CLUSTER_VALIDATION_NAMESPACE;
 const CLUSTER_VALIDATION_SELECTOR = process.env.CLUSTER_VALIDATION_SELECTOR;
 const ACTION_LABELS = ["IGNORE", "RESIZE", "MIGRATE"];
 
 const cpuHistory = Array(HISTORY_WINDOW).fill(50);
+const actionHistory = Array(HISTORY_WINDOW).fill(0);
 
 function createCoreApi() {
     const kc = loadKubeConfig("controller");
@@ -45,7 +47,7 @@ async function listTargetPods(cpuData) {
                 namespace: CLUSTER_VALIDATION_NAMESPACE,
                 labelSelector: CLUSTER_VALIDATION_SELECTOR
             });
-            const pods = response?.body?.items || [];
+            const pods = response?.body?.items || response?.items || [];
 
             return pods
                 .filter((pod) => pod?.metadata?.name && pod?.metadata?.namespace)
@@ -112,21 +114,28 @@ async function main() {
             console.log(`---- Scheduler Tick ${tick} ----`);
 
             const historyBeforeObservation = [...cpuHistory];
+            const actionHistoryBeforeObservation = [...actionHistory];
             const cpuData = await getCPUUsage();
             const avgCPU = cpuData.length
                 ? cpuData.reduce((sum, item) => sum + item.cpu, 0) / cpuData.length
                 : 50;
 
-            await updatePredictor(lstm, historyBeforeObservation, avgCPU);
+            await updatePredictor(lstm, historyBeforeObservation, avgCPU, actionHistoryBeforeObservation);
             cpuHistory.push(Number(avgCPU.toFixed(2)));
             cpuHistory.shift();
 
+            const preDecisionActionHistory = actionHistory.slice(1).concat([0]);
             const predicted = FORCE_ORACLE_PREDICTOR
                 ? Number(avgCPU.toFixed(2))
-                : await predictLoad(lstm, cpuHistory);
+                : await predictLoad(lstm, cpuHistory, preDecisionActionHistory);
             const nodeMetrics = getNodeMetrics();
             const state = [avgCPU, predicted, nodeMetrics.battery, nodeMetrics.temp];
             const action = chooseAction(dqn, state, tick);
+            actionHistory.push(action);
+            actionHistory.shift();
+            const postDecisionPredicted = ACTION_CONDITIONED_PREDICTOR && !FORCE_ORACLE_PREDICTOR
+                ? await predictLoad(lstm, cpuHistory, actionHistory)
+                : undefined;
             const actionLabel = ACTION_LABELS[action] || "UNKNOWN";
             const ticksSinceIntervention =
                 lastInterventionTick === null ? null : tick - lastInterventionTick;
@@ -146,6 +155,7 @@ async function main() {
             console.log("[controller] State", summarizedState);
 
             const pods = await listTargetPods(cpuData);
+            console.log(`[controller] Scoped target Pods: ${pods.length}`);
             await executeAction(action, pods);
             applyActionEffect(action);
 
@@ -171,6 +181,7 @@ async function main() {
             logData({
                 cpu: Number(avgCPU.toFixed(2)),
                 predicted,
+                postDecisionPredicted,
                 battery: nodeMetrics.battery,
                 temp: nodeMetrics.temp,
                 action,

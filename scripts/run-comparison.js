@@ -34,6 +34,25 @@ const VARIANT_PROFILES = Object.freeze({
             DISABLE_LSTM_TRAINING: "false"
         }
     },
+    ma_dqn: {
+        runVariant: "ma-dqn",
+        env: {
+            FORCE_FALLBACK_POLICY: "false",
+            DISABLE_DQN_TRAINING: "false",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "true",
+            DISABLE_LSTM_TRAINING: "true"
+        }
+    },
+    action_conditioned: {
+        runVariant: "action-conditioned",
+        env: {
+            ACTION_CONDITIONED_PREDICTOR: "true",
+            FORCE_FALLBACK_POLICY: "false",
+            DISABLE_DQN_TRAINING: "false",
+            FORCE_MOVING_AVERAGE_PREDICTOR: "false",
+            DISABLE_LSTM_TRAINING: "false"
+        }
+    },
     kubernetes_default: {
         runVariant: "kubernetes-default",
         env: {
@@ -148,6 +167,10 @@ function buildComparison(leftManifest, rightManifest) {
         postActionPeriodMaeDelta: nullableDelta(leftSummary.postActionPeriodMae, rightSummary.postActionPeriodMae),
         postResizePeriodMaeDelta: nullableDelta(leftSummary.postResizePeriodMae, rightSummary.postResizePeriodMae),
         postMigratePeriodMaeDelta: nullableDelta(leftSummary.postMigratePeriodMae, rightSummary.postMigratePeriodMae),
+        causalPredictionMaeDelta: nullableDelta(leftSummary.causalPredictionMae, rightSummary.causalPredictionMae),
+        causalPredictionRmseDelta: nullableDelta(leftSummary.causalPredictionRmse, rightSummary.causalPredictionRmse),
+        causalNormalPeriodMaeDelta: nullableDelta(leftSummary.causalNormalPeriodMae, rightSummary.causalNormalPeriodMae),
+        causalPostActionPeriodMaeDelta: nullableDelta(leftSummary.causalPostActionPeriodMae, rightSummary.causalPostActionPeriodMae),
         interventionCostDelta: round((leftSummary.interventionCost || 0) - (rightSummary.interventionCost || 0)),
         disruptionCostDelta: round((leftSummary.disruptionCost || 0) - (rightSummary.disruptionCost || 0)),
         leftActionCounts: leftSummary.actionCounts || {},

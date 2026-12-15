@@ -97,18 +97,18 @@ X.~Zhou, X.~Yuan, Y.~Wen, and M.~Jin, ``{ActTime}: Action-conditioned world
   \url{https://arxiv.org/abs/2610.25764}
 \BIBentrySTDinterwordspacing
 
-\bibitem{trimaran}
-\BIBentryALTinterwordspacing
-{Kubernetes SIGs}, ``Trimaran: Load-aware scheduling plugins.'' [Online].
-  Available:
-  \url{https://github.com/kubernetes-sigs/scheduler-plugins/tree/master/pkg/trimaran}
-\BIBentrySTDinterwordspacing
-
 \bibitem{codefDataset}
 \BIBentryALTinterwordspacing
 {CODECO Project}, ``{CODEF} dynamic cloud--edge resource demand dataset from
   {Kubernetes} experiments and stress testing,'' 2026. [Online]. Available:
   \url{https://doi.org/10.5281/zenodo.19005332}
+\BIBentrySTDinterwordspacing
+
+\bibitem{trimaran}
+\BIBentryALTinterwordspacing
+{Kubernetes SIGs}, ``Trimaran: Load-aware scheduling plugins.'' [Online].
+  Available:
+  \url{https://github.com/kubernetes-sigs/scheduler-plugins/tree/master/pkg/trimaran}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}

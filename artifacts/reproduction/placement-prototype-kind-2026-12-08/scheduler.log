@@ -1,0 +1,17 @@
+I1208 16:42:16.657266       1 serving.go:411] Generated self-signed cert in-memory
+E1208 16:42:16.685733       1 options.go:205] The manifest file is empty, ignoring.
+I1208 16:42:16.730594       1 framework.go:837] "Disabling signatures for profile because it has extenders configured." profile="smartedge-scheduler"
+I1208 16:42:16.730669       1 framework.go:874] "Disabling signatures for profile because plugins do not support it." profile="smartedge-scheduler" plugins=[]
+I1208 16:42:16.733054       1 server.go:187] "Starting Kubernetes Scheduler" version="v1.37.0"
+I1208 16:42:16.733091       1 server.go:189] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+I1208 16:42:16.739242       1 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
+I1208 16:42:16.739286       1 shared_informer.go:524] "Waiting for caches to sync"
+I1208 16:42:16.739434       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1208 16:42:16.739466       1 shared_informer.go:524] "Waiting for caches to sync"
+I1208 16:42:16.739483       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1208 16:42:16.739514       1 shared_informer.go:524] "Waiting for caches to sync"
+I1208 16:42:16.739516       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+I1208 16:42:16.739496       1 secure_serving.go:214] Serving securely on [::]:10259
+I1208 16:42:16.839853       1 shared_informer.go:531] "Caches are synced"
+I1208 16:42:16.839854       1 shared_informer.go:531] "Caches are synced"
+I1208 16:42:16.839869       1 shared_informer.go:531] "Caches are synced"

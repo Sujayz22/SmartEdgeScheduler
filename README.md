@@ -32,14 +32,16 @@ The artifact includes several controls intended for repeatable runs:
 
 ## Project Layout
 
-- `controller.js` - main scheduler loop and experiment orchestration
+- `controller.js` - main scheduler loop, action history tracking, and experiment orchestration
 - `metrics.js` - seeded simulator, telemetry reader, and Prometheus-ready CPU provider
-- `lstm.js` - online-trained LSTM predictor and moving-average fallback baseline
+- `lstm.js` - online-trained LSTM (`[10, 1]`), action-conditioned `AC-LSTM` (`[10, 3]` via `ACTION_CONDITIONED_PREDICTOR=true`), and moving-average fallback baseline
 - `dqn.js` - DQN model, fallback policy, reward function, and online training step
 - `actions.js` - Kubernetes actions for resize, eviction, and cordon
-- `logger.js` - CSV logging
+- `logger.js` - CSV logging (with optional `postDecisionPredicted` column)
 - `plot.py` - figure generation from `metrics.csv`
 - `rng.js` - deterministic pseudo-random generator for repeatable experiments
+- `scripts/` - artifact runners (`run-publication-experiments.js`, `export-codef-windows.js`, `run-assumption-sensitivity.js`, `render-manuscript-figures.py`)
+- `placement-prototype/` - Kubernetes scheduler extender, adaptive `/resize` + eviction controller (`adaptive-rescheduler.js`, `decision-engine.js`), and 4-node Kind benchmark (`benchmark/`)
 
 ## Install
 
@@ -101,9 +103,11 @@ The main run uses the online-trained LSTM predictor plus online DQN updates. The
 
 Supported comparison profiles:
 
-- `main` - online-trained predictor plus DQN-style policy updates
+- `action_conditioned` - action-conditioned 3-channel `AC-LSTM` predictor (`[cpu/100, isResize, isMigrate]`) plus DQN policy updates
+- `main` - unconditioned online-trained LSTM predictor plus DQN-style policy updates
 - `baseline` - moving-average predictor plus the original heuristic fallback policy
-- `predictor_only` - online-trained predictor with DQN disabled
+- `predictor_only` - online-trained LSTM predictor with DQN disabled
+- `ma_dqn` - moving-average predictor plus online DQN policy updates
 - `no_action` - moving-average predictor with all scheduling actions disabled
 - `hpa_like` - moving-average predictor with CPU-threshold resize-only behavior
 - `conservative_heuristic` - moving-average predictor with stricter battery-aware intervention rules
@@ -240,6 +244,24 @@ PAPER_LABEL=paper-static-500t SEEDS=7,21,42,84,1337 MAX_TICKS=500 TICK_INTERVAL_
 
 This runs the recommended static multi-seed comparison plus the predictor ablation, then writes a paper-facing summary to `artifacts/SUBMISSION_BUNDLE.md`.
 
+## Run Publication Studies & Unit Tests
+
+Run unit tests (19 tests covering the causal predictor, metrics summary, and placement decision engine):
+
+```powershell
+npm test
+```
+
+Export the 25 non-overlapping 200-tick CODEF Experiment 3 replay windows, run the four publication studies (20-seed factorial ablation, 10-seed action-conditioned migration stress, $2.5\times$ thermal-gain sensitivity, and 25-window CODEF trace replay), and render the manuscript PNG figures:
+
+```powershell
+npm run artifact:codef:windows
+npm run artifact:publication
+npm run artifact:figures
+```
+
+Outputs are written to `artifacts/comparisons/publication-factorial-20x200/`, `artifacts/comparisons/publication-action-conditioned-stress-10x200/`, `artifacts/sensitivity/temperature-sensitivity.{json,md}`, `artifacts/comparisons/publication-codef-25x200/`, and `artifacts/figures/manuscript-*.png`. The compiled IC2E-formatted manuscript PDF is at [artifacts/IEEE_PAPER.pdf](artifacts/IEEE_PAPER.pdf).
+
 ## Plot Experiment Figures
 
 Install Python packages first if needed:
@@ -316,6 +338,9 @@ sum(rate(container_cpu_usage_seconds_total[1m])) by (pod)
 - `CLUSTER_VALIDATION_SELECTOR`
 - `ENABLE_CLUSTER_ACTIONS`
 - `SIMULATOR_WORKLOAD_PROFILE` (`normal` or `migration_stress`)
+- `ACTION_CONDITIONED_PREDICTOR` (`true` to enable 3-channel `AC-LSTM` input `[cpu/100, isResize, isMigrate]`)
+- `EXOGENOUS_TRACE_DIR` (optional directory of `seed-*-<profile>.csv` replay traces)
+- `SKIP_PLOTS` (`true` to skip Python matplotlib per-run figure generation)
 - `REWARD_MATCH_STRONG_BONUS`
 - `REWARD_MATCH_WEAK_BONUS`
 - `REWARD_MISS_PENALTY`
@@ -335,9 +360,15 @@ sum(rate(container_cpu_usage_seconds_total[1m])) by (pod)
 
 ## Claim Scope
 
-The strongest supported claim is narrower: in the documented reactive simulator, the full predictor/controller package had lower forecast error than the moving-average/heuristic baseline in all 20 paired replication seeds and lower mean intervention cost. Post-hoc ten-seed controls show tradeoffs, not dominance, and stress cases show higher disruption cost for the full package. These are simulator-conditional findings, not evidence of production Kubernetes benefit or system-level safety. See [the current manuscript](artifacts/IEEE_PAPER.tex), [the review PDF](artifacts/IEEE_PAPER.pdf), and [publication readiness](artifacts/PUBLICATION_READINESS.md).
+Supported findings are scoped to our deterministic reactive simulator, trace replay, and single-host 4-node Kind evaluation:
 
-## Scoped Kubernetes Validation
+- **Causal 20-seed factorial ablation & AC-LSTM:** Under decision-invariant causal evaluation (`CPU_t - y_hat(t | a_{t-1})`), `AC-LSTM+DQN` lowers causal prediction MAE across `20/20` normal seeds (`8.1422±0.5336` vs `8.9930±0.6070` heuristic baseline, $p=0.000002$; intervention cost `5.2` vs `17.0`), outperforms unconditioned `LSTM+DQN` across `10/10` migration-stress seeds (`11.4755` vs `12.3343`, $p=0.001953$), and wins `11/11` active windows in 25-window CODEF Experiment 3 trace replay (`11.7863` vs `15.8446`, $p=0.000977$, with `0/0` false interventions across 14 low-load windows).
+- **Thermal-gain boundary:** Under a $2.5\times$ continuous thermal-gain stress test, unconditioned `LSTM+DQN` incurs `31.8` thermal-violation ticks/run under normal load (vs `0` for baseline) because node temperature is omitted from its state/reward.
+- **4-node Kind (`v1.37.0`) validation:** Across 18 matched 45 s trials (`3 policies × 2 scenarios × 3 trials`), SmartEdge cuts post-adaptation p95 latency from `450.43±50.12 ms` (`default`) and `468.39±16.53 ms` (`static_greedy`) to `182.86±4.95 ms` via in-place Pod `/resize` (`18` live resizes, `0` restarts) during CPU bursts, and cuts p95 latency from `146.97±1.30 ms` to `84.64±2.84 ms` under `tc netem` WAN asymmetry with `0%` HTTP errors.
+
+These results do not establish physical edge hardware telemetry, multi-node WAN production behavior, or formal safety guarantees. See [the manuscript source](artifacts/IEEE_PAPER.tex), [the review PDF](artifacts/IEEE_PAPER.pdf), and [publication readiness](artifacts/PUBLICATION_READINESS.md).
+
+## Scoped Kubernetes & Kind Benchmark Validation
 
 For cluster-backed validation, first verify one explicitly scoped workload without mutating the cluster:
 
@@ -349,10 +380,10 @@ npm run cluster:pdb-preflight
 
 The preflight lists only the selected Pods and PodDisruptionBudgets, reports `disruptionsAllowed`, and performs no eviction, cordon, resize, or other write. It requires a safe kubeconfig and explicit namespace/selector. Kubernetes documents that voluntary disruptions should use the Eviction API and that PDBs constrain those evictions: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/
 
-The current local Kind check also installed pinned Metrics Server v0.9.1 and ran six-tick controller smoke tests against idle Pods and a separate 200m-capped CPU probe. Both verified Metrics API ingestion and modeled battery drain with cluster actions disabled. They do not validate policy efficacy, eviction, energy, or physical-cluster performance. The single-node Kind kubelet TLS workaround is test-only. See [the dated validation record](artifacts/CLUSTER_VALIDATION_STATUS.md), [idle CSV](artifacts/reproduction/cluster-kind-smoke-2026-12-07.csv), and [capped-load CSV](artifacts/reproduction/cluster-kind-cpu-smoke-2026-12-07.csv).
+In Phase 2, we extended validation to a 4-node Kind `v1.37.0` cluster (`smartedge-placement`) running matched CPU-burst in-place `/resize` and `tc netem` latency-asymmetry benchmarks under `PlacementIntent` extender enforcement; see [placement-prototype/benchmark/README.md](placement-prototype/benchmark/README.md), [the Kind suite summary](artifacts/reproduction/kind-benchmark-suite/suite-summary.md), and [the dated validation record](artifacts/CLUSTER_VALIDATION_STATUS.md). Earlier single-node Kind Metrics Server smoke CSVs are preserved at [idle CSV](artifacts/reproduction/cluster-kind-smoke-2026-12-07.csv) and [capped-load CSV](artifacts/reproduction/cluster-kind-cpu-smoke-2026-12-07.csv).
 
 Actual cluster actions are disabled unless `ENABLE_CLUSTER_ACTIONS=true`; do not enable them until the read-only preflight is satisfactory and the target workload has been approved.
 
 ## Appendix Checklist
 
-The paper-facing run checklist lives in [artifacts/README.md](/D:/SmartEdgeScheduler/artifacts/README.md).
+The paper-facing run checklist lives in [artifacts/README.md](artifacts/README.md).

@@ -18,6 +18,8 @@ const TRAIN_BATCH_SIZE = Number(process.env.LSTM_BATCH_SIZE || 16);
 const TRAIN_EPOCHS = Number(process.env.LSTM_TRAIN_EPOCHS || 3);
 const FORCE_MOVING_AVERAGE_PREDICTOR = process.env.FORCE_MOVING_AVERAGE_PREDICTOR === "true";
 const DISABLE_LSTM_TRAINING = process.env.DISABLE_LSTM_TRAINING === "true";
+const ACTION_CONDITIONED_PREDICTOR = process.env.ACTION_CONDITIONED_PREDICTOR === "true";
+const FEATURE_COUNT = ACTION_CONDITIONED_PREDICTOR ? 3 : 1;
 const LSTM_KERNEL_SEED = seed + 101;
 const LSTM_RECURRENT_SEED = seed + 102;
 const LSTM_DENSE_SEED = seed + 103;
@@ -36,7 +38,7 @@ async function createLSTM() {
 
     model.add(tf.layers.lstm({
         units: LSTM_UNITS,
-        inputShape: [HISTORY_WINDOW, 1],
+        inputShape: [HISTORY_WINDOW, FEATURE_COUNT],
         returnSequences: false,
         kernelInitializer: tf.initializers.glorotUniform({ seed: LSTM_KERNEL_SEED }),
         recurrentInitializer: tf.initializers.orthogonal({ seed: LSTM_RECURRENT_SEED })
@@ -55,12 +57,25 @@ async function createLSTM() {
     return { model, observedTicks: 0, replayBuffer: [] };
 }
 
-function normalizeHistory(history) {
+function normalizeHistory(history, fillValue = 50) {
     const normalizedHistory = history.slice(-HISTORY_WINDOW);
 
     return normalizedHistory.length === HISTORY_WINDOW
         ? normalizedHistory
-        : Array(HISTORY_WINDOW - normalizedHistory.length).fill(50).concat(normalizedHistory);
+        : Array(HISTORY_WINDOW - normalizedHistory.length).fill(fillValue).concat(normalizedHistory);
+}
+
+function encodeSequence(cpuHistory, actionHistory = []) {
+    const paddedCpu = normalizeHistory(cpuHistory, 50);
+    if (!ACTION_CONDITIONED_PREDICTOR) {
+        return paddedCpu.map((value) => [value / 100]);
+    }
+
+    const paddedActions = normalizeHistory(actionHistory, 0);
+    return paddedCpu.map((value, index) => {
+        const action = paddedActions[index];
+        return [value / 100, action === 1 ? 1 : 0, action === 2 ? 1 : 0];
+    });
 }
 
 function movingAverage(history) {
@@ -86,7 +101,7 @@ function sampleBatch(buffer, batchSize) {
     return sampled;
 }
 
-async function updatePredictor(model, history, targetCpu) {
+async function updatePredictor(model, history, targetCpu, actionHistory = []) {
     if (!model || !model.model || !Number.isFinite(targetCpu)) {
         return;
     }
@@ -97,9 +112,8 @@ async function updatePredictor(model, history, targetCpu) {
         return;
     }
 
-    const paddedHistory = normalizeHistory(history);
     model.replayBuffer.push({
-        input: paddedHistory.map((value) => value / 100),
+        input: encodeSequence(history, actionHistory),
         target: targetCpu / 100
     });
 
@@ -112,7 +126,7 @@ async function updatePredictor(model, history, targetCpu) {
     }
 
     const batch = sampleBatch(model.replayBuffer, TRAIN_BATCH_SIZE);
-    const xData = batch.map((sample) => sample.input.map((value) => [value]));
+    const xData = batch.map((sample) => sample.input);
     const yData = batch.map((sample) => [sample.target]);
 
     const x = tf.tensor3d(xData);
@@ -129,7 +143,7 @@ async function updatePredictor(model, history, targetCpu) {
     }
 }
 
-async function predictLoad(model, history) {
+async function predictLoad(model, history, actionHistory = []) {
     const paddedHistory = normalizeHistory(history);
     const fallback = movingAverage(paddedHistory);
 
@@ -141,8 +155,8 @@ async function predictLoad(model, history) {
         return clamp(Number(fallback.toFixed(2)), PREDICTION_CLAMP_MIN, PREDICTION_CLAMP_MAX);
     }
 
-    const scaled = paddedHistory.map((value) => value / 100);
-    const x = tf.tensor3d([scaled.map((value) => [value])]);
+    const encoded = encodeSequence(paddedHistory, actionHistory);
+    const x = tf.tensor3d([encoded]);
 
     try {
         const prediction = model.model.predict(x);

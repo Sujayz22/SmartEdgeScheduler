@@ -1,0 +1,4 @@
+NAME                                   READY   STATUS    RESTARTS   AGE    IP            NODE                         NOMINATED NODE   READINESS GATES
+smartedge-cpu-burner-bcfb8c6dc-2wg9k   1/1     Running   0          67s    10.244.1.10   smartedge-placement-worker   <none>           <none>
+smartedge-cpu-burner-bcfb8c6dc-l465s   1/1     Running   0          117s   10.244.1.8    smartedge-placement-worker   <none>           <none>
+smartedge-cpu-burner-bcfb8c6dc-pxvsv   1/1     Running   0          117s   10.244.1.9    smartedge-placement-worker   <none>           <none>

@@ -1,0 +1,59 @@
+117s        Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-pxvsv    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-pxvsv to smartedge-placement-worker
+12m         Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-mpw7z to smartedge-placement-worker3
+10m         Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-ns6lk to smartedge-placement-worker
+12m         Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-nvztg to smartedge-placement-worker2
+117s        Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-4kw84    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-4kw84 to smartedge-placement-worker2
+67s         Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-2wg9k    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-2wg9k to smartedge-placement-worker
+117s        Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-l465s    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-l465s to smartedge-placement-worker
+12m         Normal    Scheduled           pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Successfully assigned default/smartedge-cpu-burner-bcfb8c6dc-v7mbz to smartedge-placement-worker3
+12m         Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-v7mbz
+12m         Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-mpw7z
+12m         Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-nvztg
+12m         Normal    Pulling             pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Pulling image "busybox:1.36"
+12m         Normal    Pulling             pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Pulling image "busybox:1.36"
+12m         Normal    Pulling             pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Pulling image "busybox:1.36"
+11m         Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Container created
+11m         Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Container started
+11m         Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Successfully pulled image "busybox:1.36" in 12.221s (12.221s including waiting). Image size: 2217006 bytes.
+11m         Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Container created
+11m         Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Container started
+11m         Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Successfully pulled image "busybox:1.36" in 1.928s (14.118s including waiting). Image size: 2217006 bytes.
+11m         Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Container created
+11m         Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Successfully pulled image "busybox:1.36" in 15.825s (15.825s including waiting). Image size: 2217006 bytes.
+11m         Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Container started
+10m         Normal    Killing             pod/smartedge-cpu-burner-bcfb8c6dc-mpw7z    Stopping container burner
+10m         Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-ns6lk
+10m         Warning   Failed              pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Failed to pull image "busybox:1.36": failed to pull and unpack image "docker.io/library/busybox:1.36": failed to resolve reference "docker.io/library/busybox:1.36": failed to do request: Head "https://registry-1.docker.io/v2/library/busybox/manifests/1.36": dial tcp: lookup registry-1.docker.io on 192.168.65.254:53: server misbehaving
+10m         Warning   Failed              pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Error: ImagePullBackOff
+10m         Normal    BackOff             pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Back-off pulling image "busybox:1.36"
+10m         Warning   Failed              pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Error: ErrImagePull
+10m         Normal    Pulling             pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Pulling image "busybox:1.36"
+10m         Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Container created
+10m         Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Container started
+10m         Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Successfully pulled image "busybox:1.36" in 7.476s (7.476s including waiting). Image size: 2217006 bytes.
+5m29s       Normal    SuccessfulDelete    replicaset/smartedge-cpu-burner-bcfb8c6dc   Deleted pod: smartedge-cpu-burner-bcfb8c6dc-ns6lk
+5m29s       Normal    Killing             pod/smartedge-cpu-burner-bcfb8c6dc-nvztg    Stopping container burner
+5m29s       Normal    SuccessfulDelete    replicaset/smartedge-cpu-burner-bcfb8c6dc   Deleted pod: smartedge-cpu-burner-bcfb8c6dc-nvztg
+5m29s       Normal    Killing             pod/smartedge-cpu-burner-bcfb8c6dc-ns6lk    Stopping container burner
+5m29s       Normal    SuccessfulDelete    replicaset/smartedge-cpu-burner-bcfb8c6dc   Deleted pod: smartedge-cpu-burner-bcfb8c6dc-v7mbz
+5m29s       Normal    ScalingReplicaSet   deployment/smartedge-cpu-burner             Scaled down replica set smartedge-cpu-burner-bcfb8c6dc from 3 to 0
+5m29s       Normal    Killing             pod/smartedge-cpu-burner-bcfb8c6dc-v7mbz    Stopping container burner
+4m58s       Normal    NoPods              poddisruptionbudget/smartedge-cpu-burner    No matching pods found
+118s        Normal    ScalingReplicaSet   deployment/smartedge-cpu-burner             Scaled up replica set smartedge-cpu-burner-bcfb8c6dc from 0 to 3
+118s        Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-pxvsv
+118s        Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-4kw84
+118s        Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-l465s
+117s        Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-pxvsv    Container started
+117s        Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-pxvsv    Container created
+117s        Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-l465s    Container created
+117s        Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-l465s    Container started
+117s        Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-pxvsv    Container image "busybox:1.36" already present on machine and can be accessed by the pod
+117s        Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-4kw84    Container image "busybox:1.36" already present on machine and can be accessed by the pod
+117s        Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-4kw84    Container created
+117s        Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-4kw84    Container started
+117s        Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-l465s    Container image "busybox:1.36" already present on machine and can be accessed by the pod
+68s         Normal    SuccessfulCreate    replicaset/smartedge-cpu-burner-bcfb8c6dc   Created pod: smartedge-cpu-burner-bcfb8c6dc-2wg9k
+68s         Normal    Killing             pod/smartedge-cpu-burner-bcfb8c6dc-4kw84    Stopping container burner
+67s         Normal    Created             pod/smartedge-cpu-burner-bcfb8c6dc-2wg9k    Container created
+67s         Normal    Started             pod/smartedge-cpu-burner-bcfb8c6dc-2wg9k    Container started
+67s         Normal    Pulled              pod/smartedge-cpu-burner-bcfb8c6dc-2wg9k    Container image "busybox:1.36" already present on machine and can be accessed by the pod

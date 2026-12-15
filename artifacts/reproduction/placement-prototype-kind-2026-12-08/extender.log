@@ -1,0 +1,2 @@
+[placement-extender] listening on 8080
+[placement-extender] filter keys=Pod,Nodes,NodeNames default/edge-placement-probe target=smartedge-placement-worker candidates=smartedge-placement-worker2,smartedge-placement-worker,smartedge-placement-worker3 kept=smartedge-placement-worker

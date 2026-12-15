@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartedge-http-workload
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: smartedge-http-workload
+  template:
+    metadata:
+      labels:
+        app: smartedge-http-workload
+      annotations:
+        smartedge.io/latency-target-ms: "80"
+    spec:
+      schedulerName: smartedge-scheduler
+      nodeSelector:
+        edge-role: worker
+      containers:
+        - name: web
+          image: smartedge-http-workload:dev
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8081
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          resizePolicy:
+            - resourceName: cpu
+              restartPolicy: NotRequired
+            - resourceName: memory
+              restartPolicy: RestartContainer
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 1
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartedge-http-workload
+  namespace: default
+spec:
+  selector:
+    app: smartedge-http-workload
+  ports:
+    - name: http
+      port: 8081
+      targetPort: http
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: smartedge-http-workload
+  namespace: default
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: smartedge-http-workload

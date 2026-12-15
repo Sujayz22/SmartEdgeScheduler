@@ -1,0 +1,6 @@
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE                      NOMINATED NODE   READINESS GATES
+cpu-load-859fdbfdc-lcbqq       1/1     Running   0          14m     10.244.1.4   smartedge-paper-worker3   <none>           <none>
+cpu-load-859fdbfdc-mq4z4       1/1     Running   0          14m     10.244.3.4   smartedge-paper-worker2   <none>           <none>
+cpu-load-859fdbfdc-xgp6k       1/1     Running   0          8m52s   10.244.2.7   smartedge-paper-worker    <none>           <none>
+network-client-79b5dc6-z9ttq   1/1     Running   0          14m     10.244.2.6   smartedge-paper-worker    <none>           <none>
+redis-server-9c695b56d-pl4g2   1/1     Running   0          14m     10.244.3.5   smartedge-paper-worker2   <none>           <none>

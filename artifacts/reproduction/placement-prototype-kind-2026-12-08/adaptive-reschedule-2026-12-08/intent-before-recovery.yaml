@@ -1,0 +1,26 @@
+apiVersion: v1
+items:
+- apiVersion: scheduling.smartedge.io/v1alpha1
+  kind: PlacementIntent
+  metadata:
+    creationTimestamp: "2026-12-08T17:35:36Z"
+    generation: 1
+    labels:
+      smartedge.io/managed: "true"
+    name: pi-b5ee94ce-1c2e-479f-a045-416b15a60d0f
+    namespace: default
+    resourceVersion: "9667"
+    uid: 87406b1a-1f1c-4d1c-b001-1aa5d6a7dd88
+  spec:
+    createdAt: "2026-12-08T17:35:36.160Z"
+    decisionID: 32b485dc-b743-4a34-83b4-82a0d9a976b9
+    expiresAt: "2026-12-08T17:38:36.160Z"
+    ownerUID: b5ee94ce-1c2e-479f-a045-416b15a60d0f
+    score: 0.957389
+    sourceNode: smartedge-placement-worker3
+    sourcePodUID: c55174f5-541a-4f1b-a997-d0a9bcf26234
+    state: Planned
+    targetNode: smartedge-placement-worker
+kind: List
+metadata:
+  resourceVersion: ""

@@ -113,7 +113,10 @@ function buildManifest(config) {
             forceOraclePredictor: process.env.FORCE_ORACLE_PREDICTOR === "true",
             disableDqnTraining: process.env.DISABLE_DQN_TRAINING === "true",
             forceMovingAveragePredictor: process.env.FORCE_MOVING_AVERAGE_PREDICTOR === "true",
-            disableLstmTraining: process.env.DISABLE_LSTM_TRAINING === "true"
+            disableLstmTraining: process.env.DISABLE_LSTM_TRAINING === "true",
+            ...(process.env.ACTION_CONDITIONED_PREDICTOR === "true"
+                ? { actionConditionedPredictor: true }
+                : {})
         },
         dataSources: {
             usePrometheus: process.env.USE_PROMETHEUS === "true",
@@ -160,11 +163,13 @@ async function main() {
         METRICS_LOG_PATH: config.metricsPath
     });
 
-    const plotResult = await tryRunCommand("py", ["-3", "plot.py"], {
-        PLOT_METRICS_PATH: config.metricsPath,
-        PLOT_OUTPUT_DIR: config.outputDir
-    });
-    if (!plotResult.success) {
+    const plotResult = process.env.SKIP_PLOTS === "true"
+        ? { success: false, command: "skipped", error: "SKIP_PLOTS=true" }
+        : await tryRunCommand("py", ["-3", "plot.py"], {
+            PLOT_METRICS_PATH: config.metricsPath,
+            PLOT_OUTPUT_DIR: config.outputDir
+        });
+    if (!plotResult.success && process.env.SKIP_PLOTS !== "true") {
         console.warn(`[artifact] Plot generation skipped: ${plotResult.error}`);
     }
 

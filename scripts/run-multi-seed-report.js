@@ -167,6 +167,14 @@ function buildAggregate(label, seeds, leftVariant, rightVariant, comparisons, le
     const rightPostResizeMaeValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "postResizePeriodMae"));
     const leftPostMigrateMaeValues = leftManifests.map((manifest) => getNullableSummaryValue(manifest, "postMigratePeriodMae"));
     const rightPostMigrateMaeValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "postMigratePeriodMae"));
+    const leftCausalMaeValues = leftManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPredictionMae"));
+    const rightCausalMaeValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPredictionMae"));
+    const leftCausalRmseValues = leftManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPredictionRmse"));
+    const rightCausalRmseValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPredictionRmse"));
+    const leftCausalNormalMaeValues = leftManifests.map((manifest) => getNullableSummaryValue(manifest, "causalNormalPeriodMae"));
+    const rightCausalNormalMaeValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "causalNormalPeriodMae"));
+    const leftCausalPostActionMaeValues = leftManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPostActionPeriodMae"));
+    const rightCausalPostActionMaeValues = rightManifests.map((manifest) => getNullableSummaryValue(manifest, "causalPostActionPeriodMae"));
 
     const perSeed = seeds.map((seed, index) => ({
         seed,
@@ -197,7 +205,15 @@ function buildAggregate(label, seeds, leftVariant, rightVariant, comparisons, le
         leftInterventionCost: leftManifests[index].summary.interventionCost || 0,
         rightInterventionCost: rightManifests[index].summary.interventionCost || 0,
         leftDisruptionCost: leftManifests[index].summary.disruptionCost || 0,
-        rightDisruptionCost: rightManifests[index].summary.disruptionCost || 0
+        rightDisruptionCost: rightManifests[index].summary.disruptionCost || 0,
+        leftCausalMae: leftManifests[index].summary.causalPredictionMae ?? null,
+        rightCausalMae: rightManifests[index].summary.causalPredictionMae ?? null,
+        leftCausalRmse: leftManifests[index].summary.causalPredictionRmse ?? null,
+        rightCausalRmse: rightManifests[index].summary.causalPredictionRmse ?? null,
+        leftCausalNormalPeriodMae: leftManifests[index].summary.causalNormalPeriodMae ?? null,
+        rightCausalNormalPeriodMae: rightManifests[index].summary.causalNormalPeriodMae ?? null,
+        leftCausalPostActionPeriodMae: leftManifests[index].summary.causalPostActionPeriodMae ?? null,
+        rightCausalPostActionPeriodMae: rightManifests[index].summary.causalPostActionPeriodMae ?? null
     }));
 
     return {
@@ -242,6 +258,20 @@ function buildAggregate(label, seeds, leftVariant, rightVariant, comparisons, le
         meanRightPostResizePeriodMae: averageNullable(rightPostResizeMaeValues),
         meanLeftPostMigratePeriodMae: averageNullable(leftPostMigrateMaeValues),
         meanRightPostMigratePeriodMae: averageNullable(rightPostMigrateMaeValues),
+        meanLeftCausalMae: averageNullable(leftCausalMaeValues),
+        meanRightCausalMae: averageNullable(rightCausalMaeValues),
+        stdLeftCausalMae: stddev(leftCausalMaeValues),
+        stdRightCausalMae: stddev(rightCausalMaeValues),
+        meanLeftCausalRmse: averageNullable(leftCausalRmseValues),
+        meanRightCausalRmse: averageNullable(rightCausalRmseValues),
+        stdLeftCausalRmse: stddev(leftCausalRmseValues),
+        stdRightCausalRmse: stddev(rightCausalRmseValues),
+        meanLeftCausalNormalPeriodMae: averageNullable(leftCausalNormalMaeValues),
+        meanRightCausalNormalPeriodMae: averageNullable(rightCausalNormalMaeValues),
+        meanLeftCausalPostActionPeriodMae: averageNullable(leftCausalPostActionMaeValues),
+        meanRightCausalPostActionPeriodMae: averageNullable(rightCausalPostActionMaeValues),
+        causalMaeWins: countWins(leftCausalMaeValues, rightCausalMaeValues),
+        causalRmseWins: countWins(leftCausalRmseValues, rightCausalRmseValues),
         maeWins: countWins(leftMaeValues, rightMaeValues),
         rmseWins: countWins(leftRmseValues, rightRmseValues),
         leftActionCounts: aggregateActionCounts(leftManifests),
@@ -305,6 +335,13 @@ ${perSeedRows}
 | --- | ---: | ---: | ---: | ---: |
 | ${aggregate.leftVariant} | ${displayOptional(aggregate.meanLeftNormalPeriodMae)} | ${displayOptional(aggregate.meanLeftPostActionPeriodMae)} (n=${aggregate.postActionObservationCounts.left}) | ${displayOptional(aggregate.meanLeftPostResizePeriodMae)} | ${displayOptional(aggregate.meanLeftPostMigratePeriodMae)} |
 | ${aggregate.rightVariant} | ${displayOptional(aggregate.meanRightNormalPeriodMae)} | ${displayOptional(aggregate.meanRightPostActionPeriodMae)} (n=${aggregate.postActionObservationCounts.right}) | ${displayOptional(aggregate.meanRightPostResizePeriodMae)} | ${displayOptional(aggregate.meanRightPostMigratePeriodMae)} |
+
+## Strictly Causal 1-Step-Ahead Prediction Error
+
+| Variant | Causal MAE (+/- SD) | Causal RMSE (+/- SD) | Causal Normal MAE | Causal Post-Action MAE | Causal MAE Wins |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ${aggregate.leftVariant} | ${displayOptional(aggregate.meanLeftCausalMae)} (+/-${aggregate.stdLeftCausalMae}) | ${displayOptional(aggregate.meanLeftCausalRmse)} (+/-${aggregate.stdLeftCausalRmse}) | ${displayOptional(aggregate.meanLeftCausalNormalPeriodMae)} | ${displayOptional(aggregate.meanLeftCausalPostActionPeriodMae)} | ${aggregate.causalMaeWins.leftWins}/${aggregate.seeds.length} |
+| ${aggregate.rightVariant} | ${displayOptional(aggregate.meanRightCausalMae)} (+/-${aggregate.stdRightCausalMae}) | ${displayOptional(aggregate.meanRightCausalRmse)} (+/-${aggregate.stdRightCausalRmse}) | ${displayOptional(aggregate.meanRightCausalNormalPeriodMae)} | ${displayOptional(aggregate.meanRightCausalPostActionPeriodMae)} | ${aggregate.causalMaeWins.rightWins}/${aggregate.seeds.length} |
 
 ## Mean Action Counts Per Run
 

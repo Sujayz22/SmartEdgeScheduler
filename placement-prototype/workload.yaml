@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: smartedge-cpu-burner
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: smartedge-cpu-burner
+  template:
+    metadata:
+      labels:
+        app: smartedge-cpu-burner
+      annotations:
+        smartedge.io/latency-target-ms: "50"
+    spec:
+      schedulerName: smartedge-scheduler
+      nodeSelector:
+        edge-role: worker
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: smartedge-cpu-burner
+      containers:
+        - name: burner
+          image: busybox:1.36
+          command: ["sh", "-c", "while true; do dd if=/dev/zero of=/dev/null; done"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 64Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: smartedge-cpu-burner
+  namespace: default
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: smartedge-cpu-burner

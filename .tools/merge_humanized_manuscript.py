@@ -155,6 +155,7 @@ def to_tex(text: str, valid_cites: set[str]) -> str:
         return prefix + r"\cite{" + ",".join(keys) + "}"
     text = cite_re.sub(cite_sub, text)
     text = re.sub(r"\{\{REF:([^}]+)\}\}", r"\\ref{\1}", text)
+    text = re.sub(r"https://github\.com/Sujayz22/SmartEdgeScheduler\.?", lambda m: r"\url{https://github.com/Sujayz22/SmartEdgeScheduler}" + ("." if m.group(0).endswith(".") else ""), text)
 
     placeholder_map = {
         "SUPPLEMENT: literature-search protocol and evidence map; add public URL or DOI": "Supplementary material: literature-search protocol and evidence map; public URL or DOI to be added",
@@ -274,6 +275,10 @@ def main() -> None:
     # Apply from the end so original byte offsets remain valid.
     for start, end, replacement in sorted(replacements, key=lambda x: x[0], reverse=True):
         source = source[:start] + replacement + source[end:]
+
+    repo_url = "https://github.com/Sujayz22/SmartEdgeScheduler"
+    source = source.replace(r"\url{" + repo_url + "}", repo_url)
+    source = source.replace(repo_url, r"\url{" + repo_url + "}")
 
     PREVIEW.write_text(source, encoding="utf-8")
     print(f"Prepared {PREVIEW.relative_to(ROOT)} with {len(replacements)} prose/caption replacements.")

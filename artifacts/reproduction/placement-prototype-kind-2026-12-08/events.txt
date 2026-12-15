@@ -1,0 +1,42 @@
+LAST SEEN   TYPE      REASON                    OBJECT                                   MESSAGE
+2m24s       Normal    Scheduled                 pod/edge-placement-probe                 Successfully assigned default/edge-placement-probe to smartedge-placement-worker
+25m         Normal    Starting                  node/smartedge-placement-worker3         
+25m         Normal    Starting                  node/smartedge-placement-worker2         
+25m         Normal    Starting                  node/smartedge-placement-worker          
+7m7s        Warning   FailedScheduling          pod/edge-placement-probe                 0/4 nodes are available: 1 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+5m35s       Warning   FailedScheduling          pod/edge-placement-probe                 0/4 nodes are available: 1 node(s) had untolerated taint(s). preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling.
+25m         Normal    Starting                  node/smartedge-placement-control-plane   
+25m         Normal    NodeHasSufficientMemory   node/smartedge-placement-control-plane   Node smartedge-placement-control-plane status is now: NodeHasSufficientMemory
+25m         Normal    NodeHasSufficientPID      node/smartedge-placement-control-plane   Node smartedge-placement-control-plane status is now: NodeHasSufficientPID
+25m         Normal    Starting                  node/smartedge-placement-control-plane   Starting kubelet.
+25m         Normal    NodeAllocatableEnforced   node/smartedge-placement-control-plane   Updated Node Allocatable limit across pods
+25m         Normal    NodeHasNoDiskPressure     node/smartedge-placement-control-plane   Node smartedge-placement-control-plane status is now: NodeHasNoDiskPressure
+25m         Normal    RegisteredNode            node/smartedge-placement-control-plane   Node smartedge-placement-control-plane event: Registered Node smartedge-placement-control-plane in Controller
+25m         Normal    Starting                  node/smartedge-placement-worker          Starting kubelet.
+25m         Normal    NodeHasNoDiskPressure     node/smartedge-placement-worker          Node smartedge-placement-worker status is now: NodeHasNoDiskPressure
+25m         Normal    NodeHasSufficientMemory   node/smartedge-placement-worker3         Node smartedge-placement-worker3 status is now: NodeHasSufficientMemory
+25m         Normal    CIDRAssignmentFailed      node/smartedge-placement-worker3         Node smartedge-placement-worker3 status is now: CIDRAssignmentFailed
+25m         Normal    NodeAllocatableEnforced   node/smartedge-placement-worker3         Updated Node Allocatable limit across pods
+25m         Normal    NodeHasSufficientPID      node/smartedge-placement-worker3         Node smartedge-placement-worker3 status is now: NodeHasSufficientPID
+25m         Normal    NodeHasSufficientMemory   node/smartedge-placement-worker          Node smartedge-placement-worker status is now: NodeHasSufficientMemory
+25m         Normal    NodeHasNoDiskPressure     node/smartedge-placement-worker3         Node smartedge-placement-worker3 status is now: NodeHasNoDiskPressure
+25m         Normal    NodeHasSufficientPID      node/smartedge-placement-worker          Node smartedge-placement-worker status is now: NodeHasSufficientPID
+25m         Normal    NodeAllocatableEnforced   node/smartedge-placement-worker          Updated Node Allocatable limit across pods
+25m         Normal    NodeAllocatableEnforced   node/smartedge-placement-worker2         Updated Node Allocatable limit across pods
+25m         Normal    RegisteredNode            node/smartedge-placement-worker2         Node smartedge-placement-worker2 event: Registered Node smartedge-placement-worker2 in Controller
+25m         Normal    RegisteredNode            node/smartedge-placement-worker3         Node smartedge-placement-worker3 event: Registered Node smartedge-placement-worker3 in Controller
+25m         Normal    NodeHasSufficientMemory   node/smartedge-placement-worker2         Node smartedge-placement-worker2 status is now: NodeHasSufficientMemory
+25m         Normal    NodeHasNoDiskPressure     node/smartedge-placement-worker2         Node smartedge-placement-worker2 status is now: NodeHasNoDiskPressure
+25m         Normal    NodeHasSufficientPID      node/smartedge-placement-worker2         Node smartedge-placement-worker2 status is now: NodeHasSufficientPID
+25m         Normal    RegisteredNode            node/smartedge-placement-worker          Node smartedge-placement-worker event: Registered Node smartedge-placement-worker in Controller
+25m         Normal    NodeReady                 node/smartedge-placement-control-plane   Node smartedge-placement-control-plane status is now: NodeReady
+25m         Normal    NodeReady                 node/smartedge-placement-worker          Node smartedge-placement-worker status is now: NodeReady
+25m         Normal    NodeReady                 node/smartedge-placement-worker3         Node smartedge-placement-worker3 status is now: NodeReady
+25m         Normal    NodeReady                 node/smartedge-placement-worker2         Node smartedge-placement-worker2 status is now: NodeReady
+2m24s       Normal    Started                   pod/edge-placement-probe                 Container started
+2m24s       Normal    Pulled                    pod/edge-placement-probe                 Container image "redis:7-alpine" already present on machine and can be accessed by the pod
+2m24s       Normal    Created                   pod/edge-placement-probe                 Container created
+69s         Normal    Created                   pod/default-placement-probe              Container created
+69s         Normal    Scheduled                 pod/default-placement-probe              Successfully assigned default/default-placement-probe to smartedge-placement-worker2
+69s         Normal    Started                   pod/default-placement-probe              Container started
+69s         Normal    Pulled                    pod/default-placement-probe              Container image "redis:7-alpine" already present on machine and can be accessed by the pod

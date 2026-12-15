@@ -1,0 +1,3 @@
+[controller] namespace=default selector=app=smartedge-cpu-burner maxMoves=1 metrics=kubernetes-metrics-api battery=not-used
+[recovery] replacement smartedge-cpu-burner-bcfb8c6dc-ns6lk Ready on controller-selected smartedge-placement-worker; intent cleared
+[controller] stopped completedMoves=1

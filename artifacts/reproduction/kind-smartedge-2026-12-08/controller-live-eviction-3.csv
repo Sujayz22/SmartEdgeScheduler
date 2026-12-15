@@ -1,0 +1,2 @@
+timestamp,cpu,predicted,battery,temp,action,actionLabel,previousActionLabel,recentInterventionLabel,ticksSinceIntervention
+1796738125994,99.93,54.99,99.8,33.7,2,MIGRATE,NONE,NONE,
